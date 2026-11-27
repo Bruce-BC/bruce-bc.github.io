@@ -50,7 +50,15 @@ latest_posts:
   }
 </style>
 
-A bioinformatics researcher and developer connecting biological questions with analysis design and interpretation. My work extends from microbes to humans, integrating diverse analytical approaches and building research pipelines and databases. AI-powered coding accelerates my research and amplifies my ability to automate workflows and develop analytical tools.
+I turn biological questions into analyses that can be re-run, traced to their evidence, and read together with their limits.
+
+My work extends from microbes to humans, and I treat it as three layers of one program rather than separate skills:
+
+1. **Question and evidence** — the question is stated before any tool is named; tools are chosen from their papers, repositories, versions, and independent benchmarks.
+2. **Pipelines as the unit of analysis** — each step is one tool with explicit inputs and outputs, pinned references, and a single runner that reproduces the result from raw input to figure.
+3. **Results with their limits** — results are reported as measurements with their denominators, cross-checked against an independent line of evidence, and closed with what the analysis cannot claim.
+
+AI-assisted coding accelerates every layer; verification stays with me.
 
 ## At a glance
 
