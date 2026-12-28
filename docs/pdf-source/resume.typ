@@ -47,10 +47,13 @@ I also engineer the AI agents I work with. I write the specification and the acc
   - Contributed to the technology-special listing task force and prepared technical-evaluation and listing-review materials.
 ])
 
-#section("INDEPENDENT SOFTWARE AND AI ENGINEERING")
+#role("Independent macOS apps", "Personal projects, not company employment", "2026.12 - PRESENT", [
+  - *Zonepad*: A macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable. #link("https://github.com/Bruce-BC/zonepad")[Source code] · #link("https://github.com/Bruce-BC/zonepad/releases/tag/v0.9.0")[v0.9.0 release]
+  - *Pointype*: A macOS app for global text search: type some text, see where it appears across open windows, and go to the match you choose. Source release in preparation.
+])
+
+#section("INDEPENDENT AI ENGINEERING")
 - *AI-agent system*: Shared rules, automatic checks and session handoffs for Claude Code and Codex, in daily use.
-- *Zonepad*: A macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable.
-- *Pointype*: A macOS app for finding and clicking anything on screen by typing its text. Private prototype.
 - *Literature Atlas*: Maps a Zotero library for reading and search. Public, MIT.
 
 #pagebreak()

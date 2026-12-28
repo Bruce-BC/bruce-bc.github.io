@@ -95,13 +95,18 @@ Concurrent role alongside employment at MicrobiotiX (approximately three months)
 
 Related [platform]({% link _projects/integrated-microbial-genomics-platform.md %}), [operations]({% link _projects/analysis-operations-and-qa.md %}), [marker-discovery]({% link _projects/comparative-genomics-marker-discovery.md %}) and [panel]({% link _projects/foodborne-pathogen-ngs-panel.md %}) cases provide method and output context.
 
-## Independent software and AI engineering
+## Independent macOS apps
 
-This is personal work, separate from the company roles above.
+**Personal projects, not company employment · December 2026–present**
+
+- **[Zonepad]({% link _projects/zonepad.md %})**: a macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable. [Source code](https://github.com/Bruce-BC/zonepad) · [v0.9.0 release](https://github.com/Bruce-BC/zonepad/releases/tag/v0.9.0)
+- **[Pointype]({% link _projects/pointype.md %})**: a macOS app for global text search: type some text, see where it appears across open windows, and go to the match you choose. Source release in preparation.
+
+## Independent AI engineering
+
+This is also personal work, separate from the company roles above.
 
 - **AI-agent system**: shared rules, automatic checks and session handoffs for Claude Code and Codex, in daily use.
-- **Zonepad**: a macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable.
-- **Pointype**: a macOS app for finding and clicking anything on screen by typing its text. Private prototype.
 - **Literature Atlas**: maps a Zotero library for reading and search. Public, MIT.
 
 [View AI & Tools]({% link _pages/ai-tools.md %}).

@@ -30,6 +30,7 @@ mermaid:
   <div>
     <h2>Status</h2>
     <p>Public v0.9.0. Free for personal use, source viewable.</p>
+    <p><a href="https://github.com/Bruce-BC/zonepad">Source code</a> · <a href="https://github.com/Bruce-BC/zonepad/releases/tag/v0.9.0">v0.9.0 release</a></p>
   </div>
 </div>
 

@@ -1316,7 +1316,7 @@ zonepad:
 pointype:
   workflows:
     pointype_flow:
-      title: Finding and clicking by text
+      title: Global text search
       display_only_nodes:
         - typed_text
       nodes:
@@ -1325,28 +1325,28 @@ pointype:
           entries:
             - name: Search open windows
               kind: method
-              role: Search buttons, links and text across open windows
+              role: Search text in open windows, including covered and minimized windows and hidden apps
               input: Typed text
               output: Matches
-              usage_status: prototype
+              usage_status: used
               pipeline_state: not-applicable
-        matching_items:
-          label: Matching buttons, links and text
+        match_list:
+          label: List app, window and position
           entries:
             - name: Match list
               kind: method
-              role: Show the items that match
+              role: Show each match with its app, window and position
               input: Matches
-              output: Selected item
-              usage_status: prototype
+              output: Selected match
+              usage_status: used
               pipeline_state: not-applicable
-        keyboard_click:
-          label: Click from the keyboard
+        go_to_match:
+          label: Go to the chosen match
           entries:
-            - name: Keyboard click
+            - name: Go to match
               kind: method
-              role: Click the chosen item without the mouse
-              input: Selected item
-              output: Click on screen
-              usage_status: prototype
+              role: Bring the window forward and highlight the position
+              input: Selected match
+              output: Window and highlighted position
+              usage_status: used
               pipeline_state: not-applicable

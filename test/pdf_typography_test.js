@@ -52,7 +52,7 @@ const approvedSanigenCopy = [
 for (const [file, start, end] of [
   ["docs/pdf-source/resume.typ", '#role("Sanigen"', "\n])"],
   ["docs/pdf-source/portfolio.typ", '#section("RESPONSIBILITIES AT SANIGEN")', '#section("ANALYSIS DELIVERY AND AUTOMATION")'],
-  ["_data/cv.yml", "- company: Sanigen", "    Education:"],
+  ["_data/cv.yml", "- company: Sanigen", "- company: Personal projects, not company employment"],
 ]) {
   const source = fs.readFileSync(path.join(repository, file), "utf8");
   const first = source.indexOf(start);

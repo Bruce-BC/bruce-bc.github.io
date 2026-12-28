@@ -45,7 +45,7 @@ nav_order: 2
 
 <p class="pf-meta">Public v0.9.0 · Free for personal use, source viewable</p>
 
-A macOS app that places windows with the keyboard alone: choose a monitor, a split, then a zone. [Read the Zonepad case]({% link _projects/zonepad.md %})
+A macOS app that places windows with the keyboard alone: choose a monitor, a split, then a zone. [Read the Zonepad case]({% link _projects/zonepad.md %}) · [Source code](https://github.com/Bruce-BC/zonepad) · [v0.9.0 release](https://github.com/Bruce-BC/zonepad/releases/tag/v0.9.0)
 
 <figure class="pf-demo">
   <picture>
@@ -57,9 +57,9 @@ A macOS app that places windows with the keyboard alone: choose a monitor, a spl
 
 ## Pointype
 
-<p class="pf-meta">Private prototype · v0.1.0</p>
+<p class="pf-meta">Source release in preparation</p>
 
-A macOS app for finding and clicking anything on screen by typing its text, without using the mouse. [Read the Pointype case]({% link _projects/pointype.md %})
+Type some text, and Pointype searches your open windows for it, lists each match with its app, window and position, and takes you to the one you choose. It can also click a button or link in the front window when you type its text. [Read the Pointype case]({% link _projects/pointype.md %})
 
 ## Literature Atlas
 

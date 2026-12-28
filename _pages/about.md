@@ -134,6 +134,7 @@ I also engineer the AI agents I work with. I write the specification and the acc
   <li><span class="pf-label">July–October 2026</span><strong>Wittgenbio</strong>Computational Biology Research, concurrent with MicrobiotiX</li>
   <li><span class="pf-label">March 2020–November 2025</span><strong>Sanigen</strong>Bioinformatics Team Lead · Senior Researcher</li>
   <li><span class="pf-label">2008–2018</span><strong>Kyungpook National University</strong>M.S. Medical Science · B.S. Biotechnology</li>
+  <li class="pf-career__independent"><span class="pf-label">December 2026–present · Personal projects, not company employment</span><strong>Independent macOS apps</strong><a href="{% link _projects/zonepad.md %}">Zonepad</a> places windows with the keyboard alone (<a href="https://github.com/Bruce-BC/zonepad">source code</a>, <a href="https://github.com/Bruce-BC/zonepad/releases/tag/v0.9.0">v0.9.0 release</a>). <a href="{% link _projects/pointype.md %}">Pointype</a> searches the text in open windows and takes you to the match (source release in preparation).</li>
 </ul>
 
 See the [experience page]({% link _pages/experience.md %}) for responsibilities by company.

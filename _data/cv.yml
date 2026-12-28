@@ -45,6 +45,14 @@ cv:
           - Provided technical support to clients and internal researchers and operated analysis infrastructure.
           - Contributed to the technology-special listing task force and prepared technical-evaluation and listing-review materials.
 
+      - company: Personal projects, not company employment
+        position: Independent macOS Apps
+        start_date: 2026-12
+        end_date: present
+        highlights:
+          - "Zonepad: A macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable. [Source code](https://github.com/Bruce-BC/zonepad) · [v0.9.0 release](https://github.com/Bruce-BC/zonepad/releases/tag/v0.9.0)"
+          - "Pointype: A macOS app for global text search: type some text, see where it appears across open windows, and go to the match you choose. Source release in preparation."
+
     Education:
       - institution: Kyungpook National University School of Medicine
         location: Daegu, South Korea
@@ -91,13 +99,9 @@ cv:
         highlights:
           - Prioritized an approximately 17 kb region for experimental follow-up.
 
-    Independent Software and AI Engineering:
+    Independent AI Engineering:
       - label: AI-agent system
         details: Shared rules, automatic checks and session handoffs for Claude Code and Codex, in daily use.
-      - label: Zonepad
-        details: A macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable.
-      - label: Pointype
-        details: A macOS app for finding and clicking anything on screen by typing its text. Private prototype.
       - label: Literature Atlas
         details: Maps a Zotero library for reading and search. Public, MIT.
 

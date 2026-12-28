@@ -39,6 +39,11 @@ I also engineer the AI agents I work with. I write the specification and the acc
   Responsibilities and results are described in projects 06-08.
 ])
 
+#role("Independent macOS apps", "Personal projects, not company employment", "2026.12 - PRESENT", [
+  - *Zonepad*: A macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable. #link("https://github.com/Bruce-BC/zonepad")[Source code] · #link("https://github.com/Bruce-BC/zonepad/releases/tag/v0.9.0")[v0.9.0 release]
+  - *Pointype*: A macOS app for global text search: type some text, see where it appears across open windows, and go to the match you choose. Source release in preparation.
+])
+
 #pagebreak()
 #kicker("Project 01 · MicrobiotiX · In development")
 #linebreak()
@@ -174,15 +179,20 @@ A macOS app that places windows with the keyboard alone: choose a monitor, a spl
 
 *How.* I wrote numbered requirements and reviewed each round; AI agents wrote most of the code.
 
-*Licence.* Free for personal use, source viewable.
+*Licence.* Free for personal use, source viewable. #link("https://github.com/Bruce-BC/zonepad")[Source code] · #link("https://github.com/Bruce-BC/zonepad/releases/tag/v0.9.0")[v0.9.0 release]
 
-#section("POINTYPE · PRIVATE V0.1.0")
-A macOS app for finding and clicking anything on screen by typing its text, without using the mouse.
+#section("POINTYPE · GLOBAL TEXT SEARCH")
+Type some text, and Pointype searches your open windows for it, lists each match with its app, window and position, and takes you to the one you choose.
 
-- A search across buttons, links and text in open windows.
+- Finds text in covered windows, minimized windows and hidden apps.
+- Skips password fields.
+- Gives the same results in the search panel and in the `pointype find <text>` command.
+- It can also click a button or link in the front window when you type its text.
 - 70 of 75 requirements pass.
 
-#note[Private prototype, modelled on the behaviour of an existing commercial app. Not distributed.]
+*Limits.* Windows in other macOS Spaces cannot be read; Pointype reports how many there are. It cannot find text inside images or in apps that provide no accessibility information. Moving to a match inside a background tab works only in some cases.
+
+#note[Source release in preparation. Modelled on the behaviour of an existing commercial app.]
 
 #pagebreak()
 #kicker("Project 06 · Sanigen · Platform")
