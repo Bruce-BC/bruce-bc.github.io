@@ -2,17 +2,14 @@
 layout: page
 title: Experience
 permalink: /experience/
-description: Company-by-company summary of responsibilities, contributions, and evidence-backed outcomes.
+description: What I did at each company, newest first. My own projects are at the end.
 nav: true
 nav_order: 3
 ---
 
-This page summarizes my work by company. It is intentionally limited to public, non-confidential information: internal identifiers, private datasets, undisclosed targets, and proprietary implementation details are excluded.
-
 ## MicrobiotiX
 
-**[Phage]**<br>
-**Senior Researcher · Bioinformatics · July 2026–present**
+<p class="pf-meta">Senior Researcher, Bioinformatics · Jul 2026 – present · phage genomics</p>
 
 - Analyze bacterial and phage genomes; compare receptor-binding proteins by sequence and structure.
 - Designed and built a genome database with a web interface, access control and links from analysis results to their source files.
@@ -38,21 +35,17 @@ Case studies: [genome database]({% link _projects/genome-database.md %}), [in si
 
 ## Wittgenbio
 
-**[Single cell]**<br>
-**Computational Biology Research · July–October 2026**
+<p class="pf-meta">Computational Biology Research · Jul – Oct 2026, alongside MicrobiotiX · single-cell analysis</p>
 
-Concurrent role alongside employment at MicrobiotiX (approximately three months).
-
-- **Atlas construction**: standardized expression matrices and metadata from public studies; performed QC, cross-study integration and clustering and prepared H5AD data.
+- Atlas construction: standardized expression matrices and metadata from public studies; performed QC, cross-study integration and clustering and prepared H5AD data.
 - Assigned cell-type labels using cluster-marker expression and author annotations; produced cell-level annotations and marker summaries.
-- **Marker discovery**: annotated cell types and analyzed expression in an externally supplied normal-tissue atlas; compared tumor and patient/specimen expression and prepared a table of CRC marker candidates using normal-tissue expression filters.
+- Marker discovery: annotated cell types and analyzed expression in an externally supplied normal-tissue atlas; compared tumor and patient/specimen expression and prepared a table of CRC marker candidates using normal-tissue expression filters. The filter uses RNA expression to rank candidates; clinical safety and efficacy need separate validation.
 
 [View the CRC marker discovery and atlas case study]({% link _projects/bulk-to-single-cell-and-virtual-cell.md %}).
 
 ## Sanigen
 
-**[Bacteria / Metagenome / Phage / Transcriptomics]**<br>
-**Bioinformatics Team Lead · Senior Researcher · March 2020–November 2025**
+<p class="pf-meta">Bioinformatics Team Lead, Senior Researcher · Mar 2020 – Nov 2025 · bacteria, metagenomes, phages, transcriptomes</p>
 
 ### Genome analysis
 
@@ -100,8 +93,6 @@ This is my own work, separate from the company roles above.
 
 ### macOS apps
 
-**December 2026–present**
-
 - **[Zonepad]({% link _projects/zonepad.md %})**: a macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable. [Source code](https://github.com/Bruce-BC/zonepad) · [v0.9.0 release](https://github.com/Bruce-BC/zonepad/releases/tag/v0.9.0)
 - **[Pointype]({% link _projects/pointype.md %})**: a macOS app for global text search: type some text, see where it appears across open windows, and go to the match you choose. Built for my own use; source code is private.
 
@@ -109,11 +100,8 @@ This is my own work, separate from the company roles above.
 
 - **AI-agent system**: shared rules, automatic checks and session handoffs for Claude Code and Codex, in daily use.
 - **Literature Atlas**: maps a Zotero library for reading and search. Public, MIT.
+- **[herdr-blink, extended]({% link _projects/herdr-blink.md %})**: a fork of an MIT-licensed terminal session switcher, extended with a per-project progress view. Runs on my machine; my changes are not yet published.
 
 [See how I work with AI agents]({% link _pages/vibe-coding.md %}).
 
-## Evidence boundary
-
-Off-target filtering here uses RNA expression to prioritize candidates; clinical safety and efficacy require separate validation. RNA count/alignment delivery is separate from completed differential-expression or enrichment analysis. Computational predictions require experimental validation.
-
-[View the concise responsibility summaries in the CV]({% link _pages/cv.md %}).
+[The CV]({% link _pages/cv.md %}) has the same history in short form.

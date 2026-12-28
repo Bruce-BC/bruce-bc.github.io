@@ -8,6 +8,8 @@ category: genomics
 related_publications: true
 ---
 
+<p class="pf-meta">Sanigen · 2 papers (2023) · 1 joint patent (2022)</p>
+
 ## Objective
 
 Support simultaneous detection and identification of foodborne pathogens in complex matrices using a targeted next-generation sequencing panel.
@@ -26,6 +28,4 @@ I contributed bioinformatics and comparative-genomics analysis to panel developm
 - One joint patent contribution in 2022 for an NGS-based primer set and detection method for foodborne bacteria.
 - The corresponding records are listed on the [Publications]({% link _pages/publications.md %}) page.
 
-## Boundary
-
-Publication and patent records document the collaborative result. They do not imply sole authorship, sole invention, or universal performance across matrices that were not evaluated.
+These are team results. My part was the analysis code, QA/QC and interpretation; performance was evaluated only in the matrices the papers describe.

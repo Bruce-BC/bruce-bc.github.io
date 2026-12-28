@@ -2,41 +2,50 @@
 layout: page
 title: Projects
 permalink: /projects/
-description: Applied bioinformatics systems, research workflows, and evidence-backed outcomes.
+description: Work cases grouped by company, newest first. My own projects are listed last.
 nav: true
 nav_order: 1
-display_categories:
-  - key: phage
-    title: Phage and protein
-  - key: genomics
-    title: Genomics and pipelines
-  - key: operations
-    title: Operations
-  - key: software
-    title: Personal projects
-    note: These are my own projects, separate from company work.
+groups:
+  - name: MicrobiotiX
+    when: Jul 2026 – present
+    items:
+      - { slug: genome-database, meta: in development }
+      - { slug: in-silico-rbp-analysis }
+      - { slug: klebsiella-phage-genomics-and-tail-design }
+      - { slug: phage-assembly-and-annotation }
+  - name: Wittgenbio
+    when: Jul – Oct 2026
+    items:
+      - { slug: bulk-to-single-cell-and-virtual-cell }
+  - name: Sanigen
+    when: Mar 2020 – Nov 2025
+    items:
+      - { slug: integrated-microbial-genomics-platform }
+      - { slug: analysis-operations-and-qa }
+      - { slug: comparative-genomics-marker-discovery }
+      - { slug: foodborne-pathogen-ngs-panel, meta: 2 papers · 1 joint patent }
+  - name: Personal projects
+    note: My own work, separate from the company roles above.
+    items:
+      - { slug: ai-agent-engineering, meta: in daily use }
+      - { slug: zonepad, meta: macOS app · public v0.9.0 }
+      - { slug: pointype, meta: macOS app · private source }
+      - { slug: herdr-blink, meta: fork of an MIT project }
+      - { slug: phage-lifestyle-evidence-prototype, meta: independent research prototype }
 ---
 
-<div class="projects">
-  <h2 class="category" id="featured">Featured company work</h2>
-  {% assign featured_projects = site.projects | where_exp: "project", "project.featured" | sort: "featured" %}
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in featured_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% for category in page.display_categories %}
-  <h2 class="category" id="{{ category.key }}">{{ category.title }}</h2>
-  {% if category.note %}<p>{{ category.note }}</p>{% endif %}
-  {% assign sorted_projects = site.projects | where: "category", category.key | where_exp: "project", "project.featured == nil" | sort: "importance" %}
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% endfor %}
-</div>
+{% for group in page.groups %}
+<h2 id="{{ group.name | slugify }}">{{ group.name }}{% if group.when %} <span class="pf-rows__meta">{{ group.when }}</span>{% endif %}</h2>
+{% if group.note %}<p class="pf-group-note">{{ group.note }}</p>{% endif %}
+<ul class="pf-rows">
+  {%- for item in group.items -%}
+    {%- assign p = site.projects | where_exp: "x", "x.slug == item.slug" | first -%}
+    {%- if p %}
+  <li>
+    <div class="pf-rows__head"><a class="pf-rows__title" href="{{ p.url | relative_url }}">{{ p.title }}</a>{% if item.meta %}<span class="pf-rows__meta">{{ item.meta }}</span>{% endif %}</div>
+    <p>{{ p.description }}</p>
+  </li>
+    {%- endif -%}
+  {%- endfor %}
+</ul>
+{% endfor %}

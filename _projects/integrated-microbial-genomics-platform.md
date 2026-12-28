@@ -9,6 +9,8 @@ category: genomics
 related_publications: false
 ---
 
+<p class="pf-meta">Sanigen · 2020–2025</p>
+
 ## Problem
 
 Analysis services tend to fragment as each assay accumulates separate scripts, environments, quality checks, and report conventions. The result may be scientifically sound but difficult to reproduce, review, or operate consistently.
@@ -73,7 +75,7 @@ The active hybrid path in the inspected Sanigen workflow evidence supports both 
 - **Profile-specific logic:** assay methods remain modular instead of being forced into a single monolithic script.
 - **Reviewable failure:** failed checks stop or flag the run before interpretation and delivery.
 
-## Not mapped as active workflow nodes
+## Tools present but not in the active path
 
 The Sanigen evidence also distinguishes a few non-active or not-currently-wired items that I intentionally left out of the active workflow tables above.
 
@@ -88,6 +90,3 @@ The Sanigen evidence also distinguishes a few non-active or not-currently-wired 
 
 The platform consolidated four major analysis types under a common operational model and became the basis for recurring microbial-genomics work. Its reporting layer retained the scientific outputs needed for review—including denoising summaries, rarefaction, ordination and taxonomy—alongside execution logs and versioned deliverables. The public [Bioinformatics_pipeline](https://github.com/Bruce-BC/Bioinformatics_pipeline) repository shows a subset of the workflow approach; client data and production-only components are not public.
 
-## Boundary
-
-This page describes architecture and operating practice, not a claim that every assay uses identical methods or thresholds. Tool choice and acceptance criteria remain assay- and project-specific.

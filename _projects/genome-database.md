@@ -10,24 +10,11 @@ related_publications: false
 ---
 
 
-<p class="pf-meta">MicrobiotiX · 2026–present · In development</p>
+<p class="pf-meta">MicrobiotiX · 2026–present · in development</p>
 
 <p class="pf-lead">Genome files collected over years are hard to search, compare or trust. I designed and built a database that links genome files to their samples, quality checks and analysis history.</p>
 
-<div class="pf-facts">
-  <div>
-    <h2>My role</h2>
-    <p>I set the requirements, data rules and review criteria and built it with AI coding agents.</p>
-  </div>
-  <div>
-    <h2>What I built</h2>
-    <p>A genome database for bacteria and phages with a web interface and access control.</p>
-  </div>
-  <div>
-    <h2>Status</h2>
-    <p>Core functions are implemented; development continues.</p>
-  </div>
-</div>
+I set the requirements, data rules and review criteria, and built it with AI coding agents: a genome database for bacteria and phages with a web interface and access control. The core functions are implemented and development continues.
 
 ## Workflow
 
@@ -41,6 +28,3 @@ related_publications: false
 - Control who can see and change data.
 - Keep the original files unchanged.
 
-## Limits
-
-This page describes the purpose of the system and what has been implemented. Internal data and design details are not public.

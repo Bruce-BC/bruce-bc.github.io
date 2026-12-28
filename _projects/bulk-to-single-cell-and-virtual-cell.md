@@ -9,9 +9,7 @@ category: genomics
 related_publications: false
 ---
 
-**Wittgenbio · Computational Biology Research · July–October 2026**
-
-Concurrent role alongside employment at MicrobiotiX (approximately three months).
+<p class="pf-meta">Wittgenbio · Computational Biology Research · Jul – Oct 2026, alongside MicrobiotiX</p>
 
 I built a **colorectal cancer (CRC) single-cell atlas** from public studies and used it for **marker discovery**, comparing tumor with normal-tissue expression to prepare a table of marker candidates.
 
@@ -30,7 +28,5 @@ I built a **colorectal cancer (CRC) single-cell atlas** from public studies and 
 - Annotated cell types and analyzed expression in an externally supplied normal-tissue atlas.
 - Compared tumor with normal-tissue expression, and expression between patients and specimens.
 - Prepared a table of CRC marker candidates using normal-tissue expression filters, with comparisons by cell type, tissue and patient/specimen.
-
-## Limits
 
 These are RNA-level candidates; protein abundance, clinical safety and treatment response are not established.

@@ -8,6 +8,8 @@ category: operations
 related_publications: false
 ---
 
+<p class="pf-meta">Sanigen · 2020–2025 · Team lead</p>
+
 ## Operating model
 
 As team lead, I connect technical execution with project communication: clarify the biological question, select the analysis profile, monitor quality, review interpretation, and package a result that can be traced back to inputs and parameters.
@@ -36,7 +38,5 @@ Retained communications and delivered outputs support these examples. No complet
 - Technical quality gates before biological interpretation
 - Structured review and deliverable packaging
 - A feedback path for reruns, clarification, and retained provenance
-
-## Boundary
 
 The shared platform has four execution profiles: 16S, ITS, WGS and hybrid assembly. RNA and other research analyses are broader service work, not additional profiles of that platform. Gene-count delivery does not establish completed differential-expression or enrichment analysis; external RNA QC and method evaluation do not establish regulatory qualification or therapeutic efficacy.

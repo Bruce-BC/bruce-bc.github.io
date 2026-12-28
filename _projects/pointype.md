@@ -9,24 +9,11 @@ related_publications: false
 ---
 
 
-<p class="pf-meta">Independent · 2026 · Private source</p>
+<p class="pf-meta">Personal project · 2026 · private source</p>
 
 <p class="pf-lead">Type some text, and Pointype searches your open windows for it, lists each match with its app, window and position, and takes you to the one you choose.</p>
 
-<div class="pf-facts">
-  <div>
-    <h2>My role</h2>
-    <p>I set the requirements and review the app against them.</p>
-  </div>
-  <div>
-    <h2>What I built</h2>
-    <p>A global text search for macOS, available from a shortcut panel and from the command line.</p>
-  </div>
-  <div>
-    <h2>Status</h2>
-    <p>Built for my own use. Source code is private.</p>
-  </div>
-</div>
+It is a global text search for macOS that opens from a shortcut panel or the command line. I set the requirements and review the app against them. I built it for my own use, and the source code is private.
 
 ## Global search
 

@@ -59,6 +59,4 @@ reading-list     ▓▓▓▓▓▓▓▓░░░░░░░░   50%   3/6  d
 
 40 commits between 26 and 28 December 2026, about 13,000 added lines across 29 files. The number of Rust test functions went from 47 to 203, and the last recorded test run passed 178 of 178.
 
-## Limits
-
-This is a personal tool shaped around my own way of running sessions. The original author's work is credited above; the license is MIT.
+This is a personal tool shaped around the way I run sessions. The original work is dartyuhov's, under the MIT license.

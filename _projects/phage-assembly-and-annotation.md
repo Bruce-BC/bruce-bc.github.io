@@ -8,6 +8,8 @@ category: phage
 related_publications: false
 ---
 
+<p class="pf-meta">MicrobiotiX · 2026</p>
+
 ## Objective
 
 Produce reviewable bacteriophage genome assemblies and annotations while keeping assembly confidence separate from biological interpretation.
@@ -30,7 +32,5 @@ The work produced compact, reviewable genome packages and a clearer separation b
 ## Tn-seq pipeline checked against public data
 
 I built a phage Tn-seq (transposon insertion sequencing) pipeline and tested it on published datasets. Processed 73 public sequencing runs and reproduced the published results in every comparison made with the authors' tables.
-
-## Boundary
 
 A one-contig assembly is not automatically a complete, circular, or correctly oriented genome. Completion claims still require read-support and terminal-structure checks appropriate to the phage and sequencing design.

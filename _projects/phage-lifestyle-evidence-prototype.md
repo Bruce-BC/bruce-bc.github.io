@@ -8,6 +8,8 @@ category: phage
 related_publications: false
 ---
 
+<p class="pf-meta">Personal project · independent research prototype</p>
+
 ## Research question
 
 Can existing tools be combined into an end-to-end system that distinguishes lytic and lysogenic phages while preserving conflicting evidence—and then helps prioritize phages relevant to resistant bacterial hosts?
@@ -29,7 +31,5 @@ A related candidate-discovery layer considers bacterial surface biology—such a
 ## Current status and publication potential
 
 This is an **independent research prototype**. It becomes publication-grade when tested against an external, leakage-controlled benchmark and compared with both individual tools and simple baselines. Useful novelty would come from demonstrably better calibration, interpretable disagreement handling, or experimentally supported host-range prioritization—not merely chaining existing programs.
-
-## Boundary
 
 Lifestyle prediction and host-range prediction answer different questions. Neither genomic similarity nor bacterial receptor variation alone proves adsorption, infection, or lytic activity; wet-lab validation remains essential.
