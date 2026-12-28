@@ -4,7 +4,6 @@ title: AI-Agent Engineering
 description: Shared rules, automatic checks and written handoffs that keep AI coding agents accountable.
 img:
 importance: 1
-featured: 3
 category: software
 related_publications: false
 mermaid:

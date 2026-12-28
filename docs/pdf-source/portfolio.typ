@@ -11,7 +11,7 @@
 #let microbiotix = ("MicrobiotiX", "Senior Researcher · Bioinformatics", "2026.07 - PRESENT")
 #let wittgenbio = ("Wittgenbio", "Computational Biology Research", "2026.07 - 2026.10")
 #let sanigen = ("Sanigen", "Bioinformatics Team Lead · Senior Researcher", "2020.03 - 2025.11")
-#let independent = ("Independent", "Personal projects, not company employment", "2026 - PRESENT")
+#let independent = ("Personal projects", "Not company employment", "2026 - PRESENT")
 #let limit(body) = text(size: 9pt, fill: muted, body)
 #let entry(target, title, body) = (
   link(target, text(weight: "bold", title)),
@@ -44,8 +44,8 @@ I also engineer the AI agents I work with. I write the specification and the acc
 #grid(columns: (1fr, 1fr), column-gutter: 14pt, row-gutter: 9pt,
   [*Phage genomics and protein analysis* \ Genome assessment, receptor-binding protein comparison by sequence and structure, and reference databases.],
   [*Research databases and pipelines* \ A genome database for bacteria and phages, and shared workflows for 16S, ITS, WGS and hybrid assembly.],
-  [*AI-agent engineering* \ Shared rules, automated checks and session handoffs for Claude Code and Codex, in daily use.],
   [*Team and service leadership* \ Nearly six years at Sanigen, leading the bioinformatics team and its NGS analysis service.],
+  [*AI-agent engineering* \ Shared rules, automated checks and session handoffs for Claude Code and Codex, in daily use.],
 )
 
 #section("WORK BY COMPANY")
@@ -63,7 +63,8 @@ I also engineer the AI agents I work with. I write the specification and the acc
   entry(<platform>, "Genomics platform", [One Snakemake platform for 16S, ITS, WGS and hybrid assembly.]),
   entry(<service>, "Team and service", [Led the bioinformatics team and its NGS analysis service.]),
 )
-#contents("Independent · Personal projects, not company employment", "2026 - PRESENT",
+#section("PERSONAL PROJECTS")
+#contents("My own work, not company employment", "2026 - PRESENT",
   entry(<agents>, "AI-agent engineering", [One shared set of rules, checks and handoffs, in daily use.]),
   entry(<apps>, "Zonepad and Pointype", [Two macOS apps: window placement and global text search.]),
 )

@@ -136,12 +136,6 @@ a.pf-card:focus-visible {
   margin: 0;
 }
 
-.pf-career .pf-career__independent {
-  grid-column: 1 / -1;
-  padding-top: 1rem;
-  border-top: 1px solid var(--global-divider-color);
-}
-
 .pf-career strong,
 .pf-career span {
   display: block;

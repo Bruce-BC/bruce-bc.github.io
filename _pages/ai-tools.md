@@ -4,7 +4,7 @@ title: AI & Tools
 permalink: /ai-tools/
 description: How I work with AI coding agents, and the tools I have built with them.
 nav: true
-nav_order: 2
+nav_order: 5
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}?v={{ site.time | date: '%s' }}">

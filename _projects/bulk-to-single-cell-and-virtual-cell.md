@@ -4,7 +4,7 @@ title: CRC Marker Discovery and Single-Cell Atlas
 description: A CRC single-cell atlas built from public studies, and marker candidates from tumor and normal-tissue comparison.
 img:
 importance: 2
-featured: 5
+featured: 3
 category: genomics
 related_publications: false
 mermaid:

@@ -4,7 +4,6 @@ title: Zonepad
 description: A macOS app that places windows with the keyboard alone.
 img:
 importance: 2
-featured: 6
 category: software
 related_publications: false
 mermaid:

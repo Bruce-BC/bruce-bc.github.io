@@ -48,18 +48,7 @@ I also engineer the AI agents I work with. I write the specification and the acc
   - Contributed to the technology-special listing task force and prepared technical-evaluation and listing-review materials.
 ])
 
-#role("Independent macOS apps", "Personal projects, not company employment", "2026.12 - PRESENT", [
-  - *Zonepad*: A macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable. #link("https://github.com/Bruce-BC/zonepad")[Source code] · #link("https://github.com/Bruce-BC/zonepad/releases/tag/v0.9.0")[v0.9.0 release]
-  - *Pointype*: A macOS app for global text search: type some text, see where it appears across open windows, and go to the match you choose. Built for my own use; source code is private.
-])
-
-#section("INDEPENDENT AI ENGINEERING")
-- *AI-agent system*: Shared rules, automatic checks and session handoffs for Claude Code and Codex, in daily use.
-- *Literature Atlas*: Maps a Zotero library for reading and search. Public, MIT.
-
-#pagebreak()
-
-#section("SELECTED PROJECTS")
+#section("SELECTED COMPANY PROJECTS")
 
 #grid(columns: (1fr, 1fr), column-gutter: 14pt, row-gutter: 12pt,
   [
@@ -99,6 +88,12 @@ I also engineer the AI agents I work with. I write the specification and the acc
     Compared complete microbial genomes to identify candidate marker regions and assess their specificity, conservation, and suitability for downstream assays. Prioritized an approximately 17 kb region for experimental follow-up.
   ],
 )
+
+#section("PERSONAL PROJECTS")
+- *AI-agent system*: Shared rules, automatic checks and session handoffs for Claude Code and Codex, in daily use.
+- *Zonepad*: A macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable. #link("https://github.com/Bruce-BC/zonepad")[Source code] · #link("https://github.com/Bruce-BC/zonepad/releases/tag/v0.9.0")[v0.9.0 release]
+- *Pointype*: A macOS app for global text search: type some text, see where it appears across open windows, and go to the match you choose. Built for my own use; source code is private.
+- *Literature Atlas*: Maps a Zotero library for reading and search. Public, MIT.
 
 #section("TECHNICAL SKILLS")
 #grid(columns: (44mm, 1fr), row-gutter: 6pt,
