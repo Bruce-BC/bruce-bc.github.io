@@ -6,12 +6,8 @@ img:
 importance: 3
 category: software
 related_publications: false
-mermaid:
-  enabled: true
-  zoomable: true
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <p class="pf-meta">Independent · 2026 · Private source</p>
 
@@ -38,19 +34,7 @@ mermaid:
 - Skips password fields.
 - Gives the same results in the search panel and in the `pointype find <text>` command.
 
-<div class="project-tool-workflow" data-workflow-id="pointype_flow" markdown="1">
-
-```mermaid
-flowchart LR
-    typed_text[Typed text] --> window_search[Search open windows]
-    window_search --> match_list[List app, window and position]
-    match_list --> go_to_match[Go to the chosen match]
-    class window_search,match_list,go_to_match project-tool-node
-```
-
-{% include project_tool_explorer.liquid project=page.slug workflow="pointype_flow" %}
-
-</div>
+{% include workflow.liquid id="pointype_flow" %}
 
 ## Click by typing
 

@@ -110,7 +110,7 @@ This is my own work, separate from the company roles above.
 - **AI-agent system**: shared rules, automatic checks and session handoffs for Claude Code and Codex, in daily use.
 - **Literature Atlas**: maps a Zotero library for reading and search. Public, MIT.
 
-[View AI & Tools]({% link _pages/ai-tools.md %}).
+[See how I work with AI agents]({% link _pages/vibe-coding.md %}).
 
 ## Evidence boundary
 

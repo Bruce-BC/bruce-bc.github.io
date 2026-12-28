@@ -8,7 +8,6 @@ category: phage
 related_publications: false
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <style>
   .post-description {

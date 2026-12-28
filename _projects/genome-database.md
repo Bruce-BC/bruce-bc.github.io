@@ -7,12 +7,8 @@ importance: 1
 featured: 1
 category: genomics
 related_publications: false
-mermaid:
-  enabled: true
-  zoomable: true
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <p class="pf-meta">MicrobiotiX · 2026–present · In development</p>
 
@@ -35,20 +31,7 @@ mermaid:
 
 ## Workflow
 
-<div class="project-tool-workflow" data-workflow-id="genome_registration" markdown="1">
-
-```mermaid
-flowchart LR
-    incoming_files[Incoming genome files] --> file_checks[Checks before registration]
-    file_checks --> sample_link[Link to sample]
-    sample_link --> analysis_history[Quality and analysis history]
-    analysis_history --> web_search[Search and compare]
-    class file_checks,sample_link,analysis_history,web_search project-tool-node
-```
-
-{% include project_tool_explorer.liquid project=page.slug workflow="genome_registration" %}
-
-</div>
+{% include workflow.liquid id="genome_registration" %}
 
 ## What it is designed to do
 

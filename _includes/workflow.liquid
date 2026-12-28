@@ -1,0 +1,31 @@
+{%- comment -%}
+  Static workflow figure. Usage: {% include workflow.liquid id="genome_registration" title="..." %}
+  Data: _data/workflows.yml. Styles: .wf in assets/css/portfolio.css.
+{%- endcomment -%}
+{%- assign wf = site.data.workflows[include.id] -%}
+{%- if wf -%}
+  <figure class="wf" style="--wf-n: {{ wf.steps.size }}">
+    {%- if include.title %}<p class="wf-title">{{ include.title }}</p>{% endif %}
+    <ol class="wf-line">
+      {%- for step in wf.steps -%}
+        <li class="wf-step{% if step.stops.size > 1 %} wf-step--split{% endif %}">
+          <span class="wf-n" aria-hidden="true">{{ forloop.index }}</span>
+          <ul class="wf-stops">
+            {%- for stop in step.stops -%}
+              <li class="wf-stop">
+                <span class="wf-label">{{ stop.label }}</span>
+                {%- if stop.tools %}<span class="wf-tools">{{ stop.tools }}</span>{% endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if wf.loop or include.caption -%}
+      <figcaption>
+        {%- if wf.loop %}<span class="wf-loop">↺ {{ wf.loop }}</span>{% endif -%}
+        {%- if include.caption %} {{ include.caption }}{% endif -%}
+      </figcaption>
+    {%- endif -%}
+  </figure>
+{%- endif -%}

@@ -6,9 +6,6 @@ img:
 importance: 4
 category: genomics
 related_publications: true
-mermaid:
-  enabled: true
-  zoomable: true
 ---
 
 ## Objective
@@ -17,23 +14,7 @@ Support simultaneous detection and identification of foodborne pathogens in comp
 
 ## Development loop
 
-<div class="project-tool-workflow" data-workflow-id="panel_development_loop" markdown="1">
-
-```mermaid
-flowchart LR
-    target_organisms[Target organisms] --> marker_primer_design[Marker and primer design]
-    marker_primer_design --> panel_construction[Panel construction]
-    panel_construction --> matrix_specific_evaluation[Matrix-specific evaluation]
-    matrix_specific_evaluation --> sequence_analysis[Sequence analysis]
-    sequence_analysis --> performance_review[Sensitivity and specificity review]
-    performance_review -->|Refine| marker_primer_design
-    performance_review -->|Report| publication_patent_evidence[Publication and patent evidence]
-    class marker_primer_design,panel_construction,matrix_specific_evaluation,sequence_analysis,performance_review,publication_patent_evidence project-tool-node
-```
-
-{% include project_tool_explorer.liquid project=page.slug workflow="panel_development_loop" %}
-
-</div>
+{% include workflow.liquid id="panel_development_loop" %}
 
 ## Contribution
 

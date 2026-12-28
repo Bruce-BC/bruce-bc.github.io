@@ -7,9 +7,6 @@ importance: 2
 featured: 3
 category: genomics
 related_publications: false
-mermaid:
-  enabled: true
-  zoomable: true
 ---
 
 **Wittgenbio · Computational Biology Research · July–October 2026**
@@ -20,22 +17,7 @@ I built a **colorectal cancer (CRC) single-cell atlas** from public studies and 
 
 ## Workflow
 
-<div class="project-tool-workflow" data-workflow-id="single_cell_rnaseq_workflow" markdown="1">
-
-```mermaid
-flowchart LR
-    single_cell_datasets[Single-cell RNA-seq datasets] --> metadata_standardization[H5AD and metadata standardization]
-    metadata_standardization --> cell_quality_control[Cell-level quality control]
-    cell_quality_control --> study_integration[Normalization and multi-study integration]
-    study_integration --> clustering_annotation[Clustering and cell-type annotation]
-    clustering_annotation --> tumor_normal_evidence[Tumor and normal-tissue evidence]
-    tumor_normal_evidence --> provenance_review[CRC marker candidate table]
-    class metadata_standardization,cell_quality_control,study_integration,clustering_annotation,tumor_normal_evidence,provenance_review project-tool-node
-```
-
-{% include project_tool_explorer.liquid project=page.slug workflow="single_cell_rnaseq_workflow" %}
-
-</div>
+{% include workflow.liquid id="single_cell_rnaseq_workflow" %}
 
 ## Atlas construction
 

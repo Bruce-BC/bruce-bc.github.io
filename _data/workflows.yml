@@ -1,0 +1,177 @@
+# Static workflow figures, rendered by _includes/workflow.liquid.
+# Each workflow is a list of steps left to right (top to bottom on phones).
+# A step with several stops shows parallel branches that run at the same point.
+# `tools` is a short line printed under the stop; leave it out when no named tool applies.
+# `loop` is printed under the figure for a step that sends work back to an earlier one.
+
+agent_workflow:
+  steps:
+    - stops: [{ label: Specification and acceptance tests }]
+    - stops: [{ label: Lead session assigns work, tools: Claude Code }]
+    - stops: [{ label: Worker sessions implement, tools: Claude Code · Codex }]
+    - stops: [{ label: Automatic checks, tools: before commit · at session end }]
+    - stops: [{ label: My review }]
+  loop: Repeated mistakes become new rules or checks, and the next round starts from the specification.
+
+operating_model:
+  steps:
+    - stops: [{ label: Request and biological question }]
+    - stops: [{ label: Scope and metadata review }]
+    - stops: [{ label: Workflow selection }]
+    - stops: [{ label: Execution and QC }]
+    - stops: [{ label: Review gate }]
+    - stops: [{ label: Interpretation }]
+    - stops: [{ label: Report and data package }]
+  loop: Results that fail the review gate go back to workflow selection; accepted results keep their provenance for later questions.
+
+single_cell_rnaseq_workflow:
+  steps:
+    - stops: [{ label: Public single-cell datasets }]
+    - stops: [{ label: Matrix and metadata standardization, tools: H5AD }]
+    - stops: [{ label: Cell-level QC }]
+    - stops: [{ label: Multi-study integration }]
+    - stops: [{ label: Clustering and cell-type annotation }]
+    - stops: [{ label: Tumor vs normal-tissue comparison }]
+    - stops: [{ label: Marker candidate table }]
+
+marker_discovery_workflow:
+  steps:
+    - stops: [{ label: Curated complete genomes }]
+    - stops: [{ label: Assembly and annotation checks }]
+    - stops: [{ label: Whole-genome comparison }]
+    - stops: [{ label: Pan-genome and region context }]
+    - stops: [{ label: Candidate intervals }]
+    - stops: [{ label: Specificity and conservation review }]
+    - stops: [{ label: Candidate region and assay constraints }]
+
+panel_development_loop:
+  steps:
+    - stops: [{ label: Target organisms }]
+    - stops: [{ label: Marker and primer design }]
+    - stops: [{ label: Panel construction }]
+    - stops: [{ label: Evaluation by food matrix }]
+    - stops: [{ label: Sequence analysis }]
+    - stops: [{ label: Sensitivity and specificity review }]
+    - stops: [{ label: Papers and patent }]
+  loop: Weak markers went back to design before results were reported.
+
+genome_registration:
+  steps:
+    - stops: [{ label: Incoming genome files }]
+    - stops: [{ label: Checks before registration }]
+    - stops: [{ label: Link to sample }]
+    - stops: [{ label: Quality and analysis history }]
+    - stops: [{ label: Search and compare, tools: web interface }]
+
+shared_execution:
+  steps:
+    - stops: [{ label: FASTQ and metadata }]
+    - stops: [{ label: Metadata validation }]
+    - stops: [{ label: Orchestration, tools: Snakemake }]
+    - stops: [{ label: Isolated environments, tools: Conda · Apptainer · Docker }]
+    - stops: [{ label: QC checkpoints, tools: FastQC · MultiQC }]
+    - stops: [{ label: Versioned reports }]
+
+amplicon_16s_its:
+  steps:
+    - stops: [{ label: Illumina amplicon reads }]
+    - stops: [{ label: Read QC, tools: FastQC · MultiQC }]
+    - stops: [{ label: Import, tools: QIIME 2 }]
+    - stops: [{ label: Denoising, tools: DADA2 }]
+    - stops: [{ label: Taxonomy, tools: feature-classifier }]
+    - stops: [{ label: Phylogeny and diversity, tools: MAFFT · FastTree }]
+    - stops: [{ label: Taxonomy tables and plots }]
+
+wgs_profile:
+  steps:
+    - stops: [{ label: Illumina WGS reads }]
+    - stops: [{ label: Read QC and trimming, tools: FastQC · Trimmomatic }]
+    - stops: [{ label: Assembly, tools: SPAdes }]
+    - stops: [{ label: Filtering and depth check, tools: Bowtie2 · Samtools }]
+    - stops: [{ label: Assembly QC, tools: QUAST · Kraken2 · BUSCO }]
+    - stops: [{ label: Annotation and AMR/VF, tools: Prokka · Abricate }]
+
+hybrid_profile:
+  steps:
+    - stops: [{ label: Illumina and Nanopore reads }]
+    - stops:
+        - { label: Short-read QC, tools: FastQC · Trimmomatic }
+        - { label: Long-read filtering, tools: NanoFilt · NanoPlot }
+    - stops:
+        - { label: Hybrid assembly, tools: Unicycler }
+        - { label: Long-read assembly and polishing, tools: Flye · Pilon }
+    - stops: [{ label: Depth review, tools: Minimap2 · Samtools }]
+    - stops: [{ label: Assembly QC, tools: BUSCO · Kraken2 }]
+    - stops: [{ label: Annotation and genome maps, tools: Prokka · CGView }]
+
+phage_assembly_annotation:
+  steps:
+    - stops: [{ label: Sequencing reads }]
+    - stops: [{ label: Read QC }]
+    - stops: [{ label: Assembly candidates }]
+    - stops: [{ label: Coverage and contiguity review }]
+    - stops: [{ label: One-contig genome }]
+    - stops:
+        - { label: Annotation, tools: Prokka }
+        - { label: Annotation, tools: RAST-tk }
+    - stops: [{ label: Reconciled functional review }]
+    - stops: [{ label: Genome package with caveats }]
+
+lifestyle_evidence_workflow:
+  steps:
+    - stops: [{ label: Phage genome }]
+    - stops:
+        - { label: Genome quality, tools: CheckV }
+        - { label: Annotation and hallmark genes, tools: Pharokka · Phold }
+        - { label: Lifestyle scores, tools: BACPHLIP · PhaTYP }
+    - stops: [{ label: Evidence table }]
+    - stops: [{ label: Agreement and confidence }]
+    - stops:
+        - { label: Lytic candidate }
+        - { label: Lysogenic candidate }
+        - { label: Manual review }
+
+phage_host_ranking:
+  steps:
+    - stops:
+        - { label: Resistant host genomes }
+        - { label: Phage receptor evidence }
+    - stops:
+        - { label: Surface-structure variation }
+        - { label: Receptor and annotation evidence }
+    - stops: [{ label: Compatibility features }]
+    - stops: [{ label: Ranked phage–host candidates }]
+    - stops: [{ label: Experimental validation }]
+
+pointype_flow:
+  steps:
+    - stops: [{ label: Type some text }]
+    - stops: [{ label: Search open windows }]
+    - stops: [{ label: Matches by app, window and position }]
+    - stops: [{ label: Go to the chosen match }]
+
+zonepad_development:
+  steps:
+    - stops: [{ label: Numbered requirements }]
+    - stops: [{ label: Agent implementation }]
+    - stops: [{ label: Automated tests }]
+    - stops: [{ label: My review of each round }]
+  loop: Each review opened the next round of requirements.
+
+lead_worker_handoff:
+  steps:
+    - stops: [{ label: My request }]
+    - stops: [{ label: "Lead writes the brief", tools: goal · scope · done criteria }]
+    - stops: [{ label: Worker builds and self-checks, tools: Claude Code or Codex }]
+    - stops: [{ label: One-page report }]
+    - stops: [{ label: "Lead re-checks independently", tools: rerun · versions · criteria }]
+    - stops: [{ label: Result back to me }]
+
+correction_ladder:
+  steps:
+    - stops: [{ label: Note where the rule lives, tools: pointer }]
+    - stops: [{ label: Rewrite the rule, tools: canonical text }]
+    - stops: [{ label: Add a test, tools: test file }]
+    - stops: [{ label: Block it automatically, tools: hook or gate }]
+    - stops: [{ label: Remove the cause in the tool }]
+  loop: When the same mistake comes back, the fix moves one step to the right.

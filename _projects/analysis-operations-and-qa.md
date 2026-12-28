@@ -6,33 +6,13 @@ img:
 importance: 1
 category: operations
 related_publications: false
-mermaid:
-  enabled: true
-  zoomable: true
 ---
 
 ## Operating model
 
 As team lead, I connect technical execution with project communication: clarify the biological question, select the analysis profile, monitor quality, review interpretation, and package a result that can be traced back to inputs and parameters.
 
-<div class="project-tool-workflow" data-workflow-id="operating_model" markdown="1">
-
-```mermaid
-flowchart LR
-    request_question[Request + biological question] --> scope_review[Scope and metadata review]
-    scope_review --> workflow_selection[Workflow selection]
-    workflow_selection --> execution_qc[Execution + QC]
-    execution_qc --> review_gate{Review gate}
-    review_gate -->|Revise| workflow_selection
-    review_gate -->|Accept| interpretation[Interpretation]
-    interpretation --> report_package[Report + data package]
-    report_package --> feedback_provenance[Feedback + retained provenance]
-    class scope_review,workflow_selection,execution_qc,review_gate,interpretation,report_package,feedback_provenance project-tool-node
-```
-
-{% include project_tool_explorer.liquid project=page.slug workflow="operating_model" %}
-
-</div>
+{% include workflow.liquid id="operating_model" %}
 
 ## Analysis delivery and technical support
 

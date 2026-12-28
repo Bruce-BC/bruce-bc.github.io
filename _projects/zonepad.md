@@ -6,12 +6,8 @@ img:
 importance: 2
 category: software
 related_publications: false
-mermaid:
-  enabled: true
-  zoomable: true
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <p class="pf-meta">Independent · 2026 · Public v0.9.0</p>
 
@@ -49,20 +45,7 @@ mermaid:
 
 ## How it was developed
 
-<div class="project-tool-workflow" data-workflow-id="zonepad_development" markdown="1">
-
-```mermaid
-flowchart LR
-    numbered_requirements[Numbered requirements] --> agent_implementation[Agent implementation]
-    agent_implementation --> automated_tests[Automated tests]
-    automated_tests --> round_review[My review of each round]
-    round_review -->|Next round| numbered_requirements
-    class numbered_requirements,agent_implementation,automated_tests,round_review project-tool-node
-```
-
-{% include project_tool_explorer.liquid project=page.slug workflow="zonepad_development" %}
-
-</div>
+{% include workflow.liquid id="zonepad_development" %}
 
 ## Limits
 

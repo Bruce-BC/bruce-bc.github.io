@@ -6,9 +6,6 @@ img:
 importance: 3
 category: phage
 related_publications: false
-mermaid:
-  enabled: true
-  zoomable: true
 ---
 
 ## Objective
@@ -17,26 +14,7 @@ Produce reviewable bacteriophage genome assemblies and annotations while keeping
 
 ## Workflow
 
-<div class="project-tool-workflow" data-workflow-id="phage_assembly_annotation" markdown="1">
-
-```mermaid
-flowchart LR
-    sequencing_reads[Sequencing reads] --> read_qc[Read QC]
-    read_qc --> assembly_candidates[Assembly candidates]
-    assembly_candidates --> coverage_contiguity_review[Coverage and contiguity review]
-    coverage_contiguity_review --> one_contig_final_assembly[One-contig final assembly]
-    one_contig_final_assembly --> prokka_annotation[Prokka annotation]
-    one_contig_final_assembly --> rast_tk_annotation[RAST-tk annotation]
-    prokka_annotation --> reconciled_functional_review[Reconciled functional review]
-    rast_tk_annotation --> reconciled_functional_review
-    reconciled_functional_review --> portable_workflow_evaluation[ONT portability evaluation]
-    portable_workflow_evaluation --> genome_package_caveats[Genome package + caveats]
-    class read_qc,assembly_candidates,one_contig_final_assembly,prokka_annotation,rast_tk_annotation,reconciled_functional_review,portable_workflow_evaluation project-tool-node
-```
-
-{% include project_tool_explorer.liquid project=page.slug workflow="phage_assembly_annotation" %}
-
-</div>
+{% include workflow.liquid id="phage_assembly_annotation" %}
 
 ## Approach
 

@@ -92,8 +92,8 @@ jobs:
           cache: "npm"
       - name: Install JS deps 📦
         run: npm ci
-      - name: Validate portfolio evidence 🔎
-        run: ruby bin/validate_project_tooling.rb
+      - name: Validate workflow figures 🔎
+        run: ruby bin/validate_workflows.rb
       - name: Update _config.yml ⚙️
         uses: fjogeleit/yaml-update-action@main
         with:
