@@ -90,6 +90,44 @@ article a:hover {
   font-weight: 400;
 }
 
+/* Header: one line from 992px up (wider than the 780px text column); collapsed menu below.
+   Fixed row height so Home (no name link) matches every other page. */
+#navbar > .container {
+  align-items: center;
+  min-height: 44px;
+}
+/* Header: one line from 992px up (wider than the 780px text column); collapsed menu below */
+@media (min-width: 992px) {
+  #navbar > .container {
+    max-width: 1140px;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+  #navbar > .container {
+    flex-wrap: wrap;
+  }
+
+  #navbar .navbar-toggler {
+    display: block;
+  }
+
+  /* the theme's display:flex !important sits in a cascade layer, so hide by height */
+  #navbar .navbar-collapse {
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  #navbar .navbar-collapse:not(.show):not(.collapsing) {
+    height: 0;
+    overflow: hidden;
+  }
+
+  #navbar .navbar-nav {
+    flex-direction: column;
+  }
+}
+
 /* ---------- Home ---------- */
 
 .pf-intro::after {
@@ -671,30 +709,108 @@ article .profile .more-info {
   opacity: 0.75;
 }
 
-/* CV (rendercv layout): no list markers, a date column wide enough for one line */
-.card .list-group,
-article .card ul.list-group {
+/* CV (rendercv layout): flat list like Experience — no cards or shadows, dates as grey text */
+.cv .card,
+.cv .card .list-group-item {
+  border-color: transparent;
+}
+
+.cv .card {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* the theme's mt-3 / p-3 on each card are layered !important; pull the block back to the text column
+   and take the card's spacing out of the heading margin instead */
+.cv {
+  margin: 0 -15px;
+}
+
+.cv .date-column {
+  width: auto;
+  transform: none;
+}
+
+.cv .date-column tbody {
+  display: inline;
+}
+
+.cv .card-title {
+  margin: 0.6rem 0 0.9rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cv .card:first-child .card-title {
+  margin-top: 0;
+}
+
+.cv .list-group,
+article .cv ul.list-group {
   padding-left: 0;
 }
 
-.card .list-group-item {
+.cv .list-group-item {
+  padding: 0 0 1.1rem;
+  border: 0;
+  background: transparent;
   list-style: none;
 }
 
-@media (min-width: 768px) {
-  .card .list-group-item .row > .col-md-2 {
-    flex: 0 0 20%;
-    max-width: 20%;
-  }
+.cv .list-group-item .row {
+  display: block;
+  margin: 0;
+}
 
-  .card .list-group-item .row > .col-md-10 {
-    flex: 0 0 80%;
-    max-width: 80%;
-  }
+.cv .list-group-item .row > [class*="col-"] {
+  max-width: none;
+  padding: 0;
+  text-align: left !important;
+}
 
-  .card .date-column .badge {
-    white-space: nowrap !important;
-  }
+.cv .date-column .table-cv,
+.cv .date-column .table-cv td {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.cv .date-column tr {
+  display: inline;
+}
+
+.cv .date-column tr + tr td::before {
+  content: " · ";
+  color: var(--pf-muted);
+}
+
+.cv .date-column td,
+.cv .date-column td * {
+  display: inline;
+  color: var(--pf-muted) !important;
+  font-size: 0.9rem;
+}
+
+.cv .card .list-group-item .date-column .badge,
+.cv .badge {
+  padding: 0;
+  border-radius: 0;
+  background: none !important;
+  background-color: transparent !important;
+  color: var(--pf-muted) !important;
+  font-size: 0.9rem;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  vertical-align: baseline;
+  white-space: nowrap !important;
+  min-width: 0 !important;
 }
 
 /* Publications filter: same outlined box in both themes */
@@ -737,6 +853,7 @@ article .card ul.list-group {
   border: 0;
   background: transparent;
   color: #e3e6ea;
+  vertical-align: middle;
   text-align: left;
   white-space: nowrap;
 }
@@ -896,5 +1013,18 @@ html[data-theme="dark"] .pf-schematic {
 
   .vc-checks td:first-child {
     width: 45%;
+  }
+}
+
+/* CV entry titles: the theme indents them with a layered !important margin (ml-1 / ml-md-4)
+   that unlayered rules cannot override, so shift them back to the text column */
+.cv .list-group-item h6.ml-1 {
+  position: relative;
+  left: -0.25rem;
+}
+
+@media (min-width: 768px) {
+  .cv .list-group-item h6.ml-md-4 {
+    left: -1.5rem;
   }
 }

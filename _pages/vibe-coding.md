@@ -14,7 +14,7 @@ overview_groups:
   - { name: Roles, files: 7, rules: 26 }
 ---
 
-I write code every day with two AI agents, Claude Code and Codex, and I let each one take the work it handles best. Both read the same rulebook. A lead session plans the work and checks it; the building goes to whichever agent has the most capacity left, unless a rule keeps a kind of work with one of them.
+I write code every day with two AI agents, Claude Code and Codex, and the rulebook they both read decides which one does what. Claude Code keeps the jobs that need it: changes to the agent system's own code and settings, and anything that goes into my research notes. Codex is the general builder, and its model is matched to the job, from a light one for fixed lookups to the strongest for reworking rules that depend on each other. Remaining usage only decides between them when either could take a job. A lead session plans the work and checks what comes back.
 
 For six years my work was bioinformatics: genomes, microbiomes, single-cell data. The habits that work came with me: write down the question first, decide what counts as done, and check the result against something independent. With the agents, those habits now reach well past analysis. This year I have shipped a macOS app, built a second one for my own use, reworked an open-source terminal tool and designed a genome database for my company.
 
@@ -119,21 +119,33 @@ With many sessions open, the question I ask most is not "which session" but "how
 
 ## What came out of it
 
+### Zonepad, a macOS app
+
+<p class="pf-meta">Public v0.9.0 · Swift 6, macOS 14 and later · more than 1,100 automated tests</p>
+
+Places windows with the keyboard alone: pick a monitor, a split, then a zone. I wrote the numbered requirements and reviewed every round; the agents wrote most of the code. [The Zonepad case]({% link _projects/zonepad.md %}) · [Source](https://github.com/Bruce-BC/zonepad)
+
+<figure class="pf-demo">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="{{ '/assets/img/projects/zonepad-place-still.png' | relative_url }}">
+    <img src="{{ '/assets/img/projects/zonepad-place.gif' | relative_url }}" width="800" height="314" alt="Zonepad placing an editor window by keyboard: the second monitor, a four-way split, then the bottom-left zone">
+  </picture>
+  <figcaption>Choosing a monitor, a split and a zone from the keyboard. Drawn from the app's own overlay with placeholder windows.</figcaption>
+</figure>
+
+### Also built this way
+
 <dl class="pf-list">
-  <dt><a href="{% link _projects/zonepad.md %}">Zonepad</a> <span>macOS app · public v0.9.0</span></dt>
-  <dd>Places windows with the keyboard alone: pick a monitor, a split, then a zone. Free for personal use, source viewable. <a href="https://github.com/Bruce-BC/zonepad">Source</a></dd>
+  <dt><a href="{% link _projects/herdr-blink.md %}">herdr-blink, extended</a> <span>fork of an MIT project · 40 commits in three days</span></dt>
+  <dd>A terminal session switcher I extended with the project view above, safe closing and Korean input support. Its Rust test functions went from 47 to 203.</dd>
   <dt><a href="{% link _projects/pointype.md %}">Pointype</a> <span>macOS app · for my own use</span></dt>
   <dd>Global text search: type some text, see where it appears across open windows, and jump to the match.</dd>
-  <dt><a href="{% link _projects/herdr-blink.md %}">herdr-blink, extended</a> <span>fork of an MIT project · runs on my machine</span></dt>
-  <dd>A terminal session switcher I forked and extended with a project progress view, safe closing and Korean input support.</dd>
   <dt><a href="https://github.com/Bruce-BC/literature-atlas">Literature Atlas</a> <span>public · MIT</span></dt>
   <dd>Maps a Zotero library for reading and search.</dd>
   <dt><a href="{% link _projects/genome-database.md %}">Genome database</a> <span>MicrobiotiX · in development</span></dt>
   <dd>Links genome files to their samples, quality checks and analysis history. I designed it and built it with these agents.</dd>
 </dl>
 
-## Limits
-
-The rules reduce how much I have to watch; they do not remove it. Some mistakes have come back after a fix, and the ladder above exists because of them. The agents write most of the code, but the requirements, the acceptance tests and the final review are mine.
+The agents write most of the code, but the requirements, the acceptance tests and the final review are mine. The rules cut down how much I have to watch; they do not take away the checking.
 
 More detail: [AI-agent engineering]({% link _projects/ai-agent-engineering.md %}) · [herdr-blink case]({% link _projects/herdr-blink.md %})
