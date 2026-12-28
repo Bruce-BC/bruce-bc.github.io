@@ -94,6 +94,7 @@ cv:
 
     Personal Projects:
       - bullet: "**AI-agent system**: Shared rules, automatic checks and session handoffs for Claude Code and Codex, in daily use."
+      - bullet: "**herdr-blink (fork)**: A fork of dartyuhov's MIT-licensed herdr-blink, a switcher for AI agent sessions, extended with a project progress view, safe closing and Korean input support. Runs on my machine; my changes are not published yet, and the public fork holds only the original code. [Case](/projects/herdr-blink/)"
       - bullet: "**Zonepad**: A macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable. [Source code](https://github.com/Bruce-BC/zonepad) · [v0.9.0 release](https://github.com/Bruce-BC/zonepad/releases/tag/v0.9.0)"
       - bullet: "**Pointype**: A macOS app for global text search: type some text, see where it appears across open windows, and go to the match you choose. Built for my own use; source code is private."
       - bullet: "**Literature Atlas**: Maps a Zotero library for reading and search. Public, MIT."

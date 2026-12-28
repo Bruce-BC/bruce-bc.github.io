@@ -773,8 +773,8 @@ article .cv ul.list-group {
   text-align: left !important;
 }
 
-.cv .date-column .table-cv,
-.cv .date-column .table-cv td {
+.cv .table-cv,
+.cv .table-cv td {
   width: auto;
   margin: 0;
   padding: 0;
@@ -782,7 +782,13 @@ article .cv ul.list-group {
   background: transparent;
 }
 
-.cv .date-column tr {
+.cv .table-cv {
+  display: block;
+  border-spacing: 0;
+}
+
+.cv .table-cv tbody,
+.cv .table-cv tr {
   display: inline;
 }
 
@@ -798,7 +804,7 @@ article .cv ul.list-group {
   font-size: 0.9rem;
 }
 
-.cv .card .list-group-item .date-column .badge,
+.cv .card .list-group-item .row .badge,
 .cv .badge {
   padding: 0;
   border-radius: 0;
@@ -1016,15 +1022,12 @@ html[data-theme="dark"] .pf-schematic {
   }
 }
 
-/* CV entry titles: the theme indents them with a layered !important margin (ml-1 / ml-md-4)
-   that unlayered rules cannot override, so shift them back to the text column */
-.cv .list-group-item h6.ml-1 {
-  position: relative;
-  left: -0.25rem;
-}
-
+/* CV entry text: below 768px .ml-md-4 resets ml-1 to 0, so no shift is needed there. From 768px the theme
+   indents titles and notes with a layered !important margin (ml-md-4 = 1.5rem) that unlayered rules cannot
+   override, so shift them back to the text column */
 @media (min-width: 768px) {
-  .cv .list-group-item h6.ml-md-4 {
+  .cv .list-group-item .ml-md-4 {
+    position: relative;
     left: -1.5rem;
   }
 }
