@@ -36,12 +36,12 @@ I also engineer the AI agents I work with. I write the specification and the acc
 ])
 
 #role("Sanigen", "Bioinformatics Team Lead · Senior Researcher", "2020.03 - 2025.11", [
-  Responsibilities and results are described in projects 06-08.
+  Responsibilities and results are described in projects 05-07.
 ])
 
 #role("Independent macOS apps", "Personal projects, not company employment", "2026.12 - PRESENT", [
   - *Zonepad*: A macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable. #link("https://github.com/Bruce-BC/zonepad")[Source code] · #link("https://github.com/Bruce-BC/zonepad/releases/tag/v0.9.0")[v0.9.0 release]
-  - *Pointype*: A macOS app for global text search: type some text, see where it appears across open windows, and go to the match you choose. Source release in preparation.
+  - *Pointype*: A macOS app for global text search: type some text, see where it appears across open windows, and go to the match you choose. Built for my own use; source code is private.
 ])
 
 #pagebreak()
@@ -88,45 +88,15 @@ I extract receptor-binding protein sequences from phage genomes, compare them by
 #v(8mm)
 #image("rbp-workflow.svg", width: 100%, alt: "Phage genomes to RBP sequences, compared by sequence homology and structural similarity, combined and stored in an RBP reference database")
 
-#pagebreak()
-#kicker("Project 03 · MicrobiotiX")
-#linebreak()
-#text(size: 21pt, weight: "bold", fill: navy)[Klebsiella Phage Genomics and RBP Reference Database]
+#v(10mm)
+#section("KLEBSIELLA PHAGE GENOMICS")
+I check and annotate bacterial and phage genomes, compare the evidence, and organize it in a reference database.
 
-#note[Reference sizes and benchmark rates on this case-study page document its input and evaluation context.]
-
-#section("GENOME EVIDENCE WORKFLOW")
-#grid(columns: (1fr, auto, 1fr, auto, 1fr), column-gutter: 4pt, align: center + horizon,
-  note[*Host + phage genomes* #linebreak() QC + annotation], [→],
-  note[*Independent evidence* #linebreak() taxonomy + lifestyle + termini], [→],
-  note[*Tail interpretation* #linebreak() KL target + structure],
-)
-
-#section("ANALYSIS DELIVERY")
-- Analyzed bacterial and phage genome quality, taxonomy, lifestyle and gene content; prepared phage candidate-assessment reports.
-- Compared related phage genomes and organized references accounting for genome start positions and sequence orientation.
-- Compared receptor-binding proteins by sequence and protein structure.
-
-#section("SOFTWARE AND DATABASE DEVELOPMENT")
-- Built an RBP reference database from literature and public sequences and implemented searches by capsule type.
-- Developed a capsule-type prediction library and trained and cross-validated ML classifiers for enzyme–target pairs.
-- Contributed to phage cocktail selection software based on measured host-range tables; verified target-strain and required-phage calculations for candidate combinations.
-
-#section("TECHNICAL SUPPORT")
-- Provided technical support for input, calculation and result-output issues in host-range, clustering and gene-analysis software.
-- Prepared analysis specifications and reproduction records for external developer integration; compared execution results from source and installed packages.
-
-#section("TECHNICAL CASE EVIDENCE")
-The checked reference snapshot has 7,759 sequences in 5,467 clusters; K labels cover 442 rows and 62 labels, including 107 literature-backed rows. Host-range input covers 221 strains and 74 phages. Saved 110-query-per-mode label inclusion was 85/110 (77.3%) excluding the query and 48/110 (43.6%) excluding its cluster.
-
-#section("ANONYMIZED REPORT CASE")
-- Four genomes were consistent with lytic *Przondovirus* calls and short DTR packaging with 180-183 bp repeats; three capsule targets matched supported references at 95.4-98.8% identity.
-
-#section("INTERPRETATION BOUNDARY")
-The saved benchmark has 110 queries per mode and measures inclusion of at least one true target label, not complete label-set agreement or external validity. Its record correspondence to the current 107 literature-backed K-label rows is not established. Predicted capsule targets require experimental validation.
+#v(4mm)
+#align(center, image("phage-genomics.svg", width: 82%, alt: "Bacterial and phage genomes to quality checks and annotation, evidence comparison and a reference database"))
 
 #pagebreak()
-#kicker("Project 04 · Independent · In daily use")
+#kicker("Project 03 · Independent · In daily use")
 #linebreak()
 #text(size: 21pt, weight: "bold", fill: navy)[AI-Agent Engineering]
 
@@ -162,7 +132,7 @@ Context used at the start of a session fell from 48,899 to 30,284 tokens in Dece
 - *herdr-blink*: my extensions to dartyuhov's open-source agent switcher.
 
 #pagebreak()
-#kicker("Project 05 · Independent software")
+#kicker("Project 04 · Independent software")
 #linebreak()
 #text(size: 21pt, weight: "bold", fill: navy)[Zonepad and Pointype]
 
@@ -188,18 +158,17 @@ Type some text, and Pointype searches your open windows for it, lists each match
 - Skips password fields.
 - Gives the same results in the search panel and in the `pointype find <text>` command.
 - It can also click a button or link in the front window when you type its text.
-- 70 of 75 requirements pass.
 
 *Limits.* Windows in other macOS Spaces cannot be read; Pointype reports how many there are. It cannot find text inside images or in apps that provide no accessibility information. Moving to a match inside a background tab works only in some cases.
 
-#note[Source release in preparation. Modelled on the behaviour of an existing commercial app.]
+#note[Built for my own use. Source code is private. Modelled on the behaviour of an existing commercial app.]
 
 #pagebreak()
-#kicker("Project 06 · Sanigen · Platform")
+#kicker("Project 05 · Sanigen · Platform")
 #linebreak()
 #text(size: 21pt, weight: "bold", fill: navy)[Integrated Microbial Genomics Platform]
 
-#text(size: 9pt, fill: muted)[Projects 06-08 describe work performed at Sanigen (2020.03 - 2025.11).]
+#text(size: 9pt, fill: muted)[Projects 05-07 describe work performed at Sanigen (2020.03 - 2025.11).]
 
 #section("PROBLEM")
 Separate assay scripts, environments, quality checks, server paths, and reporting conventions made analysis difficult to reproduce and review consistently.
@@ -233,7 +202,7 @@ Separate assay scripts, environments, quality checks, server paths, and reportin
 Only tools connected to active Snakemake includes and rules are listed as active. Configured or documented but inactive components are not represented as production use.
 
 #pagebreak()
-#kicker("Project 07 · Sanigen · Operations")
+#kicker("Project 06 · Sanigen · Operations")
 #linebreak()
 #text(size: 21pt, weight: "bold", fill: navy)[Analysis Operations and Quality Assurance]
 
@@ -271,7 +240,7 @@ Only tools connected to active Snakemake includes and rules are listed as active
 ]
 
 #pagebreak()
-#kicker("Project 08 · Sanigen · Comparative genomics and panels")
+#kicker("Project 07 · Sanigen · Comparative genomics and panels")
 #linebreak()
 #text(size: 21pt, weight: "bold", fill: navy)[From Genome Differences to Assay Candidates]
 
@@ -303,7 +272,7 @@ Only tools connected to active Snakemake includes and rules are listed as active
 - Joint patent contribution (2022): NGS-based primer set and foodborne-bacteria detection method.
 
 #pagebreak()
-#kicker("Project 09 · Wittgenbio research")
+#kicker("Project 08 · Wittgenbio research")
 #linebreak()
 #text(size: 21pt, weight: "bold", fill: navy)[CRC Atlas and Cell-Type Annotation]
 

@@ -13,7 +13,7 @@ mermaid:
 
 <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
-<p class="pf-meta">Independent · 2026 · Source release in preparation</p>
+<p class="pf-meta">Independent · 2026 · Private source</p>
 
 <p class="pf-lead">Type some text, and Pointype searches your open windows for it, lists each match with its app, window and position, and takes you to the one you choose.</p>
 
@@ -28,7 +28,7 @@ mermaid:
   </div>
   <div>
     <h2>Status</h2>
-    <p>Source release in preparation. 70 of 75 requirements pass.</p>
+    <p>Built for my own use. Source code is private.</p>
   </div>
 </div>
 

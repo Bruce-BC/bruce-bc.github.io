@@ -49,7 +49,7 @@ I also engineer the AI agents I work with. I write the specification and the acc
 
 #role("Independent macOS apps", "Personal projects, not company employment", "2026.12 - PRESENT", [
   - *Zonepad*: A macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable. #link("https://github.com/Bruce-BC/zonepad")[Source code] · #link("https://github.com/Bruce-BC/zonepad/releases/tag/v0.9.0")[v0.9.0 release]
-  - *Pointype*: A macOS app for global text search: type some text, see where it appears across open windows, and go to the match you choose. Source release in preparation.
+  - *Pointype*: A macOS app for global text search: type some text, see where it appears across open windows, and go to the match you choose. Built for my own use; source code is private.
 ])
 
 #section("INDEPENDENT AI ENGINEERING")
@@ -72,12 +72,6 @@ I also engineer the AI agents I work with. I write the specification and the acc
     #linebreak()
     *In Silico RBP Analysis* \
     I extract receptor-binding protein sequences from phage genomes, compare them by sequence and structure, and organize the results in a searchable reference database.
-  ],
-  [
-    #kicker("Reference data")
-    #linebreak()
-    *Klebsiella Phage Reference Database* \
-    Built a tail/RBP and KL-type reference database to connect protein sequences with capsule-target evidence.
   ],
   [
     #kicker("Single-cell and tissue expression")

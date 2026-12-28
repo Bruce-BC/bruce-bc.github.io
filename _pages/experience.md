@@ -26,8 +26,7 @@ This page summarizes my work by company. It is intentionally limited to public, 
 
 ### Software and database development
 
-- Built an RBP reference database from literature and public sequences and implemented searches by capsule type.
-- Developed a capsule-type prediction library and trained and cross-validated ML classifiers for enzyme–target pairs.
+- Built an RBP reference database from literature and public sequences.
 - Contributed to phage cocktail selection software based on measured host-range tables; verified target-strain and required-phage calculations for candidate combinations.
 
 ### Technical support
@@ -100,7 +99,7 @@ Related [platform]({% link _projects/integrated-microbial-genomics-platform.md %
 **Personal projects, not company employment · December 2026–present**
 
 - **[Zonepad]({% link _projects/zonepad.md %})**: a macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable. [Source code](https://github.com/Bruce-BC/zonepad) · [v0.9.0 release](https://github.com/Bruce-BC/zonepad/releases/tag/v0.9.0)
-- **[Pointype]({% link _projects/pointype.md %})**: a macOS app for global text search: type some text, see where it appears across open windows, and go to the match you choose. Source release in preparation.
+- **[Pointype]({% link _projects/pointype.md %})**: a macOS app for global text search: type some text, see where it appears across open windows, and go to the match you choose. Built for my own use; source code is private.
 
 ## Independent AI engineering
 

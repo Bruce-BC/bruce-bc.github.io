@@ -1,7 +1,7 @@
-"""Draw the RBP workflow schematic: generic shapes only, no real sequences, structures or names.
+"""Draw the RBP and phage-genomics schematics: generic shapes only, no real sequences, structures or names.
 
 Run from the repository root: python3 docs/pdf-source/rbp_workflow.py
-Writes the two theme-aware web versions and the PDF version.
+Writes two theme-aware web versions and one PDF version of each.
 """
 import math
 import random
@@ -124,6 +124,30 @@ def database(c):
     return "".join(out)
 
 
+def bacteria(c):
+    """Two rod-shaped cells, each with a looped chromosome."""
+    out = []
+    for x, y, turn, s in ((-14, -14, -24, 1), (24, 30, -24, 0.72)):
+        cell = f'<rect x="-50" y="-22" width="100" height="44" rx="22" fill="{c["card"]}" stroke="{c["a"]}" stroke-width="6"/>'
+        loop = f'<path d="M-32 0C-32 -18 -12 -12 -4 -4S14 -16 24 -10S34 12 20 10S4 2 -6 8S-32 16 -32 0Z" fill="none" stroke="{c["b"]}" stroke-width="4"/>'
+        hairs = "".join(f'<path d="M{i} {s1 * 25}v{s1 * 9}" stroke="{c["soft"]}" stroke-width="3" stroke-linecap="round"/>' for i in (-24, -8, 8, 24) for s1 in (-1, 1))
+        out.append(f'<g transform="translate({x} {y}) rotate({turn}) scale({s})">{hairs}{cell}{loop}</g>')
+    return "".join(out)
+
+
+def annotation(c):
+    """A quality profile above a line of annotated genes."""
+    rng = random.Random(6)
+    out = []
+    for i in range(22):
+        h = 20 + 14 * math.sin(i * 0.5) + rng.uniform(-4, 4)
+        out.append(f'<rect x="{-66 + i * 6}" y="{-6 - h:.1f}" width="4.4" height="{h:.1f}" rx="1" fill="{c["soft"]}"/>')
+    out.append(f'<path d="M-68 24H68" stroke="{c["soft"]}" stroke-width="3"/>')
+    for x, w, k in ((-66, 34, "a"), (-28, 24, "b"), (0, 38, "a"), (42, 26, "c")):
+        out.append(f'<path d="M{x} 14H{x + w - 9}L{x + w} 24L{x + w - 9} 34H{x}Z" fill="{c[k]}"/>')
+    return "".join(out)
+
+
 STEPS = [
     (genomes, ("Phage", "genomes")),
     (sequences, ("RBP", "sequences")),
@@ -131,8 +155,14 @@ STEPS = [
     (structure, ("Structural", "similarity")),
     (network, ("Integrated", "comparison")),
     (database, ("RBP reference", "database")),
+    (bacteria, ("Bacterial", "genomes")),
+    (annotation, ("Quality checks", "and annotation")),
+    (network, ("Evidence", "comparison")),
+    (database, ("Reference", "database")),
 ]
 LABEL = "Phage genomes, then RBP sequences, compared by sequence homology and by structural similarity, then an integrated comparison and an RBP reference database"
+
+GENOMICS_LABEL = "Bacterial genomes and phage genomes, then quality checks and annotation, then evidence comparison and a reference database"
 
 
 def card(c, step, x, y, w, h, gx, gy, tx, ty, scale=1.0):
@@ -150,8 +180,8 @@ def wire(c, d, tip, down=False):
     return f'<path d="{d}" fill="none" stroke="{c["a"]}" stroke-width="3"/><path d="{head}" fill="{c["a"]}"/>'
 
 
-def svg(w, h, body, cls, font):
-    return f'<svg class="{cls}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{LABEL}" font-family="{font}">{body}</svg>\n'
+def svg(w, h, body, cls, font, label=LABEL):
+    return f'<svg class="{cls}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{label}" font-family="{font}">{body}</svg>\n'
 
 
 def wide(c, cls, font):
@@ -195,11 +225,42 @@ def tall(c, cls, font):
     return svg(360, y4 + h + 1, body, cls, font)
 
 
+def genomics_wide(c, cls, font):
+    w, gap, mid, up, lo = 220, 66, 200, 96, 304
+    x = [1 + i * (w + gap) for i in range(4)]
+    body = "".join(card(c, s, x[0], y, w, 190, w / 2, 64, w / 2, 147, 0.88) for s, y in ((6, 1), (0, 209)))
+    body += "".join(card(c, s, x[i], 85, w, 230, w / 2, 88, w / 2, 183, 1.08) for s, i in ((7, 1), (8, 2), (9, 3)))
+    s, e = x[0] + w + 4, x[1]
+    m = s + 24
+    body += wire(c, f"M{s} {up}H{m - 8}Q{m} {up} {m} {up + 8}V{mid - 8}Q{m} {mid} {m + 8} {mid}H{e - 14}", (e - 4, mid))
+    body += f'<path d="M{s} {lo}H{m - 8}Q{m} {lo} {m} {lo - 8}V{mid + 8}Q{m} {mid} {m + 8} {mid}" fill="none" stroke="{c["a"]}" stroke-width="3"/>'
+    for i in (1, 2):
+        body += wire(c, f"M{x[i] + w + 4} {mid}H{x[i + 1] - 14}", (x[i + 1] - 4, mid))
+    return svg(x[3] + w + 1, 400, body, cls, font, GENOMICS_LABEL)
+
+
+def genomics_tall(c, cls, font):
+    w, h, gap, half = 358, 150, 44, 170
+    body = "".join(card(c, s, x, 1, half, 190, half / 2, 64, half / 2, 147, 0.88) for s, x in ((6, 1), (0, 189)))
+    y = [191 + gap + i * (h + gap) for i in range(3)]
+    body += "".join(card(c, s, 1, v, w, h, 100, h / 2, 262, h / 2 - 5) for s, v in zip((7, 8, 9), y))
+    m = 191 + 18
+    for x, s in ((86, 1), (274, -1)):
+        body += f'<path d="M{x} 195V{m - 6}Q{x} {m} {x + 6 * s} {m}H{180 - 6 * s}Q180 {m} 180 {m + 6}" fill="none" stroke="{c["a"]}" stroke-width="3"/>'
+    body += wire(c, f"M180 {m + 5}V{y[0] - 14}", (180, y[0] - 4), True)
+    for i in (0, 1):
+        body += wire(c, f"M180 {y[i] + h + 4}V{y[i + 1] - 14}", (180, y[i + 1] - 4), True)
+    return svg(360, y[2] + h + 1, body, cls, font, GENOMICS_LABEL)
+
+
 if __name__ == "__main__":
     for path, text in (
         ("_includes/figures/rbp-workflow-wide.svg", wide(WEB, "rbp-wide", "inherit")),
         ("_includes/figures/rbp-workflow-tall.svg", tall(WEB, "rbp-tall", "inherit")),
         ("docs/pdf-source/rbp-workflow.svg", wide(PDF, "rbp-wide", "Helvetica Neue")),
+        ("_includes/figures/phage-genomics-wide.svg", genomics_wide(WEB, "rbp-wide", "inherit")),
+        ("_includes/figures/phage-genomics-tall.svg", genomics_tall(WEB, "rbp-tall", "inherit")),
+        ("docs/pdf-source/phage-genomics.svg", genomics_wide(PDF, "rbp-wide", "Helvetica Neue")),
     ):
         with open(path, "w") as handle:
             handle.write(text)

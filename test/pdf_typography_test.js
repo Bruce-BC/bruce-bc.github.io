@@ -78,7 +78,7 @@ const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "portfolio-pdf-test-"));
 try {
   for (const [document, expectedPages] of [
     ["resume", 2],
-    ["portfolio", 10],
+    ["portfolio", 9],
   ]) {
     const output = path.join(temporary, `${document}.pdf`);
     execFileSync("typst", ["compile", "--root", repository, path.join(repository, "docs/pdf-source", `${document}.typ`), output]);

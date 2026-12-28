@@ -57,7 +57,7 @@ A macOS app that places windows with the keyboard alone: choose a monitor, a spl
 
 ## Pointype
 
-<p class="pf-meta">Source release in preparation</p>
+<p class="pf-meta">Built for my own use · Private source</p>
 
 Type some text, and Pointype searches your open windows for it, lists each match with its app, window and position, and takes you to the one you choose. It can also click a button or link in the front window when you type its text. [Read the Pointype case]({% link _projects/pointype.md %})
 
