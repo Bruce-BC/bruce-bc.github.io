@@ -841,8 +841,8 @@ phage-lifestyle-evidence-prototype:
               output: Lytic, lysogenic, or unresolved candidate status
               usage_status: prototype
               pipeline_state: documented-only
-    host_range_extension:
-      title: Host-range extension
+    phage_host_ranking:
+      title: Phage-host candidate ranking
       display_only_nodes:
         - resistant_host_genomes
         - phage_side_evidence
@@ -903,7 +903,7 @@ klebsiella-phage-genomics-and-tail-design:
           entries:
             - name: Bacterial genome analysis
               kind: method
-              role: Characterize host-genome context relevant to bacteriophage targeting and evaluation
+              role: Characterize host-genome context for phage interpretation
               input: Bacterial genome assemblies
               output: Host-genome evidence for phage interpretation
               usage_status: used
@@ -1007,12 +1007,12 @@ klebsiella-phage-genomics-and-tail-design:
               output: Reviewable integrated report with confidence and caveats
               usage_status: used
               pipeline_state: documented-only
-    tail_kl_design_workflow:
-      title: KPN tail, capsule-type, and structure-design workflow
+    tail_kl_reference_workflow:
+      title: KPN tail and capsule-type reference workflow
       display_only_nodes:
         - literature_and_public_sequences
         - phage_tail_proteins
-        - wet_lab_validation
+        - supported_target_calls
       nodes:
         kpn_tail_kl_database:
           label: KPN tail / RBP and K/KL database
@@ -1080,43 +1080,6 @@ klebsiella-phage-genomics-and-tail-design:
               role: Ground structure comparisons in experimentally resolved capsule-depolymerase structures
               input: Curated K-type-associated PDB structures
               output: Reference-supported fold and target evidence
-              usage_status: used
-              pipeline_state: documented-only
-        compatibility_scoring:
-          label: Anchor and target compatibility
-          entries:
-            - name: Attachment-region alignment
-              kind: method
-              role: Measure N-terminal anchor identity, coverage, and aligned length before proposing a tail-RBP replacement
-              input: Chassis RBP and target-module sequences
-              output: Attachment compatibility evidence
-              usage_status: used
-              pipeline_state: documented-only
-            - name: Multi-criterion design gate
-              kind: review
-              role: Combine genus context, anchor compatibility, KL evidence, cluster conflicts, module length, and structure support
-              input: Sequence, taxonomy, database, and structure evidence
-              output: Ranked and rejected design candidates with reasons
-              usage_status: used
-              pipeline_state: documented-only
-        design_routes:
-          label: Design routes
-          entries:
-            - name: Tail-RBP design engine
-              kind: method
-              role: Generate domain-swap, full-module-replacement, and tandem-addition candidates
-              input: Compatible chassis slots and target modules
-              output: Candidate engineered RBP and phage-genome designs
-              usage_status: used
-              pipeline_state: documented-only
-        export_package:
-          label: Design export package
-          entries:
-            - name: Reproducible sequence export
-              kind: method
-              role: Package selected designs in formats suitable for review and downstream synthesis planning
-              input: Selected tail-RBP design
-              output: Genome FASTA, module multi-FASTA, GenBank, and protein FASTA files
               usage_status: used
               pipeline_state: documented-only
 
@@ -1187,3 +1150,203 @@ bulk-to-single-cell-and-virtual-cell:
               output: Expression comparison and CRC candidate analysis tables
               usage_status: used
               pipeline_state: documented-only
+
+genome-database:
+  workflows:
+    genome_registration:
+      title: Genome registration and search
+      display_only_nodes:
+        - incoming_files
+      nodes:
+        file_checks:
+          label: Checks before registration
+          entries:
+            - name: Checks before registration
+              kind: method
+              role: Check incoming files before they are registered
+              input: Genome files
+              output: Accepted or rejected files
+              usage_status: prototype
+              pipeline_state: not-applicable
+        sample_link:
+          label: Link to sample
+          entries:
+            - name: Link to sample
+              kind: method
+              role: Connect each accepted file to the sample it came from
+              input: Accepted files and sample records
+              output: Files linked to samples
+              usage_status: prototype
+              pipeline_state: not-applicable
+        analysis_history:
+          label: Quality and analysis history
+          entries:
+            - name: Quality and analysis history
+              kind: method
+              role: Keep quality checks and analysis records with the sample
+              input: Quality checks and analysis results
+              output: Traceable sample history
+              usage_status: prototype
+              pipeline_state: not-applicable
+        web_search:
+          label: Search and compare
+          entries:
+            - name: Web interface
+              kind: platform
+              role: Search and compare genomes with access control
+              input: Registered genomes and their records
+              output: Search results and comparisons
+              usage_status: prototype
+              pipeline_state: not-applicable
+
+ai-agent-engineering:
+  workflows:
+    agent_workflow:
+      title: Agent workflow
+      display_only_nodes: []
+      nodes:
+        specification:
+          label: Specification and acceptance tests
+          entries:
+            - name: Specification and acceptance tests
+              kind: method
+              role: State what is wanted and how it will be checked
+              input: Goal
+              output: Specification and tests
+              usage_status: used
+              pipeline_state: not-applicable
+        lead_agent:
+          label: Lead agent
+          entries:
+            - name: Claude Code
+              kind: tool
+              role: Assign work and verify what comes back
+              input: Specification
+              output: Assigned tasks
+              usage_status: used
+              pipeline_state: not-applicable
+        worker_agents:
+          label: Worker agents
+          entries:
+            - name: Claude Code and Codex
+              kind: tool
+              role: Carry out the assigned tasks
+              input: Assigned tasks
+              output: Changes with evidence
+              usage_status: used
+              pipeline_state: not-applicable
+        automatic_checks:
+          label: Automatic checks
+          entries:
+            - name: Automatic checks
+              kind: method
+              role: Check work before commits and at the end of a session
+              input: Changes with evidence
+              output: Pass or fail
+              usage_status: used
+              pipeline_state: not-applicable
+        human_review:
+          label: My review
+          entries:
+            - name: Human review
+              kind: review
+              role: Check results against independent evidence
+              input: Checked changes
+              output: Accepted or returned work
+              usage_status: used
+              pipeline_state: not-applicable
+        mistake_log:
+          label: Mistake log
+          entries:
+            - name: Mistake log
+              kind: method
+              role: Turn repeated mistakes into rules or checks
+              input: Corrections
+              output: New rules or checks
+              usage_status: used
+              pipeline_state: not-applicable
+
+zonepad:
+  workflows:
+    zonepad_development:
+      title: Zonepad development
+      display_only_nodes: []
+      nodes:
+        numbered_requirements:
+          label: Numbered requirements
+          entries:
+            - name: Numbered requirements
+              kind: method
+              role: State each behaviour as a numbered requirement
+              input: Intended behaviour
+              output: Requirement list
+              usage_status: used
+              pipeline_state: not-applicable
+        agent_implementation:
+          label: Agent implementation
+          entries:
+            - name: AI agent implementation
+              kind: method
+              role: Write most of the code from the requirements
+              input: Requirement list
+              output: Swift 6 code
+              usage_status: used
+              pipeline_state: not-applicable
+        automated_tests:
+          label: Automated tests
+          entries:
+            - name: Automated tests
+              kind: method
+              role: Test the app with more than 1,100 automated tests
+              input: Swift 6 code
+              output: Test results
+              usage_status: used
+              pipeline_state: not-applicable
+        round_review:
+          label: My review of each round
+          entries:
+            - name: Round review
+              kind: review
+              role: Review each round and decide the next one
+              input: Test results and app behaviour
+              output: Accepted work or new requirements
+              usage_status: used
+              pipeline_state: not-applicable
+
+pointype:
+  workflows:
+    pointype_flow:
+      title: Finding and clicking by text
+      display_only_nodes:
+        - typed_text
+      nodes:
+        window_search:
+          label: Search open windows
+          entries:
+            - name: Search open windows
+              kind: method
+              role: Search buttons, links and text across open windows
+              input: Typed text
+              output: Matches
+              usage_status: prototype
+              pipeline_state: not-applicable
+        matching_items:
+          label: Matching buttons, links and text
+          entries:
+            - name: Match list
+              kind: method
+              role: Show the items that match
+              input: Matches
+              output: Selected item
+              usage_status: prototype
+              pipeline_state: not-applicable
+        keyboard_click:
+          label: Click from the keyboard
+          entries:
+            - name: Keyboard click
+              kind: method
+              role: Click the chosen item without the mouse
+              input: Selected item
+              output: Click on screen
+              usage_status: prototype
+              pipeline_state: not-applicable

@@ -1,0 +1,270 @@
+.pf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.pf-button {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--global-theme-color);
+  border-radius: 0.4rem;
+  color: var(--global-theme-color);
+  font-weight: 600;
+  text-align: center;
+}
+
+.pf-button--primary {
+  background: var(--global-theme-color);
+  color: var(--global-bg-color);
+}
+
+.pf-button:hover {
+  background: var(--global-hover-color);
+  color: var(--global-bg-color);
+  text-decoration: none;
+}
+
+.pf-stats,
+.pf-cards,
+.pf-facts,
+.pf-career,
+.pf-flow {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0 2.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-stats {
+  clear: both;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.pf-stats li {
+  margin: 0;
+  padding: 0.25rem 0 0.25rem 0.9rem;
+  border-left: 3px solid var(--global-theme-color);
+}
+
+.pf-stats strong {
+  display: block;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.pf-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pf-cards--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pf-card {
+  display: block;
+  min-width: 0;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.6rem;
+  background: var(--global-card-bg-color);
+  color: var(--global-text-color);
+}
+
+a.pf-card:hover,
+a.pf-card:focus-visible {
+  border-color: var(--global-theme-color);
+  color: var(--global-text-color);
+  text-decoration: none;
+}
+
+.pf-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.pf-card p,
+.pf-facts p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.pf-card .pf-label {
+  margin-top: 0.7rem;
+}
+
+.pf-label {
+  color: var(--global-text-color-light);
+  font-size: 0.85rem;
+}
+
+.pf-meta {
+  margin: 0 0 1.25rem;
+  color: var(--global-text-color-light);
+}
+
+.pf-lead {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.pf-facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pf-facts > div {
+  padding-top: 0.8rem;
+  border-top: 3px solid var(--global-theme-color);
+}
+
+.pf-facts h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.pf-career {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.pf-career li {
+  margin: 0;
+}
+
+.pf-career strong,
+.pf-career span {
+  display: block;
+}
+
+.pf-flow {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.pf-flow li {
+  position: relative;
+  display: grid;
+  min-height: 4.2rem;
+  margin: 0;
+  padding: 0.6rem;
+  border: 1px solid var(--global-theme-color);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  place-items: center;
+}
+
+.pf-flow li:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  right: -1.25rem;
+  content: "\2192";
+  transform: translateY(-50%);
+}
+
+.pf-loop {
+  margin-bottom: 2.25rem;
+  text-align: center;
+}
+
+.pf-tool {
+  margin: 0 0 2.25rem;
+}
+
+.pf-demo {
+  margin: 1.25rem 0;
+}
+
+.pf-demo img {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  border-radius: 0.6rem;
+}
+
+.pf-demo figcaption {
+  margin-top: 0.5rem;
+  color: var(--global-text-color-light);
+  font-size: 0.9rem;
+}
+
+.pf-schematic {
+  --rbp-a: var(--global-theme-color);
+  --rbp-b: #4b3f9e;
+  --rbp-c: #e08a1e;
+  --rbp-ink: var(--global-text-color);
+  --rbp-soft: #cbc6d6;
+  --rbp-card: #fcf7fc;
+  --rbp-line: #e6d3e6;
+
+  margin: 2rem 0 1rem;
+}
+
+html[data-theme="dark"] .pf-schematic {
+  --rbp-b: #9d8df1;
+  --rbp-c: #f0a94a;
+  --rbp-soft: #56606b;
+  --rbp-card: #212529;
+  --rbp-line: #424246;
+}
+
+.pf-schematic svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pf-schematic .rbp-tall {
+  display: none;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+@media (max-width: 767.98px) {
+  .pf-schematic .rbp-wide {
+    display: none;
+  }
+
+  .pf-schematic .rbp-tall {
+    display: block;
+  }
+
+  .pf-stats,
+  .pf-career {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pf-cards,
+  .pf-cards--two,
+  .pf-facts,
+  .pf-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pf-flow li {
+    min-height: 0;
+  }
+
+  .pf-flow li:not(:last-child)::after {
+    top: auto;
+    right: auto;
+    bottom: -1.5rem;
+    left: 50%;
+    content: "\2193";
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .pf-actions {
+    flex-direction: column;
+  }
+}

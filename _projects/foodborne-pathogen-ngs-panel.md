@@ -3,8 +3,8 @@ layout: page
 title: Foodborne Pathogen NGS Panel
 description: Translating multi-pathogen detection into papers, panel evaluation, and a joint patent.
 img:
-importance: 3
-category: research
+importance: 4
+category: genomics
 related_publications: true
 mermaid:
   enabled: true

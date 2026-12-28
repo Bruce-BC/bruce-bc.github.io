@@ -4,7 +4,7 @@ permalink: /publications/
 title: Publications
 description: Seven SCI(E) publications in NGS pathogen detection and experimental biomedicine.
 nav: true
-nav_order: 2
+nav_order: 4
 ---
 
 {% include bib_search.liquid %}

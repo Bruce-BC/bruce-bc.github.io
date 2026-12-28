@@ -18,16 +18,15 @@
   )
   set text(font: ("Helvetica Neue", "Apple SD Gothic Neo"), size: body-size, fill: ink)
   set par(justify: false, leading: 0.56em)
-  set list(tight: false, indent: 10pt, body-indent: 4pt, spacing: 3pt)
+  set list(tight: false, indent: 10pt, body-indent: 4pt, spacing: 0.75em)
   body
 }
 
-#let section(title) = block(above: 8pt, below: 5pt)[
-  #set text(size: 11pt, weight: "bold", fill: navy)
-  #title
-  #v(2pt)
-  #line(length: 100%, stroke: 0.8pt + teal)
-]
+#let section(title) = block(above: 14pt, below: 8pt, breakable: false, sticky: true, stack(
+  spacing: 4pt,
+  text(size: 11pt, weight: "bold", fill: navy, title),
+  line(length: 100%, stroke: 0.8pt + teal),
+))
 
 #let kicker(content) = text(size: 8pt, weight: "bold", fill: teal, tracking: 0.08em, upper(content))
 
@@ -38,9 +37,9 @@
     [#text(weight: "bold", fill: navy, company) #text(fill: muted, [ · #position])],
     [#text(size: 8pt, weight: "medium", fill: teal, dates)],
   )
-  #v(2pt)
+  #v(-3pt)
   #body
-  #v(6pt)
+  #v(9pt)
 ]
 
 #let pill(content) = box(

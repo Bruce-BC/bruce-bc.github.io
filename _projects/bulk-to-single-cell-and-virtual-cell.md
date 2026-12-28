@@ -3,8 +3,9 @@ layout: page
 title: CRC Single-Cell Atlas and Cell-Type Annotation
 description: Wittgenbio CRC atlas construction, cell-type annotation, and RNA-level therapeutic-target evidence from tumor and external normal-tissue expression.
 img:
-importance: 1
-category: research
+importance: 2
+featured: 5
+category: genomics
 related_publications: false
 mermaid:
   enabled: true

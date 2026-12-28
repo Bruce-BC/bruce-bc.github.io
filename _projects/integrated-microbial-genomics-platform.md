@@ -4,7 +4,8 @@ title: Integrated Microbial Genomics Platform
 description: One reproducible execution model for 16S, ITS, WGS, and hybrid assembly.
 img:
 importance: 1
-category: platforms
+featured: 4
+category: genomics
 related_publications: false
 mermaid:
   enabled: true

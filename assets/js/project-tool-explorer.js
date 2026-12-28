@@ -169,6 +169,12 @@
     });
   };
 
+  const nodeLabelText = (node) => {
+    const label = node.querySelector(".nodeLabel")?.cloneNode(true);
+    label?.querySelectorAll("br").forEach((lineBreak) => lineBreak.replaceWith(" "));
+    return label?.textContent.trim().replace(/\s+/g, " ") || "Workflow step";
+  };
+
   const syncDesktopPanelHeight = (wrapper) => {
     if (!window.matchMedia("(min-width: 960px)").matches) {
       wrapper.style.removeProperty("--workflow-panel-height");
@@ -264,7 +270,7 @@
     const frame = wrapper.querySelector(".project-tool-workflow__diagram");
     if (!frame) return;
     const mobile = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`).matches;
-    const nodesPerRow = mobile ? 2 : Number.POSITIVE_INFINITY;
+    const nodesPerRow = 2;
     const rows = nodesByRank(svg).flatMap((row) => {
       if (row.length <= nodesPerRow) return [row];
       const chunks = [];
@@ -293,7 +299,7 @@
 
       row.forEach(({ node }) => {
         const nodeId = mermaidNodeId(node);
-        const label = labels.get(nodeId) || node.querySelector(".nodeLabel")?.textContent.trim() || "Workflow step";
+        const label = labels.get(nodeId) || nodeLabelText(node);
         const interactive = labels.has(nodeId);
         const card = document.createElement(interactive ? "button" : "div");
         card.className = "project-tool-workflow__squeezed-node";
@@ -439,7 +445,7 @@
     });
 
     svg.querySelectorAll("g.node").forEach((node) => {
-      const label = node.querySelector(".nodeLabel")?.textContent.trim() || "Workflow step";
+      const label = nodeLabelText(node);
       const nodeId = mermaidNodeId(node);
       decorateNode(node, nodeId, label, toolsByNode.get(nodeId) || []);
     });

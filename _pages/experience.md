@@ -14,15 +14,19 @@ This page summarizes my work by company. It is intentionally limited to public, 
 **[Phage]**<br>
 **Senior Researcher · Bioinformatics · July 2026–present**
 
+- Analyze bacterial and phage genomes; compare receptor-binding proteins by sequence and structure.
+- Designed and built a genome database with a web interface, access control and links from analysis results to their source files.
+- Built a receptor-binding protein reference database and prediction tools; contribute to cocktail selection software and provide technical support.
+
 ### Analysis delivery
 
 - Analyzed bacterial and phage genome quality, taxonomy, lifestyle and gene content; prepared phage candidate-assessment reports.
 - Compared related phage genomes and organized references accounting for genome start positions and sequence orientation.
-- Selected RBP candidates for target capsule types, generated domain-combination sequences and compared sequences and protein structures.
+- Compared receptor-binding proteins by sequence and protein structure.
 
 ### Software and database development
 
-- Built an RBP reference database from literature and public sequences and implemented candidate searches by target capsule type.
+- Built an RBP reference database from literature and public sequences and implemented searches by capsule type.
 - Developed a capsule-type prediction library and trained and cross-validated ML classifiers for enzyme–target pairs.
 - Contributed to phage cocktail selection software based on measured host-range tables; verified target-strain and required-phage calculations for candidate combinations.
 
@@ -31,7 +35,7 @@ This page summarizes my work by company. It is intentionally limited to public, 
 - Provided technical support for input, calculation and result-output issues in host-range, clustering and gene-analysis software.
 - Prepared analysis specifications and reproduction records for external developer integration; compared execution results from source and installed packages.
 
-[View the technical phage assessment and design case study]({% link _projects/klebsiella-phage-genomics-and-tail-design.md %}).
+Case studies: [genome database]({% link _projects/genome-database.md %}), [in silico RBP analysis]({% link _projects/in-silico-rbp-analysis.md %}) and [Klebsiella phage genomics and reference database]({% link _projects/klebsiella-phage-genomics-and-tail-design.md %}).
 
 ## Wittgenbio
 
@@ -91,8 +95,19 @@ Concurrent role alongside employment at MicrobiotiX (approximately three months)
 
 Related [platform]({% link _projects/integrated-microbial-genomics-platform.md %}), [operations]({% link _projects/analysis-operations-and-qa.md %}), [marker-discovery]({% link _projects/comparative-genomics-marker-discovery.md %}) and [panel]({% link _projects/foodborne-pathogen-ngs-panel.md %}) cases provide method and output context.
 
+## Independent software and AI engineering
+
+This is personal work, separate from the company roles above.
+
+- **AI-agent system**: shared rules, automatic checks and session handoffs for Claude Code and Codex, in daily use.
+- **Zonepad**: a macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable.
+- **Pointype**: a macOS app for finding and clicking anything on screen by typing its text. Private prototype.
+- **Literature Atlas**: maps a Zotero library for reading and search. Public, MIT.
+
+[View AI & Tools]({% link _pages/ai-tools.md %}).
+
 ## Evidence boundary
 
-Off-target filtering here uses RNA expression to prioritize candidates; clinical safety and efficacy require separate validation. RNA count/alignment delivery is separate from completed differential-expression or enrichment analysis. Computational phage designs require experimental validation.
+Off-target filtering here uses RNA expression to prioritize candidates; clinical safety and efficacy require separate validation. RNA count/alignment delivery is separate from completed differential-expression or enrichment analysis. Computational predictions require experimental validation.
 
 [View the concise responsibility summaries in the CV]({% link _pages/cv.md %}).

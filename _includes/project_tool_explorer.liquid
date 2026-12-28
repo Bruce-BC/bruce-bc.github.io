@@ -79,7 +79,9 @@
                   <span class="project-tool-explorer__badge" data-status="{{ entry.usage_status }}">
                     {{ entry.usage_status | replace: '-', ' ' }}
                   </span>
-                  <span class="project-tool-explorer__state">{{ entry.pipeline_state | replace: '-', ' ' }}</span>
+                  {% unless entry.pipeline_state == 'not-applicable' %}
+                    <span class="project-tool-explorer__state">{{ entry.pipeline_state | replace: '-', ' ' }}</span>
+                  {% endunless %}
                 </td>
               </tr>
             {% endfor %}

@@ -1,10 +1,10 @@
 ---
 layout: page
 title: Bacteriophage Assembly and Annotation
-description: Assembly review, one-contig resolution, and complementary annotation evidence.
+description: Assembly review, one-contig resolution, complementary annotation evidence, and a Tn-seq pipeline checked against public data.
 img:
-importance: 2
-category: research
+importance: 3
+category: phage
 related_publications: false
 mermaid:
   enabled: true
@@ -48,6 +48,10 @@ flowchart LR
 ## Outcome
 
 The work produced compact, reviewable genome packages and a clearer separation between assembly evidence, annotation evidence, and downstream biological claims.
+
+## Tn-seq pipeline checked against public data
+
+I built a phage Tn-seq (transposon insertion sequencing) pipeline and tested it on published datasets. Processed 73 public sequencing runs and reproduced the published results in every comparison made with the authors' tables.
 
 ## Boundary
 

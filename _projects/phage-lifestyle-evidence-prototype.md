@@ -4,7 +4,7 @@ title: Phage Lifestyle Evidence Prototype
 description: Evidence integration for lytic/lysogenic classification and host-range candidate discovery.
 img:
 importance: 4
-category: research
+category: phage
 related_publications: false
 mermaid:
   enabled: true
@@ -43,11 +43,11 @@ flowchart TD
 
 The prototype keeps tool outputs and gene-level signals visible. A consensus label is useful only when the system can explain whether it came from sequence quality, lifestyle classifiers, hallmark genes, or their agreement. Conflicting cases are routed to review instead of being silently forced into a binary answer.
 
-## Host-range extension
+## Phage-host candidate ranking
 
 A related candidate-discovery layer considers bacterial surface biology—such as LPS and outer-membrane gene variation—when prioritizing phages that may remain relevant against resistant strains. This is a hypothesis-ranking mechanism, not proof of infection.
 
-<div class="project-tool-workflow" data-workflow-id="host_range_extension" markdown="1">
+<div class="project-tool-workflow" data-workflow-id="phage_host_ranking" markdown="1">
 
 ```mermaid
 flowchart LR
@@ -60,7 +60,7 @@ flowchart LR
     class host_surface_variation,phage_receptor_evidence,compatibility_features,experimental_validation project-tool-node
 ```
 
-{% include project_tool_explorer.liquid project=page.slug workflow="host_range_extension" %}
+{% include project_tool_explorer.liquid project=page.slug workflow="phage_host_ranking" %}
 
 </div>
 

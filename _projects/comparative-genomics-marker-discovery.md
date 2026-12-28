@@ -3,8 +3,8 @@ layout: page
 title: Comparative-genomics Marker Discovery
 description: Narrowing complete-genome differences to an approximately 17 kb candidate region.
 img:
-importance: 1
-category: research
+importance: 3
+category: genomics
 related_publications: false
 mermaid:
   enabled: true

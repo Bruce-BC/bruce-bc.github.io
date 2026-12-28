@@ -1,12 +1,13 @@
 cv:
   name: Byung-cheol Kang
-  label: Bioinformatics Researcher and Developer
+  label: Bioinformatics Scientist · Phage Genomics · Protein Analysis · AI-Agent Engineering
   email: sentim2@gmail.com
-  phone: (+82) 10-5366-3411
   location: Suwon, South Korea
   image: ""
   summary: >
-    A bioinformatics researcher and developer connecting biological questions with analysis design and interpretation. My work extends from microbes to humans, integrating diverse analytical approaches and building research pipelines and databases. AI-powered coding accelerates my research and amplifies my ability to automate workflows and develop analytical tools.
+    I am a bioinformatics scientist with more than six years of experience in applied genomics. I trained in biotechnology and medical science, studied allergic inflammation at the bench, and went on to lead a bioinformatics team delivering NGS analysis. At MicrobiotiX I now work on bacteriophages: I analyze their genomes, compare receptor-binding proteins by sequence and structure, and build the databases that support both.<br><br>
+    My work covers microbial genomes, microbiomes, transcriptomes and human single-cell data. Because I have worked as an experimentalist, an analyst, a team lead and a developer, I can take a project from the biological question to software that other researchers can use.<br><br>
+    I also engineer the AI agents I work with. I write the specification and the acceptance tests, agents carry out much of the implementation, and I check the results against independent evidence before I rely on them.
 
   social_networks:
     - network: GitHub
@@ -21,8 +22,9 @@ cv:
         start_date: 2026-07
         end_date: present
         highlights:
-          - Analyze bacterial and phage genomes and design host-recognition protein candidates.
-          - Develop phage research databases and prediction tools; contribute to cocktail selection software and provide analysis technical support.
+          - Analyze bacterial and phage genomes; compare receptor-binding proteins by sequence and structure.
+          - Designed and built a genome database with a web interface, access control and links from analysis results to their source files.
+          - Built a receptor-binding protein reference database and prediction tools; contribute to cocktail selection software and provide technical support.
 
       - company: Wittgenbio
         position: Computational Biology Research
@@ -63,10 +65,16 @@ cv:
         end_date: 2016-02
 
     Projects:
-      - name: Klebsiella Phage Reference Database & In Silico Design
-        summary: Built a tail/RBP and KL-type reference database to connect protein sequences with capsule-target evidence.
+      - name: Genome Database for Bacteria and Phages
+        summary: Designed and built a database that links genome files to their samples, quality checks and analysis history.
         highlights:
-          - Integrated anchor compatibility, reference-label consistency, and protein-structure evidence to prioritize in silico tail-RBP design candidates for experimental follow-up.
+          - Core functions are implemented; development continues.
+
+      - name: In Silico RBP Analysis
+        summary: I extract receptor-binding protein sequences from phage genomes, compare them by sequence and structure, and organize the results in a searchable reference database.
+
+      - name: Klebsiella Phage Reference Database
+        summary: Built a tail/RBP and KL-type reference database to connect protein sequences with capsule-target evidence.
 
       - name: CRC Atlas Annotation & Normal-Tissue Expression Analysis
         summary: Integrated public CRC studies into H5AD data and produced cell-type annotations and marker summaries.
@@ -82,6 +90,16 @@ cv:
         summary: Compared complete microbial genomes to identify candidate marker regions and assess their specificity, conservation, and suitability for downstream assays.
         highlights:
           - Prioritized an approximately 17 kb region for experimental follow-up.
+
+    Independent Software and AI Engineering:
+      - label: AI-agent system
+        details: Shared rules, automatic checks and session handoffs for Claude Code and Codex, in daily use.
+      - label: Zonepad
+        details: A macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable.
+      - label: Pointype
+        details: A macOS app for finding and clicking anything on screen by typing its text. Private prototype.
+      - label: Literature Atlas
+        details: Maps a Zotero library for reading and search. Public, MIT.
 
     Publications:
       - title: Novel next generation sequencing panel method for the multiple detection and identification of foodborne pathogens in agricultural wastewater
@@ -126,10 +144,10 @@ cv:
         icon: fa-solid fa-dna
         keywords: "Bacterial genomics, Phage genomics, Metagenomics, Genome assembly, Annotation, Comparative genomics, KL typing"
 
-      - name: Protein and Phage Design
+      - name: Protein and Phage Analysis
         level: Advanced
         icon: fa-solid fa-atom
-        keywords: "Tail/RBP analysis, Depolymerase curation, Protein structure comparison, Foldseek, In silico design"
+        keywords: "Tail/RBP analysis, Depolymerase curation, Protein structure comparison, Foldseek, Reference databases"
 
       - name: Single-Cell Analysis
         level: Applied research
@@ -140,6 +158,11 @@ cv:
         level: Advanced
         icon: fa-solid fa-diagram-project
         keywords: "Snakemake, Conda, Docker, Apptainer, Linux"
+
+      - name: AI-Agent Engineering
+        level: Advanced
+        icon: fa-solid fa-robot
+        keywords: "Claude Code, Codex, Specification and acceptance tests, Automatic checks, Session handoffs"
 
       - name: Programming
         level: Advanced

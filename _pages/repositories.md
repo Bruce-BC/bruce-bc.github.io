@@ -3,8 +3,7 @@ layout: page
 permalink: /repositories/
 title: Code
 description: Public workflow and portfolio repositories.
-nav: true
-nav_order: 5
+nav: false
 ---
 
 {% if site.data.repositories.github_repos %}

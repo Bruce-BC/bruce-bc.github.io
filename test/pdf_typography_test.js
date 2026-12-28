@@ -6,9 +6,20 @@ const path = require("node:path");
 
 const repository = path.resolve(__dirname, "..");
 const approvedMicrobiotixCopy = [
-  "Analyze bacterial and phage genomes and design host-recognition protein candidates.",
-  "Develop phage research databases and prediction tools; contribute to cocktail selection software and provide analysis technical support.",
+  "Analyze bacterial and phage genomes; compare receptor-binding proteins by sequence and structure.",
+  "Designed and built a genome database with a web interface, access control and links from analysis results to their source files.",
+  "Built a receptor-binding protein reference database and prediction tools; contribute to cocktail selection software and provide technical support.",
 ];
+const approvedIntroduction = [
+  "Bioinformatics Scientist · Phage Genomics · Protein Analysis · AI-Agent Engineering",
+  "I am a bioinformatics scientist with more than six years of experience in applied genomics. I trained in biotechnology and medical science, studied allergic inflammation at the bench, and went on to lead a bioinformatics team delivering NGS analysis. At MicrobiotiX I now work on bacteriophages: I analyze their genomes, compare receptor-binding proteins by sequence and structure, and build the databases that support both.",
+  "My work covers microbial genomes, microbiomes, transcriptomes and human single-cell data. Because I have worked as an experimentalist, an analyst, a team lead and a developer, I can take a project from the biological question to software that other researchers can use.",
+  "I also engineer the AI agents I work with. I write the specification and the acceptance tests, agents carry out much of the implementation, and I check the results against independent evidence before I rely on them.",
+];
+for (const file of ["_pages/about.md", "_data/cv.yml", "docs/pdf-source/resume.typ", "docs/pdf-source/portfolio.typ"]) {
+  const source = fs.readFileSync(path.join(repository, file), "utf8");
+  for (const sentence of approvedIntroduction) assert.ok(source.includes(sentence), `${file}: approved introduction missing`);
+}
 for (const [file, start, end] of [
   ["docs/pdf-source/resume.typ", '#role("MicrobiotiX"', '#role("Wittgenbio"'],
   ["docs/pdf-source/portfolio.typ", '#role("MicrobiotiX"', '#role("Wittgenbio"'],
@@ -67,10 +78,10 @@ const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "portfolio-pdf-test-"));
 try {
   for (const [document, expectedPages] of [
     ["resume", 2],
-    ["portfolio", 7],
+    ["portfolio", 10],
   ]) {
     const output = path.join(temporary, `${document}.pdf`);
-    execFileSync("typst", ["compile", path.join(repository, "docs/pdf-source", `${document}.typ`), output]);
+    execFileSync("typst", ["compile", "--root", repository, path.join(repository, "docs/pdf-source", `${document}.typ`), output]);
     const pdf = fs.readFileSync(output).toString("latin1");
     assert.ok(/\/BaseFont\s*\/[^\s/]*HelveticaNeue/.test(pdf), `${document}: the configured font must reach the PDF`);
     assert.ok(!/\/BaseFont\s*\/[^\s/]*LibertinusSerif/.test(pdf), `${document}: unintended default serif font`);

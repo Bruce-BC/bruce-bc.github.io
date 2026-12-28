@@ -2,7 +2,7 @@
 layout: about
 title: About
 permalink: /
-subtitle: Bioinformatics Researcher & Developer · Genomics · Bacteriophages
+subtitle: Bioinformatics Scientist · Phage Genomics · Protein Analysis · AI-Agent Engineering
 
 profile:
   align: right
@@ -50,51 +50,90 @@ latest_posts:
   }
 </style>
 
-I turn biological questions into analyses that can be re-run, traced to their evidence, and read together with their limits.
+<link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
-My work extends from microbes to humans, and I treat it as three layers of one program rather than separate skills:
+I am a bioinformatics scientist with more than six years of experience in applied genomics. I trained in biotechnology and medical science, studied allergic inflammation at the bench, and went on to lead a bioinformatics team delivering NGS analysis. At MicrobiotiX I now work on bacteriophages: I analyze their genomes, compare receptor-binding proteins by sequence and structure, and build the databases that support both.
 
-1. **Question and evidence** — the question is stated before any tool is named; tools are chosen from their papers, repositories, versions, and independent benchmarks.
-2. **Pipelines as the unit of analysis** — each step is one tool with explicit inputs and outputs, pinned references, and a single runner that reproduces the result from raw input to figure.
-3. **Results with their limits** — results are reported as measurements with their denominators, cross-checked against an independent line of evidence, and closed with what the analysis cannot claim.
+My work covers microbial genomes, microbiomes, transcriptomes and human single-cell data. Because I have worked as an experimentalist, an analyst, a team lead and a developer, I can take a project from the biological question to software that other researchers can use.
 
-AI-assisted coding accelerates every layer; verification stays with me.
+I also engineer the AI agents I work with. I write the specification and the acceptance tests, agents carry out much of the implementation, and I check the results against independent evidence before I rely on them.
 
-## At a glance
+<div class="pf-actions">
+  <a class="pf-button pf-button--primary" href="{% link _pages/projects.md %}">View projects</a>
+  <a class="pf-button" href="{{ '/assets/pdf/Byungcheol_Kang_Bioinformatics_Portfolio.pdf' | relative_url }}">Portfolio PDF</a>
+  <a class="pf-button" href="{{ '/assets/pdf/Byungcheol_Kang_Bioinformatics_Resume.pdf' | relative_url }}">Resume PDF</a>
+</div>
 
-- **6+ years** in applied bioinformatics and genomics operations
-- Hands-on analysis and service leadership across microbial genomics, microbiome and transcriptome work
-- **7 SCI(E) publications** spanning NGS pathogen panels and experimental biomedicine
-- **2 peer-reviewed NGS panel papers and 1 joint patent** connected to foodborne-pathogen detection
+<ul class="pf-stats">
+  <li><strong>6+ years</strong> in bioinformatics</li>
+  <li><strong>7</strong> SCI(E) papers</li>
+  <li><strong>1</strong> joint patent</li>
+  <li><strong>1</strong> public macOS app</li>
+</ul>
 
-## Research experience
+## What I do
 
-### MicrobiotiX · July 2026–present
+<div class="pf-cards pf-cards--two">
+  <div class="pf-card">
+    <h3>Phage genomics and protein analysis</h3>
+    <p>Genome assessment, receptor-binding protein comparison by sequence and structure, and reference databases.</p>
+  </div>
+  <div class="pf-card">
+    <h3>Research databases and pipelines</h3>
+    <p>A genome database for bacteria and phages, and shared workflows for 16S, ITS, WGS and hybrid assembly.</p>
+  </div>
+  <div class="pf-card">
+    <h3>AI-agent engineering</h3>
+    <p>Shared rules, automated checks and session handoffs for Claude Code and Codex, in daily use.</p>
+  </div>
+  <div class="pf-card">
+    <h3>Team and service leadership</h3>
+    <p>Nearly six years at Sanigen, leading the bioinformatics team and its NGS analysis service.</p>
+  </div>
+</div>
 
-Analyze bacterial and phage genomes and design host-recognition protein candidates. Develop phage research databases and prediction tools; contribute to cocktail selection software and provide analysis technical support.
+## Selected work
 
-### Wittgenbio · July–October 2026
+<div class="pf-cards">
+  <a class="pf-card" href="{% link _projects/genome-database.md %}">
+    <h3>Genome database for bacteria and phages</h3>
+    <p>Links genome files to their samples, quality checks and analysis history.</p>
+    <p class="pf-label">MicrobiotiX · In development</p>
+  </a>
+  <a class="pf-card" href="{% link _projects/in-silico-rbp-analysis.md %}">
+    <h3>In silico RBP analysis</h3>
+    <p>Receptor-binding proteins compared by sequence and structure in one reference database.</p>
+    <p class="pf-label">MicrobiotiX · Computational</p>
+  </a>
+  <a class="pf-card" href="{% link _projects/ai-agent-engineering.md %}">
+    <h3>AI-agent engineering</h3>
+    <p>One shared set of rules, checks and handoffs for Claude Code and Codex.</p>
+    <p class="pf-label">Independent · In daily use</p>
+  </a>
+  <a class="pf-card" href="{% link _projects/integrated-microbial-genomics-platform.md %}">
+    <h3>Integrated microbial genomics platform</h3>
+    <p>One reproducible execution model for 16S, ITS, WGS and hybrid assembly.</p>
+    <p class="pf-label">Sanigen</p>
+  </a>
+  <a class="pf-card" href="{% link _projects/bulk-to-single-cell-and-virtual-cell.md %}">
+    <h3>CRC single-cell atlas</h3>
+    <p>Public-study integration, cell-type annotation and expression analysis of target candidates.</p>
+    <p class="pf-label">Wittgenbio</p>
+  </a>
+  <a class="pf-card" href="{% link _projects/zonepad.md %}">
+    <h3>Zonepad</h3>
+    <p>A macOS app that places windows with the keyboard alone.</p>
+    <p class="pf-label">Independent · Public v0.9.0</p>
+  </a>
+</div>
 
-Concurrent role alongside employment at MicrobiotiX (approximately three months).
+## Career
 
-Built a CRC single-cell atlas, annotated cell types and analyzed expression of target candidates.
+<ul class="pf-career">
+  <li><span class="pf-label">July 2026–present</span><strong>MicrobiotiX</strong>Senior Researcher · Bioinformatics</li>
+  <li><span class="pf-label">July–October 2026</span><strong>Wittgenbio</strong>Computational Biology Research, concurrent with MicrobiotiX</li>
+  <li><span class="pf-label">March 2020–November 2025</span><strong>Sanigen</strong>Bioinformatics Team Lead · Senior Researcher</li>
+  <li><span class="pf-label">2008–2018</span><strong>Kyungpook National University</strong>M.S. Medical Science · B.S. Biotechnology</li>
+</ul>
 
-### Sanigen · March 2020–November 2025
-
-Managed NGS analysis services and the bioinformatics team; performed genomics, microbiome and transcriptome analyses. Automated analysis workflows and reports and contributed to marker and panel research. Provided technical support to clients and internal researchers and operated analysis infrastructure. Contributed to the technology-special listing task force and prepared technical-evaluation and listing-review materials.
-
-The current-role [Klebsiella phage genomics and tail-design case study]({% link _projects/klebsiella-phage-genomics-and-tail-design.md %}) presents an anonymized example. It combines phage-genome evidence, capsule-target references, and sequence-plus-structure comparisons without exposing sample identifiers or internal reference IDs.
-
-The [Wittgenbio CRC atlas, annotation, and tissue-expression case study]({% link _projects/bulk-to-single-cell-and-virtual-cell.md %}) describes this previous research track at method level. The case describes RNA-level target evidence and its interpretation limits without exposing private datasets or internal identifiers. A separate [company-by-company experience summary]({% link _pages/experience.md %}) brings the responsibilities and evidence-backed outcomes together.
-
-Explore the [project workflows]({% link _pages/projects.md %}), the [publication record]({% link _pages/publications.md %}), or download the [resume]({{ '/assets/pdf/Byungcheol_Kang_Bioinformatics_Resume.pdf' | relative_url }}) and [project portfolio]({{ '/assets/pdf/Byungcheol_Kang_Bioinformatics_Portfolio.pdf' | relative_url }}).
-
-## Education
-
-**M.S. in Medical Science, Kyungpook National University School of Medicine**<br>
-February 2016 – August 2018
-
-Studied mast-cell-mediated allergic inflammation using cell culture, flow cytometry, ELISA, Western blotting, and animal experiments. This work established the experimental-design, statistical-analysis, and scientific-writing foundations that now inform my computational research.
-
-**B.S. in Biotechnology, Kyungpook National University**<br>
-Minor in Psychology · March 2008 – February 2016
+See the [experience page]({% link _pages/experience.md %}) for responsibilities by company.

@@ -6,29 +6,32 @@
   column-gutter: 10pt,
   [
     #text(size: 24pt, weight: "bold", fill: navy)[Byung-cheol Kang]
-    #linebreak()
-    #text(size: 10.5pt, fill: teal)[Bioinformatics Research & Development · Genomics · Bacteriophages]
   ],
   [
     #align(right)[
       #text(size: 8pt)[South Korea]
       #linebreak()
-      #link("mailto:sentim2@gmail.com")[#raw("sentim2@gmail.com")] · (+82) 10-5366-3411
+      #link("mailto:sentim2@gmail.com")[#raw("sentim2@gmail.com")]
       #linebreak()
       #link("https://github.com/Bruce-BC")[github.com/Bruce-BC] · #link("https://bruce-bc.github.io")[bruce-bc.github.io]
     ]
   ],
 )
+#text(size: 10.5pt, fill: teal)[Bioinformatics Scientist · Phage Genomics · Protein Analysis · AI-Agent Engineering]
 
 #section("PROFILE")
-A bioinformatics researcher and developer connecting biological questions with analysis design and interpretation. My work extends from microbes to humans, integrating diverse analytical approaches and building research pipelines and databases. AI-powered coding accelerates my research and amplifies my ability to automate workflows and develop analytical tools.
+I am a bioinformatics scientist with more than six years of experience in applied genomics. I trained in biotechnology and medical science, studied allergic inflammation at the bench, and went on to lead a bioinformatics team delivering NGS analysis. At MicrobiotiX I now work on bacteriophages: I analyze their genomes, compare receptor-binding proteins by sequence and structure, and build the databases that support both.
 
-#v(4mm)
+My work covers microbial genomes, microbiomes, transcriptomes and human single-cell data. Because I have worked as an experimentalist, an analyst, a team lead and a developer, I can take a project from the biological question to software that other researchers can use.
+
+I also engineer the AI agents I work with. I write the specification and the acceptance tests, agents carry out much of the implementation, and I check the results against independent evidence before I rely on them.
+
 #section("EXPERIENCE")
 
 #role("MicrobiotiX", "Senior Researcher · Bioinformatics", "2026.07 - PRESENT", [
-  - Analyze bacterial and phage genomes and design host-recognition protein candidates.
-  - Develop phage research databases and prediction tools; contribute to cocktail selection software and provide analysis technical support.
+  - Analyze bacterial and phage genomes; compare receptor-binding proteins by sequence and structure.
+  - Designed and built a genome database with a web interface, access control and links from analysis results to their source files.
+  - Built a receptor-binding protein reference database and prediction tools; contribute to cocktail selection software and provide technical support.
 ])
 
 #role("Wittgenbio", "Computational Biology Research", "2026.07 - 2026.10", [
@@ -44,16 +47,34 @@ A bioinformatics researcher and developer connecting biological questions with a
   - Contributed to the technology-special listing task force and prepared technical-evaluation and listing-review materials.
 ])
 
+#section("INDEPENDENT SOFTWARE AND AI ENGINEERING")
+- *AI-agent system*: Shared rules, automatic checks and session handoffs for Claude Code and Codex, in daily use.
+- *Zonepad*: A macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable.
+- *Pointype*: A macOS app for finding and clicking anything on screen by typing its text. Private prototype.
+- *Literature Atlas*: Maps a Zotero library for reading and search. Public, MIT.
+
 #pagebreak()
 
 #section("SELECTED PROJECTS")
 
 #grid(columns: (1fr, 1fr), column-gutter: 14pt, row-gutter: 12pt,
   [
-    #kicker("Phage database and design")
+    #kicker("Research database")
     #linebreak()
-    *Klebsiella Phage Reference Database & In Silico Design* \
-    Built a tail/RBP and KL-type reference database to connect protein sequences with capsule-target evidence. Integrated anchor compatibility, reference-label consistency, and protein-structure evidence to prioritize in silico tail-RBP design candidates for experimental follow-up.
+    *Genome Database for Bacteria and Phages* \
+    Designed and built a database that links genome files to their samples, quality checks and analysis history. Core functions are implemented; development continues.
+  ],
+  [
+    #kicker("Protein analysis")
+    #linebreak()
+    *In Silico RBP Analysis* \
+    I extract receptor-binding protein sequences from phage genomes, compare them by sequence and structure, and organize the results in a searchable reference database.
+  ],
+  [
+    #kicker("Reference data")
+    #linebreak()
+    *Klebsiella Phage Reference Database* \
+    Built a tail/RBP and KL-type reference database to connect protein sequences with capsule-target evidence.
   ],
   [
     #kicker("Single-cell and tissue expression")
@@ -75,29 +96,26 @@ A bioinformatics researcher and developer connecting biological questions with a
   ],
 )
 
-#v(5pt)
 #section("TECHNICAL SKILLS")
-#grid(columns: (38mm, 1fr), row-gutter: 4pt,
+#grid(columns: (44mm, 1fr), row-gutter: 6pt,
   [*Genomics*], [Bacterial WGS, phage genomics, assembly, annotation, comparative genomics, KL typing],
-  [*Phage and protein*], [Tail/RBP analysis, depolymerase curation, structure comparison (Foldseek)],
+  [*Phage and protein*], [Tail/RBP analysis, depolymerase curation, structure comparison (Foldseek), reference databases],
+  [*AI-agent engineering*], [Claude Code, Codex, specification and acceptance tests, automatic checks, session handoffs],
   [*Single-cell analysis*], [CRC atlas construction, cell-type annotation, normal-tissue expression analysis],
   [*Workflow engineering*], [Reproducible analysis workflows and execution environments (Snakemake)],
   [*Programming*], [Python, R, Bash, Git],
   [*Phage annotation*], [Pharokka],
 )
 
-#v(5pt)
 #section("EDUCATION")
 *M.S., Medical Science* · Kyungpook National University School of Medicine · 2016.02 - 2018.08 \
 *B.S., Biotechnology; Minor in Psychology* · Kyungpook National University · 2008.03 - 2016.02
 
-#v(5pt)
 #section("SELECTED PUBLICATIONS & IP")
 - Park et al. Novel next generation sequencing panel method for multiple detection and identification of foodborne pathogens in agricultural wastewater. *Frontiers in Microbiology* 14 (2023).
 - Park et al. Development and evaluation of a next-generation sequencing panel for pathogens in fermented foods. *Journal of Microbiology and Biotechnology* 33(1) (2023).
 - Kang et al. Nothofagin suppresses mast cell-mediated allergic inflammation. *Chemico-Biological Interactions* 298 (2019).
 - Joint patent contribution: NGS-based primer set and detection method for foodborne bacteria (2022).
 
-#v(5pt)
 #section("LANGUAGE")
 Korean - Native #h(12pt) English - IELTS 6.5 (October 2023)
