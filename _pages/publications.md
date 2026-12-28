@@ -7,6 +7,11 @@ nav: true
 nav_order: 4
 ---
 
+<ul class="pf-links">
+  <li><a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a></li>
+  <li><a href="https://orcid.org/{{ site.data.socials.orcid_id }}">ORCID</a></li>
+</ul>
+
 {% include bib_search.liquid %}
 
 <div class="publications">

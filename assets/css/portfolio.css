@@ -467,9 +467,9 @@ article .profile .more-info {
 .vc-split__top::after {
   position: absolute;
   top: 100%;
-  left: 50%;
+  left: calc(50% - 1px);
   width: 2px;
-  height: 1.6rem;
+  height: calc(0.8rem + 1px);
   background: var(--pf-line);
   content: "";
 }
@@ -486,8 +486,8 @@ article .profile .more-info {
 .vc-split__pair::before {
   position: absolute;
   top: -0.8rem;
-  right: 25%;
-  left: 25%;
+  right: calc(25% - 0.375rem - 1px);
+  left: calc(25% - 0.375rem - 1px);
   height: 2px;
   background: var(--pf-line);
   content: "";
@@ -500,7 +500,7 @@ article .profile .more-info {
 .vc-split__pair > div::before {
   position: absolute;
   top: -0.8rem;
-  left: 50%;
+  left: calc(50% - 1px);
   width: 2px;
   height: 0.8rem;
   background: var(--pf-line);
@@ -671,15 +671,104 @@ article .profile .more-info {
   opacity: 0.75;
 }
 
-.vc-term {
-  margin: 0;
-  padding: 0.9rem 1rem;
+/* CV (rendercv layout): no list markers, a date column wide enough for one line */
+.card .list-group,
+article .card ul.list-group {
+  padding-left: 0;
+}
+
+.card .list-group-item {
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .card .list-group-item .row > .col-md-2 {
+    flex: 0 0 20%;
+    max-width: 20%;
+  }
+
+  .card .list-group-item .row > .col-md-10 {
+    flex: 0 0 80%;
+    max-width: 80%;
+  }
+
+  .card .date-column .badge {
+    white-space: nowrap !important;
+  }
+}
+
+/* Publications filter: same outlined box in both themes */
+#bibsearch {
+  display: block;
+  width: 100%;
+  margin: 1.2rem 0 1rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--pf-rule);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--global-text-color);
+}
+
+#bibsearch::placeholder {
+  color: var(--pf-muted);
+}
+
+/* Project view (redrawn table; same look in both themes) */
+.vc-pv {
   overflow-x: auto;
   border-radius: 6px;
   background: #1d2125;
   color: #e3e6ea;
+}
+
+.vc-pv table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-family: var(--global-code-font, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 0.78rem;
-  line-height: 1.55;
+  line-height: 1.4;
+}
+
+.vc-pv table tr,
+.vc-pv table th,
+.vc-pv table td {
+  padding: 0.45rem 0.6rem;
+  border: 0;
+  background: transparent;
+  color: #e3e6ea;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.vc-pv table th {
+  color: #9aa4b2;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.vc-pv .vc-pv__num { text-align: right; }
+.vc-pv .vc-pv__bar { width: 26%; }
+
+.vc-pv i {
+  display: block;
+  height: 0.55rem;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--c) var(--p), rgba(255, 255, 255, 0.12) var(--p));
+}
+
+.vc-pv i.is-active { --c: #5b9ee6; }
+.vc-pv i.is-done { --c: #5fb88a; }
+.vc-pv i.is-blocked { --c: #e0a33a; }
+.vc-pv i.is-dormant { --c: #8a929c; }
+
+@media (max-width: 576px) {
+  .vc-pv table { font-size: 0.72rem; }
+  .vc-pv th, .vc-pv td { padding: 0.4rem 0.35rem; }
+  .vc-pv .vc-pv__bar, .vc-pv .vc-pv__units { display: none; }
+  .vc-pv .vc-pv__owners { white-space: normal; }
 }
 
 /* ---------- Approved RBP / Klebsiella schematic (colours kept as approved) ---------- */

@@ -34,13 +34,7 @@ The original project already had the fuzzy picker, the attention-first ordering,
 ## The project view
 
 <figure class="pf-fig">
-<pre class="vc-term" aria-label="Project view with fictional project names">
-PROJECT          PROGRESS            %  UNITS  STATE     SESS  OWNERS
-plate-reader     ▓▓▓▓▓▓▓▓▓▓▒▒░░░░   62%   5/8  active       3  a:opus b:codex
-figure-kit       ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  100%   6/6  done         0  -
-window-tool      ▓▓▓▓xx░░░░░░░░░░   25%   2/8  blocked      2  c:sonnet
-reading-list     ▓▓▓▓▓▓▓▓░░░░░░░░   50%   3/6  dormant      0  -
-</pre>
+{% include project-view.liquid %}
 <figcaption>Redrawn with fictional project names. The view computes nothing itself: it reads a progress file that my policy tools export, refreshes it when it is more than a minute old and marks it stale after fifteen.</figcaption>
 </figure>
 

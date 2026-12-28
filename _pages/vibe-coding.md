@@ -113,13 +113,7 @@ The pictures below are redrawn from the diagrams I keep for my own rulebook. Int
 With many sessions open, the question I ask most is not "which session" but "how far along is each project". The session switcher I use, herdr-blink, could not answer that, so I forked it and added a project view: one line per project with its progress, state, live sessions and who is working on it.
 
 <figure class="pf-fig">
-<pre class="vc-term" aria-label="Project view with fictional project names">
-PROJECT          PROGRESS            %  UNITS  STATE     SESS  OWNERS
-plate-reader     ▓▓▓▓▓▓▓▓▓▓▒▒░░░░   62%   5/8  active       3  a:opus b:codex
-figure-kit       ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  100%   6/6  done         0  -
-window-tool      ▓▓▓▓xx░░░░░░░░░░   25%   2/8  blocked      2  c:sonnet
-reading-list     ▓▓▓▓▓▓▓▓░░░░░░░░   50%   3/6  dormant      0  -
-</pre>
+{% include project-view.liquid %}
 <figcaption>Redrawn with fictional project names. The progress comes from the same rulebook tools that track each piece of work. <a href="{% link _projects/herdr-blink.md %}">The herdr-blink case</a> separates what I added from the original project.</figcaption>
 </figure>
 
