@@ -22,7 +22,6 @@ for (const file of ["_pages/about.md", "_data/cv.yml", "docs/pdf-source/resume.t
 }
 for (const [file, start, end] of [
   ["docs/pdf-source/resume.typ", '#role("MicrobiotiX"', '#role("Wittgenbio"'],
-  ["docs/pdf-source/portfolio.typ", '#role("MicrobiotiX"', '#role("Wittgenbio"'],
   ["_data/cv.yml", "- company: MicrobiotiX", "- company: Wittgenbio"],
 ]) {
   const source = fs.readFileSync(path.join(repository, file), "utf8");
@@ -38,8 +37,15 @@ for (const [file, start, end] of [
     `${file}: excluded internal names or imprecise artifact-count claims`
   );
 }
-const approvedWittgenCopy = ["Built a CRC single-cell atlas, annotated cell types and analyzed expression of target candidates."];
-for (const file of ["docs/pdf-source/resume.typ", "docs/pdf-source/portfolio.typ", "_data/cv.yml"]) {
+assert.ok(
+  !/Phagogram|phagefinder|phagekit|ktyper|7,?759|442 K-types/i.test(fs.readFileSync(path.join(repository, "docs/pdf-source/portfolio.typ"), "utf8")),
+  "docs/pdf-source/portfolio.typ: excluded internal names or withheld results"
+);
+const approvedWittgenCopy = [
+  "Built a colorectal cancer (CRC) single-cell atlas from public studies: standardized metadata, integrated the studies and annotated cell types.",
+  "Carried out CRC marker discovery: compared tumor and normal-tissue expression and prepared a table of marker candidates.",
+];
+for (const file of ["docs/pdf-source/resume.typ", "_data/cv.yml"]) {
   const source = fs.readFileSync(path.join(repository, file), "utf8");
   for (const sentence of approvedWittgenCopy) assert.ok(source.includes(sentence), `${file}: approved Wittgenbio responsibility missing`);
 }
@@ -51,7 +57,7 @@ const approvedSanigenCopy = [
 ];
 for (const [file, start, end] of [
   ["docs/pdf-source/resume.typ", '#role("Sanigen"', "\n])"],
-  ["docs/pdf-source/portfolio.typ", '#section("RESPONSIBILITIES AT SANIGEN")', '#section("ANALYSIS DELIVERY AND AUTOMATION")'],
+  ["docs/pdf-source/portfolio.typ", '#section("RESPONSIBILITIES AT SANIGEN")', '#section("HOW I RAN THE SERVICE")'],
   ["_data/cv.yml", "- company: Sanigen", "- company: Personal projects, not company employment"],
 ]) {
   const source = fs.readFileSync(path.join(repository, file), "utf8");
@@ -78,7 +84,7 @@ const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "portfolio-pdf-test-"));
 try {
   for (const [document, expectedPages] of [
     ["resume", 2],
-    ["portfolio", 9],
+    ["portfolio", 10],
   ]) {
     const output = path.join(temporary, `${document}.pdf`);
     execFileSync("typst", ["compile", "--root", repository, path.join(repository, "docs/pdf-source", `${document}.typ`), output]);

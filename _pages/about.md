@@ -116,8 +116,8 @@ I also engineer the AI agents I work with. I write the specification and the acc
     <p class="pf-label">Sanigen</p>
   </a>
   <a class="pf-card" href="{% link _projects/bulk-to-single-cell-and-virtual-cell.md %}">
-    <h3>CRC single-cell atlas</h3>
-    <p>Public-study integration, cell-type annotation and expression analysis of target candidates.</p>
+    <h3>CRC marker discovery and single-cell atlas</h3>
+    <p>An atlas built from public studies, and marker candidates from tumor and normal-tissue comparison.</p>
     <p class="pf-label">Wittgenbio</p>
   </a>
   <a class="pf-card" href="{% link _projects/zonepad.md %}">

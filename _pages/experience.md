@@ -43,11 +43,11 @@ Case studies: [genome database]({% link _projects/genome-database.md %}), [in si
 
 Concurrent role alongside employment at MicrobiotiX (approximately three months).
 
-- Standardized expression matrices and metadata from public studies; performed QC, cross-study integration and clustering and prepared H5AD data.
+- **Atlas construction**: standardized expression matrices and metadata from public studies; performed QC, cross-study integration and clustering and prepared H5AD data.
 - Assigned cell-type labels using cluster-marker expression and author annotations; produced cell-level annotations and marker summaries.
-- Annotated cell types and analyzed expression in an externally supplied normal-tissue atlas; compared tumor and patient/specimen expression and prepared CRC candidate tables using normal-tissue expression filters.
+- **Marker discovery**: annotated cell types and analyzed expression in an externally supplied normal-tissue atlas; compared tumor and patient/specimen expression and prepared a table of CRC marker candidates using normal-tissue expression filters.
 
-[View the CRC atlas and tissue-expression case study]({% link _projects/bulk-to-single-cell-and-virtual-cell.md %}).
+[View the CRC marker discovery and atlas case study]({% link _projects/bulk-to-single-cell-and-virtual-cell.md %}).
 
 ## Sanigen
 

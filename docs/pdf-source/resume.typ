@@ -37,7 +37,8 @@ I also engineer the AI agents I work with. I write the specification and the acc
 #role("Wittgenbio", "Computational Biology Research", "2026.07 - 2026.10", [
   #text(size: 8pt, fill: muted)[Concurrent role alongside employment at MicrobiotiX (approximately three months).]
 
-  - Built a CRC single-cell atlas, annotated cell types and analyzed expression of target candidates.
+  - Built a colorectal cancer (CRC) single-cell atlas from public studies: standardized metadata, integrated the studies and annotated cell types.
+  - Carried out CRC marker discovery: compared tumor and normal-tissue expression and prepared a table of marker candidates.
 ])
 
 #role("Sanigen", "Bioinformatics Team Lead · Senior Researcher", "2020.03 - 2025.11", [
@@ -74,10 +75,16 @@ I also engineer the AI agents I work with. I write the specification and the acc
     I extract receptor-binding protein sequences from phage genomes, compare them by sequence and structure, and organize the results in a searchable reference database.
   ],
   [
+    #kicker("Phage functional genomics")
+    #linebreak()
+    *Phage Tn-seq Pipeline* \
+    Built a phage Tn-seq (transposon insertion sequencing) pipeline and tested it on published datasets. Processed 73 public sequencing runs and reproduced the published results in every comparison made with the authors' tables.
+  ],
+  [
     #kicker("Single-cell and tissue expression")
     #linebreak()
-    *CRC Atlas Annotation & Normal-Tissue Expression Analysis* \
-    Integrated public CRC studies into H5AD data and produced cell-type annotations and marker summaries. Compared tumor and external normal-tissue expression and produced CRC candidate tables using normal-tissue expression filters.
+    *CRC Marker Discovery and Single-Cell Atlas* \
+    Integrated public CRC studies into an annotated H5AD atlas. Compared tumor with external normal-tissue expression and prepared a table of marker candidates using normal-tissue expression filters.
   ],
   [
     #kicker("Reproducible analysis platform")
@@ -98,7 +105,7 @@ I also engineer the AI agents I work with. I write the specification and the acc
   [*Genomics*], [Bacterial WGS, phage genomics, assembly, annotation, comparative genomics, KL typing],
   [*Phage and protein*], [Tail/RBP analysis, depolymerase curation, structure comparison (Foldseek), reference databases],
   [*AI-agent engineering*], [Claude Code, Codex, specification and acceptance tests, automatic checks, session handoffs],
-  [*Single-cell analysis*], [CRC atlas construction, cell-type annotation, normal-tissue expression analysis],
+  [*Single-cell analysis*], [CRC atlas construction, cell-type annotation, marker discovery],
   [*Workflow engineering*], [Reproducible analysis workflows and execution environments (Snakemake)],
   [*Programming*], [Python, R, Bash, Git],
   [*Phage annotation*], [Pharokka],

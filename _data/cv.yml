@@ -32,7 +32,8 @@ cv:
         end_date: "2026-10"
         summary: Concurrent role alongside employment at MicrobiotiX (approximately three months).
         highlights:
-          - Built a CRC single-cell atlas, annotated cell types and analyzed expression of target candidates.
+          - "Built a colorectal cancer (CRC) single-cell atlas from public studies: standardized metadata, integrated the studies and annotated cell types."
+          - "Carried out CRC marker discovery: compared tumor and normal-tissue expression and prepared a table of marker candidates."
 
       - company: Sanigen
         position: Bioinformatics Team Lead · Senior Researcher
@@ -81,10 +82,13 @@ cv:
       - name: In Silico RBP Analysis
         summary: I extract receptor-binding protein sequences from phage genomes, compare them by sequence and structure, and organize the results in a searchable reference database.
 
-      - name: CRC Atlas Annotation & Normal-Tissue Expression Analysis
-        summary: Integrated public CRC studies into H5AD data and produced cell-type annotations and marker summaries.
+      - name: Phage Tn-seq Pipeline
+        summary: Built a phage Tn-seq (transposon insertion sequencing) pipeline and tested it on published datasets. Processed 73 public sequencing runs and reproduced the published results in every comparison made with the authors' tables.
+
+      - name: CRC Marker Discovery and Single-Cell Atlas
+        summary: Integrated public CRC studies into an annotated H5AD atlas with marker summaries.
         highlights:
-          - Compared tumor, patient/specimen and externally supplied normal-tissue expression and produced CRC candidate tables using normal-tissue expression filters.
+          - Compared tumor, patient/specimen and externally supplied normal-tissue expression and prepared a table of marker candidates using normal-tissue expression filters.
 
       - name: Sanigen Integrated Microbial Genomics Platform
         summary: Designed and maintained a shared Snakemake platform for 16S, ITS, WGS, and Illumina-ONT hybrid assembly.
@@ -153,7 +157,7 @@ cv:
       - name: Single-Cell Analysis
         level: Applied research
         icon: fa-solid fa-microscope
-        keywords: "CRC atlas construction, Cell-type annotation, Normal-tissue expression analysis"
+        keywords: "CRC atlas construction, Cell-type annotation, Marker discovery"
 
       - name: Workflow Engineering
         level: Advanced

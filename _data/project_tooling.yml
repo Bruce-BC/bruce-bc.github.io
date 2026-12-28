@@ -892,7 +892,7 @@ phage-lifestyle-evidence-prototype:
 bulk-to-single-cell-and-virtual-cell:
   workflows:
     single_cell_rnaseq_workflow:
-      title: CRC single-cell atlas and annotation workflow
+      title: CRC atlas and marker discovery workflow
       display_only_nodes:
         - single_cell_datasets
       nodes:
@@ -947,13 +947,13 @@ bulk-to-single-cell-and-virtual-cell:
               usage_status: used
               pipeline_state: documented-only
         provenance_review:
-          label: CRC candidate analysis tables
+          label: CRC marker candidate table
           entries:
             - name: Expression comparison and candidate tables
               kind: method
-              role: Prepare cell-type, tissue and patient/specimen expression comparisons and CRC candidate tables using normal-tissue expression filters
+              role: Prepare cell-type, tissue and patient/specimen expression comparisons and a CRC marker candidate table using normal-tissue expression filters
               input: Atlas annotations and tumor/normal expression data
-              output: Expression comparison and CRC candidate analysis tables
+              output: Expression comparisons and CRC marker candidate table
               usage_status: used
               pipeline_state: documented-only
 
