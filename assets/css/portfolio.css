@@ -937,27 +937,27 @@ article ol.wf-line {
   font-weight: 600;
 }
 
-/* ---------- Approved RBP / Klebsiella schematic (colours kept as approved) ---------- */
+/* ---------- Approved RBP / Klebsiella schematic (teal palette of the approved figure) ---------- */
 
 .pf-schematic {
-  --rbp-a: #b509ac;
-  --rbp-b: #4b3f9e;
-  --rbp-c: #e08a1e;
+  --rbp-a: #087f8c;
+  --rbp-b: #18324b;
+  --rbp-c: #d9822b;
   --rbp-ink: var(--global-text-color);
-  --rbp-soft: #cbc6d6;
-  --rbp-card: #fcf7fc;
-  --rbp-line: #e6d3e6;
+  --rbp-soft: #b9c8ce;
+  --rbp-card: #f4f8f9;
+  --rbp-line: #d7e0e3;
 
   margin: 2rem 0 1rem;
 }
 
 html[data-theme="dark"] .pf-schematic {
-  --rbp-a: #2698ba;
-  --rbp-b: #9d8df1;
+  --rbp-a: #3bb3c0;
+  --rbp-b: #9cc0d8;
   --rbp-c: #f0a94a;
-  --rbp-soft: #56606b;
-  --rbp-card: #212529;
-  --rbp-line: #424246;
+  --rbp-soft: #5a6871;
+  --rbp-card: #1f2529;
+  --rbp-line: #3c464c;
 }
 
 .pf-schematic svg {
