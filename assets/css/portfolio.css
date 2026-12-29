@@ -666,15 +666,9 @@ article code {
 /* results: text on the left, the running program on the right */
 .vc-built {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
-  gap: 1.75rem;
+  gap: 1rem;
   padding: 1.4rem 0;
   border-top: 1px solid var(--pf-rule);
-}
-
-.vc-built--wide {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
 }
 
 .vc-built h3 {
@@ -1162,8 +1156,12 @@ article h2.bibliography {
   }
 
   .vc-built {
-    grid-template-columns: minmax(0, 1fr);
     gap: 0.9rem;
+  }
+
+  /* too small to read on a phone; the project view above shows the same screen redrawn */
+  .vc-built .vc-built__wide-only {
+    display: none;
   }
 
   /* on a phone the screen comes first, then the text */

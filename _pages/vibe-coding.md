@@ -82,7 +82,7 @@ I wrote one rulebook for both agents and the tools that enforce it. The figures 
 
 ## What I have built this way
 
-<div class="vc-built vc-built--wide" id="zonepad">
+<div class="vc-built" id="zonepad">
   <div class="vc-built__text">
     <h3>Zonepad</h3>
     <p>A Mac app that places windows with the keyboard alone. Public, v0.9.0, more than 1,100 automated tests.</p>
@@ -99,7 +99,10 @@ I wrote one rulebook for both agents and the tools that enforce it. The figures 
     <p>A session switcher by dartyuhov (MIT) that I forked. 40 commits in three days; test functions from 47 to 203.</p>
     <p class="vc-built__links"><a href="{% link _projects/herdr-blink.md %}">Case</a></p>
   </div>
-  <img src="{{ '/assets/img/projects/herdr-blink-detail.png' | relative_url }}" width="622" height="427" alt="herdr-blink with one sample project opened: its units, their states and the agent working on each">
+  <div class="vc-built__wide-only">
+    <img src="{{ '/assets/img/projects/herdr-blink-detail.png' | relative_url }}" width="928" height="427" alt="herdr-blink with one sample project opened: its units, their states and the agent working on each">
+    <p class="pf-small">One sample project opened: its units, their state and the agent on each.</p>
+  </div>
 </div>
 <ul class="pf-lines">
   <li id="pointype"><b>Pointype</b><span>Type some text, see it in every open window it can read, and jump there. For my own use.</span><a href="{% link _projects/pointype.md %}">Case</a></li>
