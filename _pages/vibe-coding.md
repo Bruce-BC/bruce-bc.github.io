@@ -6,146 +6,107 @@ description: How I work with Claude Code and Codex, and what I have built with t
 nav: true
 nav_order: 5
 overview_groups:
-  - { name: Session operations, files: 30, rules: 490 }
-  - { name: Research and analysis, files: 57, rules: 219 }
-  - { name: Field rules, files: 33, rules: 107 }
-  - { name: Product and development, files: 15, rules: 153 }
-  - { name: Skills and automation, files: 12, rules: 25 }
-  - { name: Roles, files: 7, rules: 26 }
+  - { name: Session operations, files: 30 }
+  - { name: Research and analysis, files: 57 }
+  - { name: Field rules, files: 33 }
+  - { name: Product and development, files: 15 }
+  - { name: Skills and automation, files: 12 }
+  - { name: Roles, files: 7 }
 ---
 
 I build software with two AI agents, Claude Code and Codex, and I give them different work. Claude Code does the long builds: it wrote most of the code in my two Mac apps and in my herdr-blink fork. Codex takes jobs I can hand over whole, and part of the upkeep of the rules both agents follow.
 
-For six years my work was bioinformatics: genomes, microbiomes, single-cell data. The habits that work came with me: write down the question first, decide what counts as done, and check the result against something independent. With the agents, those habits now reach well past analysis. This year I have shipped a macOS app, built a second one for my own use, reworked an open-source terminal tool and designed a genome database for my company.
+My own field is bioinformatics, and that is still my day job. What changed is how far I can go outside it. This year that meant a public Mac app, a genome database and a terminal tool. On my own, I could be a whole team.
 
-On most days I work less like one analyst and more like a small team. I set the goals and the acceptance tests, the sessions do the building, and I review what comes back. In effect, I can work as a team of one.
+<ul class="pf-links">
+  <li><a href="#zonepad">Zonepad</a></li>
+  <li><a href="#herdr-blink">herdr-blink</a></li>
+  <li><a href="#pointype">Pointype</a></li>
+  <li><a href="#literature-atlas">Literature Atlas</a></li>
+  <li><a href="#genome-database">Genome database</a></li>
+</ul>
 
-<p class="pf-aside">Over 30 days to 7 December 2026 I ran 744 Claude Code sessions and 356 Codex sessions. The rulebook behind them has about 2,500 commits since 25 November 2026, more than 1,000 numbered rules and 213 test files.</p>
+## Keeping track of all of it
 
-## How the work is organized
+With this many sessions open, I stopped asking which one was running and started asking how far along each project was. So I added a view for that.
 
-The pictures below are redrawn from the diagrams I keep for my own rulebook. Internal file names, rule IDs and project names are replaced with plain labels.
+{% capture blink_link %}<a href="{% link _projects/herdr-blink.md %}">What I changed in the fork</a>{% endcapture %}
+{% capture cap %}herdr-blink running on sample data. {{ blink_link }}{% endcapture %}
+{% capture cap_phone %}herdr-blink sample data, redrawn for a phone. {{ blink_link }}{% endcapture %}
+{% include project-view.liquid caption=cap caption_phone=cap_phone %}
 
-### 1. One rulebook, two agents, one lead
+## How the agents are kept in line
 
-<figure class="pf-fig">
-  <div class="vc-split" role="img" aria-label="One shared rulebook feeds both Claude Code and Codex">
-    <div class="vc-split__top">Shared rulebook<span>rules looked up by ID, same text for both agents</span></div>
-    <div class="vc-split__pair">
-      <div>Claude Code<span>own loader and hooks</span></div>
-      <div>Codex<span>own loader and hooks</span></div>
-    </div>
-  </div>
-  {% include workflow.liquid id="lead_worker_handoff" %}
-  <figcaption>Redrawn. A session is a lead or a worker by its job, not by which agent it runs on. Workers do not stop to ask mid-way; open questions go into the report.</figcaption>
-</figure>
+I wrote one rulebook for both agents and the tools that enforce it. The figures are simplified from my own; names inside them are placeholders.
 
-### 2. Each task loads only the rules it needs
+### A job goes out with a brief and comes back checked
 
-<figure class="pf-fig">
-  <ol class="vc-layers" aria-label="Rule layers from always-read to rarely-read">
-    <li class="is-read"><b>Entry</b> Principles, permissions and task routing. Always read.</li>
-    <li class="is-read"><b>Task family</b> Role lookup, common tasks or new work. One branch is read.</li>
-    <li class="is-read"><b>Mid-scope</b> Rules for the task, its tools and its output.</li>
-    <li><b>Narrow</b> Detailed procedures, read when a step reaches them.</li>
-    <li><b>Special</b> Conditions that only some tasks meet.</li>
+{% include workflow.liquid id="agent_handoff" %}
+
+### Some mistakes are stopped before they happen
+
+<dl class="vc-stops">
+  <div><dt>A password is pasted into chat</dt><dd>blocked before it is stored</dd></div>
+  <div><dt>A push still has unverified items</dt><dd>stopped</dd></div>
+  <div><dt>Two sessions edit one shared file</dt><dd>the second one waits</dd></div>
+  <div><dt>A session stops with work left</dt><dd>sent back once</dd></div>
+</dl>
+
+### A correction does not stay a comment
+
+<figure class="vc-stairs">
+  <ol>
+    <li>note</li>
+    <li>rule</li>
+    <li>test</li>
+    <li>automatic block</li>
+    <li>cause removed</li>
   </ol>
-  <div class="vc-bars" role="img" aria-label="Context used at session start fell from 48,899 to 30,284 tokens">
-    <p>Context used when a session starts</p>
-    <div class="vc-bar" style="--v: 100%"><span>Before</span><b>48,899 tokens</b></div>
-    <div class="vc-bar vc-bar--after" style="--v: 62%"><span>December 2026</span><b>30,284 tokens</b></div>
+  <figcaption>When the same mistake comes back, the fix moves one step right. 127 corrections logged; 21 were repeats.</figcaption>
+</figure>
+
+### I can see the whole rulebook at once
+
+<figure class="vc-map">
+  <ul>
+    {%- for g in page.overview_groups -%}
+      <li>
+        <small>{{ g.files }} files</small>
+        <b>{{ g.name }}</b>
+        <span class="vc-dots" aria-hidden="true">{% for i in (1..g.files) %}<i></i>{% endfor %}</span>
+      </li>
+    {%- endfor -%}
+  </ul>
+  <figcaption>158 files and 1,020 rules on 18 December 2026, one dot per file. The other four are required reading for every session.</figcaption>
+</figure>
+
+## What I have built this way
+
+<div class="vc-built vc-built--wide" id="zonepad">
+  <div class="vc-built__text">
+    <h3>Zonepad</h3>
+    <p>A Mac app that places windows with the keyboard alone. Public, v0.9.0, more than 1,100 automated tests.</p>
+    <p class="vc-built__links"><a href="{% link _projects/zonepad.md %}">Case</a> <a href="https://github.com/Bruce-BC/zonepad">Source</a></p>
   </div>
-  <figcaption>Redrawn. A check fails the rulebook if any path from the entry needs more than four steps. Most of the token saving came from turning off unused plugins and connectors.</figcaption>
-</figure>
-
-### 3. Checks that run without me
-
-<figure class="pf-fig">
-  <table class="vc-checks">
-    <thead><tr><th>When a session…</th><th>the check…</th></tr></thead>
-    <tbody>
-      <tr><td>receives a password or token in chat</td><td>blocks it before it is stored</td></tr>
-      <tr><td>gets a one-line order with no goal</td><td>asks for the goal and done criteria first</td></tr>
-      <tr><td>starts an analysis</td><td>requires a written plan</td></tr>
-      <tr><td>tries to push with unverified items</td><td>stops the push</td></tr>
-      <tr><td>edits a shared file another session holds</td><td>holds it until the other session is done</td></tr>
-      <tr><td>ends its turn with work left and no wait line</td><td>sends it back once</td></tr>
-    </tbody>
-  </table>
-  <figcaption>Redrawn from my session hooks, with generic wording. I set each check from patterns in my own session logs.</figcaption>
-</figure>
-
-### 4. A correction becomes a rule, then a test
-
-<figure class="pf-fig">
-  {% include workflow.liquid id="correction_ladder" %}
-  <figcaption>Redrawn. Every correction I make gets an ID and a cause. 127 corrections are logged so far; 21 of them were repeats, and repeats are what move a fix up the ladder.</figcaption>
-</figure>
-
-### 5. Seeing the whole rulebook
-
-<figure class="pf-fig">
-  <div class="vc-screen" role="img" aria-label="Policy Overview screen: totals and rule groups, one dot per file">
-    <div class="vc-screen__bar"><span></span><span></span><span></span> Policy Overview</div>
-    <div class="vc-screen__body">
-      <ul class="vc-kpi">
-        <li><b>158</b> active files</li>
-        <li><b>1,020</b> numbered rules</li>
-        <li><b>255</b> task defaults</li>
-        <li><b>56</b> paths to confirm</li>
-      </ul>
-      <ul class="vc-groups">
-        {%- for g in page.overview_groups -%}
-          <li>
-            <span class="vc-groups__name">{{ g.name }}</span>
-            <span class="vc-dots" aria-hidden="true">{% for i in (1..g.files) %}<i></i>{% endfor %}</span>
-            <span class="vc-groups__n">{{ g.files }} files · {{ g.rules }} rules</span>
-          </li>
-        {%- endfor -%}
-      </ul>
-    </div>
-  </div>
-  <figcaption>Redrawn with the real totals from 18 December 2026 and generic group names. The working version is a browser app with a network view, a change-impact view and a rule explorer; one dot is one file.</figcaption>
-</figure>
-
-### 6. One screen for every project
-
-With many sessions open, the question I ask most is not "which session" but "how far along is each project". The session switcher I use, herdr-blink, could not answer that, so I forked it and added a project view: one line per project with its progress, state, live sessions and who is working on it.
-
-<figure class="pf-fig">
-{% include project-view.liquid %}
-<figcaption>Redrawn with fictional project names. The progress comes from the same rulebook tools that track each piece of work. <a href="{% link _projects/herdr-blink.md %}">The herdr-blink case</a> separates what I added from the original project.</figcaption>
-</figure>
-
-## What came out of it
-
-### Zonepad, a macOS app
-
-<p class="pf-meta">Public v0.9.0 · Swift 6, macOS 14 and later · more than 1,100 automated tests</p>
-
-Places windows with the keyboard alone: pick a monitor, a split, then a zone. I wrote the numbered requirements and reviewed every round; the agents wrote most of the code. [The Zonepad case]({% link _projects/zonepad.md %}) · [Source](https://github.com/Bruce-BC/zonepad)
-
-<figure class="pf-demo">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="{{ '/assets/img/projects/zonepad-place-still.png' | relative_url }}">
     <img src="{{ '/assets/img/projects/zonepad-place.gif' | relative_url }}" width="800" height="314" alt="Zonepad placing an editor window by keyboard: the second monitor, a four-way split, then the bottom-left zone">
   </picture>
-  <figcaption>Choosing a monitor, a split and a zone from the keyboard. Drawn from the app's own overlay with placeholder windows.</figcaption>
-</figure>
+</div>
+<div class="vc-built" id="herdr-blink">
+  <div class="vc-built__text">
+    <h3>herdr-blink, extended</h3>
+    <p>A session switcher by dartyuhov (MIT) that I forked. 40 commits in three days; test functions from 47 to 203.</p>
+    <p class="vc-built__links"><a href="{% link _projects/herdr-blink.md %}">Case</a></p>
+  </div>
+  <img src="{{ '/assets/img/projects/herdr-blink-detail.png' | relative_url }}" width="622" height="427" alt="herdr-blink with one sample project opened: its units, their states and the agent working on each">
+</div>
+<ul class="pf-lines">
+  <li id="pointype"><b>Pointype</b><span>Type some text, see it in every open window it can read, and jump there. For my own use.</span><a href="{% link _projects/pointype.md %}">Case</a></li>
+  <li id="literature-atlas"><b>Literature Atlas</b><span>Maps a Zotero library for reading and search.</span><a href="https://github.com/Bruce-BC/literature-atlas">Source</a></li>
+  <li id="genome-database"><b>Genome database</b><span>Built for MicrobiotiX; still in development.</span><a href="{% link _projects/genome-database.md %}">Case</a></li>
+</ul>
 
-### Also built this way
+The agents write most of the code. I decide what gets built, write the acceptance tests, and make the last check myself.
 
-<dl class="pf-list">
-  <dt><a href="{% link _projects/herdr-blink.md %}">herdr-blink, extended</a> <span>fork of an MIT project · 40 commits in three days</span></dt>
-  <dd>A terminal session switcher I extended with the project view above, safe closing and Korean input support. Its Rust test functions went from 47 to 203.</dd>
-  <dt><a href="{% link _projects/pointype.md %}">Pointype</a> <span>macOS app · for my own use</span></dt>
-  <dd>Global text search: type some text, see where it appears across open windows, and jump to the match.</dd>
-  <dt><a href="https://github.com/Bruce-BC/literature-atlas">Literature Atlas</a> <span>public · MIT</span></dt>
-  <dd>Maps a Zotero library for reading and search.</dd>
-  <dt><a href="{% link _projects/genome-database.md %}">Genome database</a> <span>MicrobiotiX · in development</span></dt>
-  <dd>Links genome files to their samples, quality checks and analysis history. I designed it and built it with these agents.</dd>
-</dl>
-
-The agents write most of the code, but the requirements, the acceptance tests and the final review are mine. The rules cut down how much I have to watch; they do not take away the checking.
-
-More detail: [AI-agent engineering]({% link _projects/ai-agent-engineering.md %}) · [herdr-blink case]({% link _projects/herdr-blink.md %})
+<p class="pf-small">In the 30 days to 7 December 2026: 744 Claude Code and 356 Codex sessions.</p>

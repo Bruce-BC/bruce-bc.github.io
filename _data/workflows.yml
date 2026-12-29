@@ -4,15 +4,6 @@
 # `tools` is a short line printed under the stop; leave it out when no named tool applies.
 # `loop` is printed under the figure for a step that sends work back to an earlier one.
 
-agent_workflow:
-  steps:
-    - stops: [{ label: Specification and acceptance tests }]
-    - stops: [{ label: Lead session assigns work, tools: Claude Code }]
-    - stops: [{ label: Worker sessions implement, tools: Claude Code · Codex }]
-    - stops: [{ label: Automatic checks, tools: before commit · at session end }]
-    - stops: [{ label: My review }]
-  loop: Repeated mistakes become new rules or checks, and the next round starts from the specification.
-
 operating_model:
   steps:
     - stops: [{ label: Request and biological question }]
@@ -158,20 +149,10 @@ zonepad_development:
     - stops: [{ label: My review of each round }]
   loop: Each review opened the next round of requirements.
 
-lead_worker_handoff:
+agent_handoff:
   steps:
-    - stops: [{ label: My request }]
-    - stops: [{ label: "Lead writes the brief", tools: goal · scope · done criteria }]
-    - stops: [{ label: Worker builds and self-checks, tools: Claude Code or Codex }]
-    - stops: [{ label: One-page report }]
-    - stops: [{ label: "Lead re-checks independently", tools: rerun · versions · criteria }]
-    - stops: [{ label: Result back to me }]
-
-correction_ladder:
-  steps:
-    - stops: [{ label: Note where the rule lives, tools: pointer }]
-    - stops: [{ label: Rewrite the rule, tools: canonical text }]
-    - stops: [{ label: Add a test, tools: test file }]
-    - stops: [{ label: Block it automatically, tools: hook or gate }]
-    - stops: [{ label: Remove the cause in the tool }]
-  loop: When the same mistake comes back, the fix moves one step to the right.
+    - stops: [{ label: I ask }]
+    - stops: [{ label: Lead writes the brief, tools: "goal, scope, done criteria" }]
+    - stops: [{ label: Worker builds, tools: and runs the tests }]
+    - stops: [{ label: Lead checks it again, tools: separately }]
+    - stops: [{ label: I review }]

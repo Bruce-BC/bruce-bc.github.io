@@ -1,56 +1,27 @@
 ---
 layout: page
-title: herdr-blink, Extended
-description: A fork of an open-source terminal session switcher, extended with a project progress view, safe closing and Korean input support.
-img:
-importance: 4
+title: herdr-blink, extended
+description: A fork of an open-source terminal session switcher, extended with a project view, safe closing and Korean input support.
+byline: Personal project, December 2026. My changes are not published yet.
 category: software
-related_publications: false
 ---
 
-<p class="pf-meta">Personal project · December 2026 · Runs on my machine · Source not yet published</p>
+I run many agent sessions in a terminal workspace called herdr. herdr-blink, by dartyuhov (MIT), is a quick picker for jumping between them. I wanted to see how the projects were going, not just where the sessions were, so I forked it.
 
-I run many AI agent sessions at once inside herdr, a terminal workspace manager. [herdr-blink](https://github.com/dartyuhov/herdr-blink) by dartyuhov is a small MIT-licensed switcher for those sessions: a fuzzy picker that lists the sessions waiting for attention first, with each agent's logo. I forked it and turned it into the place where I manage the sessions, not only jump between them.
+{% capture about_view %}One line per project: progress, finished and total units, state, live sessions and who is on it. Projects in trouble come first. Enter jumps to the session that needs attention.{% endcapture %}
+{% capture cap %}herdr-blink running on sample data. {{ about_view }}{% endcapture %}
+{% include project-view.liquid caption=cap caption_phone="Redrawn for a phone from the same sample data. One line per project. Projects in trouble come first." %}
 
-## What I added
-
-The original project already had the fuzzy picker, the attention-first ordering, the agent logos and the workspace and repository trees. Everything below is my work, on the fork's `overview` branch.
-
-<dl class="pf-list">
-  <dt>Project view</dt>
-  <dd>A fourth view with one line per project: a progress bar, percent done, finished and total work units, state, the number of live sessions and who is working on it. Projects open into flows and units, and one key switches between a compact and a detailed line. Projects in trouble sort to the top.</dd>
-  <dt>Panel actions</dt>
-  <dd>Session info, a live preview, moving a session to another project with undo, a list of unassigned sessions and background refresh.</dd>
-  <dt>Safe closing</dt>
-  <dd>Close the selected or marked sessions, or every retired idle one, from the picker. A confirmation screen shows protected sessions, closing goes through my own policy tool, and the last batch can be reopened.</dd>
-  <dt>Korean input</dt>
-  <dd>While the picker is open it switches macOS to an English input source so the shortcut keys work, and restores the previous source when it closes.</dd>
-  <dt>Remote hosts</dt>
-  <dd>A script that builds and installs the picker on a remote machine reached over SSH.</dd>
-  <dt>Korean guide</dt>
-  <dd>A user guide in Korean.</dd>
+<dl class="pf-defs">
+  <div><dt>Project view</dt><dd>Projects open into flows and units; one key switches between a short and a detailed line.</dd></div>
+  <div><dt>Safe closing</dt><dd>Close one session or many from the picker. Protected sessions are shown first, and the last batch can be reopened.</dd></div>
+  <div><dt>Korean input</dt><dd>Shortcuts work while Korean input is on; the input source is switched and put back.</dd></div>
 </dl>
 
-## The project view
+Also added: session info and live preview, moving a session to another project with undo, a script for remote machines, and a Korean guide.
 
-<figure class="pf-fig">
-{% include project-view.liquid %}
-<figcaption>Redrawn with fictional project names. The view computes nothing itself: it reads a progress file that my policy tools export, refreshes it when it is more than a minute old and marks it stale after fifteen.</figcaption>
-</figure>
+## From the original
 
-## Status
+The fuzzy picker, attention-first order, agent logos and the workspace and repository trees are dartyuhov's work. [Original project](https://github.com/dartyuhov/herdr-blink)
 
-<dl class="pf-list">
-  <dt>Running</dt>
-  <dd>The <code>overview</code> branch is built and installed as the switcher on my machine. All feature branches, including the project panel, are merged into it.</dd>
-  <dt>Not yet published</dt>
-  <dd>My public fork on GitHub still holds only the original code. My commits are not pushed yet.</dd>
-  <dt>Not done</dt>
-  <dd>Live sessions on remote machines do not yet appear in the local picker.</dd>
-</dl>
-
-## Size of the change
-
-40 commits between 26 and 28 December 2026, about 13,000 added lines across 29 files. The number of Rust test functions went from 47 to 203, and the last recorded test run passed 178 of 178.
-
-This is a personal tool shaped around the way I run sessions. The original work is dartyuhov's, under the MIT license.
+40 commits, about 13,000 added lines. Test functions went from 47 to 203; the last recorded run passed 178 of 178. Sessions on remote machines do not show up in the local picker yet.

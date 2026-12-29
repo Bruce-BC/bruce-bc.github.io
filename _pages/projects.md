@@ -27,7 +27,6 @@ groups:
   - name: Personal projects
     note: My own work, separate from the company roles above.
     items:
-      - { slug: ai-agent-engineering, meta: in daily use }
       - { slug: zonepad, meta: macOS app · public v0.9.0 }
       - { slug: pointype, meta: macOS app · private source }
       - { slug: herdr-blink, meta: fork of an MIT project }

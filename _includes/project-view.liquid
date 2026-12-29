@@ -1,13 +1,17 @@
-<div class="vc-pv" role="img" aria-label="Project view with fictional project names">
-  <table>
-    <thead>
-      <tr><th>Project</th><th class="vc-pv__bar">Progress</th><th class="vc-pv__num">%</th><th class="vc-pv__num vc-pv__units">Units</th><th>State</th><th class="vc-pv__num">Sess</th><th class="vc-pv__owners">Owners</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>plate-reader</td><td class="vc-pv__bar"><i class="is-active" style="--p: 62%"></i></td><td class="vc-pv__num">62%</td><td class="vc-pv__num vc-pv__units">5/8</td><td>active</td><td class="vc-pv__num">3</td><td class="vc-pv__owners">a:opus b:codex</td></tr>
-      <tr><td>figure-kit</td><td class="vc-pv__bar"><i class="is-done" style="--p: 100%"></i></td><td class="vc-pv__num">100%</td><td class="vc-pv__num vc-pv__units">6/6</td><td>done</td><td class="vc-pv__num">0</td><td class="vc-pv__owners">–</td></tr>
-      <tr><td>window-tool</td><td class="vc-pv__bar"><i class="is-blocked" style="--p: 25%"></i></td><td class="vc-pv__num">25%</td><td class="vc-pv__num vc-pv__units">2/8</td><td>blocked</td><td class="vc-pv__num">2</td><td class="vc-pv__owners">c:sonnet</td></tr>
-      <tr><td>reading-list</td><td class="vc-pv__bar"><i class="is-dormant" style="--p: 50%"></i></td><td class="vc-pv__num">50%</td><td class="vc-pv__num vc-pv__units">3/6</td><td>dormant</td><td class="vc-pv__num">0</td><td class="vc-pv__owners">–</td></tr>
-    </tbody>
-  </table>
-</div>
+{%- comment -%}
+  Project view of herdr-blink. Wide screens show a capture of the program running on sample data;
+  phones show the same four projects as text, because the capture is too small to read there.
+{%- endcomment -%}
+<figure class="pv">
+  <img class="pv__screen" src="{{ '/assets/img/projects/herdr-blink-projects.png' | relative_url }}" width="910" height="238" alt="herdr-blink project view with four sample projects: window-tool 25% blocked, plate-reader 62% active, reading-list 50% dormant, figure-kit 100% done">
+  <ul class="pv__list">
+    <li class="is-blocked"><b>window-tool</b><span>25%</span><em>blocked</em><i style="--p: 25%"></i><small>2/8</small></li>
+    <li class="is-active"><b>plate-reader</b><span>62%</span><em>active</em><i style="--p: 62%"></i><small>5/8</small></li>
+    <li class="is-dormant"><b>reading-list</b><span>50%</span><em>dormant</em><i style="--p: 50%"></i><small>3/6</small></li>
+    <li class="is-done"><b>figure-kit</b><span>100%</span><em>done</em><i style="--p: 100%"></i><small>6/6</small></li>
+  </ul>
+  <figcaption>
+    <span class="pv__cap-wide">{{ include.caption }}</span>
+    <span class="pv__cap-phone">{{ include.caption_phone }}</span>
+  </figcaption>
+</figure>
