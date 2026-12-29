@@ -145,32 +145,14 @@ article a:hover {
   }
 }
 
-/* ---------- Home ---------- */
+/* ---------- Link line ---------- */
 
-.pf-intro::after {
-  display: block;
-  clear: both;
-  content: "";
-}
-
-article .profile {
-  width: 168px !important;
-  margin: 0.3rem 0 1rem 2rem !important;
-}
-
-article .profile img {
-  box-shadow: none;
-}
-
-article .profile .more-info {
-  display: none;
-}
-
-.pf-links {
+.pf-links,
+article ul.pf-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem 1.25rem;
-  margin: 1.1rem 0 0;
+  margin: 1rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -179,70 +161,255 @@ article .profile .more-info {
   margin: 0;
 }
 
-/* list rows used on Home and Projects */
-
-.pf-rows {
-  margin: 0 0 1rem;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--pf-rule);
+.post-header .post-header__links {
+  margin: 0;
 }
 
-.pf-rows > li {
+/* ---------- Home ---------- */
+
+.hm-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px;
+  gap: 0.5rem 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.hm-head h1 {
+  align-self: end;
+}
+
+.hm-line {
+  max-width: 27rem;
   margin: 0;
-  padding: 0.85rem 0;
+  color: var(--pf-muted);
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.hm-photo {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* one block per company: who and when on the left, what on the right */
+.hm-work {
   border-bottom: 1px solid var(--pf-rule);
 }
 
-.pf-rows__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.1rem 1rem;
+.hm-work section {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 0 1.5rem;
+  padding: 1.05rem 0;
+  border-top: 1px solid var(--pf-rule);
 }
 
-.pf-rows__title {
+.hm-work h3 {
+  margin: 0;
+}
+
+.hm-work p {
+  margin: 0;
+}
+
+.hm-work__who p {
+  color: var(--pf-muted);
+  font-size: 0.93rem;
+}
+
+.hm-work .pf-links {
+  margin-top: 0.35rem;
+}
+
+.hm-edu {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 0 1.5rem;
+  margin: 1.05rem 0 0;
+}
+
+.hm-edu b {
   font-weight: 600;
 }
 
-.pf-rows__meta,
-.pf-meta,
-.pf-when {
-  color: var(--pf-muted);
-  font-size: 0.9rem;
-}
-
-.pf-rows p {
-  margin: 0.2rem 0 0;
-}
-
-.pf-group-note {
-  margin: -0.4rem 0 0.9rem;
-  color: var(--pf-muted);
-}
-
-/* timeline rows: date on the left, text on the right */
-
-.pf-timeline {
-  margin: 0 0 1rem;
+article ul.hm-own {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 1.5rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.pf-timeline > li {
+.hm-own li {
+  margin: 0;
+}
+
+.hm-own a {
+  display: inline-block;
+  min-width: 6rem;
+}
+
+.hm-papers ol.bibliography {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hm-papers ol.bibliography li {
+  margin-bottom: 1rem;
+}
+
+/* ---------- Projects ---------- */
+
+.pj {
+  margin-top: 2.25rem;
+}
+
+.pj + .pj {
+  margin-top: 2.75rem;
+}
+
+.pj h2 {
+  margin: 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--pf-rule);
+}
+
+.pj h2 span,
+.pj h3 span {
+  margin-left: 0.6rem;
+  color: var(--pf-muted);
+  font-size: 0.93rem;
+  font-weight: 400;
+}
+
+.pj-lead {
+  margin-top: 1.25rem;
+}
+
+.pj-lead h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+}
+
+.pj-lead p {
+  margin: 0;
+}
+
+.pj-lead--figure {
   display: grid;
-  grid-template-columns: 10.5rem minmax(0, 1fr);
-  gap: 1rem;
-  margin: 0 0 0.75rem;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 1.5rem;
+  align-items: center;
 }
 
-.pf-timeline .pf-when {
-  padding-top: 0.1rem;
+.pj-lead--figure .pf-schematic {
+  margin: 0;
 }
 
-.pf-timeline strong {
+.pj-shot {
+  justify-self: end;
+  width: 62%;
+  height: auto;
+  border-radius: 6px;
+}
+
+article ul.pj-more {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pj-more li {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 0.25rem 0;
+}
+
+/* ---------- Experience ---------- */
+
+.xp-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.1rem 1rem;
+  align-items: baseline;
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--pf-rule);
+}
+
+.xp-head:first-child {
+  margin-top: 2.25rem;
+}
+
+.xp-head h2,
+.xp-head p {
+  margin: 0;
+}
+
+.xp-head p,
+.xp-head span {
+  color: var(--pf-muted);
+}
+
+/* ---------- CV ---------- */
+
+.cv-who p {
+  margin: 0;
+}
+
+.cv-who__name {
+  font-size: 1.2rem;
   font-weight: 600;
+}
+
+.cv-who .pf-links {
+  margin-top: 0.35rem;
+}
+
+.cv-rows section {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.cv-rows--tight section {
+  margin-bottom: 0.45rem;
+}
+
+.cv-rows p,
+.cv-rows h3 {
+  margin: 0;
+}
+
+.cv-rows ul {
+  margin: 0.35rem 0 0;
+}
+
+.cv-when {
+  color: var(--pf-muted);
+}
+
+.cv-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.cv-title h3 {
+  font-size: 1rem;
+  line-height: inherit;
 }
 
 /* ---------- Project pages ---------- */
@@ -294,7 +461,7 @@ article code {
   grid-template-columns: 10rem minmax(0, 1fr) auto;
   gap: 0 1.25rem;
   margin: 0;
-  padding: 0.8rem 0;
+  padding: 0.95rem 0;
   border-top: 1px solid var(--pf-rule);
 }
 
@@ -385,13 +552,13 @@ article code {
 /* ---------- Vibe Coding figures ---------- */
 
 .vc-stops {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.25rem;
 }
 
 .vc-stops > div {
   display: grid;
   grid-template-columns: 19rem minmax(0, 1fr);
-  padding: 0.22rem 0;
+  padding: 0.17rem 0;
   border-bottom: 1px solid var(--pf-rule);
 }
 
@@ -418,7 +585,7 @@ article code {
 /* five steps, each one higher than the last */
 .vc-stairs,
 .vc-map {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.25rem;
 }
 
 .vc-stairs ol {
@@ -565,7 +732,7 @@ article code {
 /* ---------- Workflow figure: numbered stations on one line ---------- */
 
 .wf {
-  margin: 1.1rem 0 1.75rem;
+  margin: 1.1rem 0 1.5rem;
   container: wf / inline-size;
 }
 
@@ -753,116 +920,6 @@ article ol.wf-line {
   font-weight: 600;
 }
 
-/* CV (rendercv layout): flat list like Experience — no cards or shadows, dates as grey text */
-.cv .card,
-.cv .card .list-group-item {
-  border-color: transparent;
-}
-
-.cv .card {
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-/* the theme's mt-3 / p-3 on each card are layered !important; pull the block back to the text column
-   and take the card's spacing out of the heading margin instead */
-.cv {
-  margin: 0 -15px;
-}
-
-.cv .date-column {
-  width: auto;
-  transform: none;
-}
-
-.cv .date-column tbody {
-  display: inline;
-}
-
-.cv .card-title {
-  margin: 0.6rem 0 0.9rem;
-  font-size: 1.4rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.cv .card:first-child .card-title {
-  margin-top: 0;
-}
-
-.cv .list-group,
-article .cv ul.list-group {
-  padding-left: 0;
-}
-
-.cv .list-group-item {
-  padding: 0 0 1.1rem;
-  border: 0;
-  background: transparent;
-  list-style: none;
-}
-
-.cv .list-group-item .row {
-  display: block;
-  margin: 0;
-}
-
-.cv .list-group-item .row > [class*="col-"] {
-  max-width: none;
-  padding: 0;
-  text-align: left !important;
-}
-
-.cv .table-cv,
-.cv .table-cv td {
-  width: auto;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-
-.cv .table-cv {
-  display: block;
-  border-spacing: 0;
-}
-
-.cv .table-cv tbody,
-.cv .table-cv tr {
-  display: inline;
-}
-
-.cv .date-column tr + tr td::before {
-  content: " · ";
-  color: var(--pf-muted);
-}
-
-.cv .date-column td,
-.cv .date-column td * {
-  display: inline;
-  color: var(--pf-muted) !important;
-  font-size: 0.9rem;
-}
-
-.cv .card .list-group-item .row .badge,
-.cv .badge {
-  padding: 0;
-  border-radius: 0;
-  background: none !important;
-  background-color: transparent !important;
-  color: var(--pf-muted) !important;
-  font-size: 0.9rem;
-  font-weight: 400 !important;
-  text-transform: none !important;
-  vertical-align: baseline;
-  white-space: nowrap !important;
-  min-width: 0 !important;
-}
-
 /* ---------- Approved RBP / Klebsiella schematic (colours kept as approved) ---------- */
 
 .pf-schematic {
@@ -984,6 +1041,57 @@ article h2.bibliography {
     font-size: 1.75rem;
   }
 
+  .hm-head {
+    grid-template-columns: minmax(0, 1fr) 96px;
+    gap: 0.35rem 1.25rem;
+  }
+
+  .hm-line {
+    font-size: 1.05rem;
+  }
+
+  .hm-work section,
+  .hm-edu,
+  .cv-rows section,
+  article ul.hm-own,
+  .pj-lead--figure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hm-work__who {
+    margin-bottom: 0.4rem;
+  }
+
+  .pj-lead--figure {
+    gap: 1rem;
+  }
+
+  .pj-lead--figure .rbp-tall {
+    max-width: 230px;
+  }
+
+  .pj-shot {
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .pj-more li {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.35rem 0;
+  }
+
+  .xp-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .xp-head span {
+    order: 1;
+  }
+
+  .cv-title {
+    display: block;
+  }
+
   .pv__screen,
   .pv__cap-wide {
     display: none;
@@ -1061,27 +1169,5 @@ article h2.bibliography {
   /* on a phone the screen comes first, then the text */
   .vc-built > :not(.vc-built__text) {
     order: -1;
-  }
-
-  article .profile {
-    float: none !important;
-    width: 128px !important;
-    margin: 0 0 1.25rem !important;
-  }
-
-  .pf-timeline > li {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
-}
-
-/* CV entry text: below 768px .ml-md-4 resets ml-1 to 0, so no shift is needed there. From 768px the theme
-   indents titles and notes with a layered !important margin (ml-md-4 = 1.5rem) that unlayered rules cannot
-   override, so shift them back to the text column */
-@media (min-width: 768px) {
-  .cv .list-group-item .ml-md-4 {
-    position: relative;
-    left: -1.5rem;
   }
 }

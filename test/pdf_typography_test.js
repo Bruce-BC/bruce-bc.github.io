@@ -16,22 +16,21 @@ const approvedIntroduction = [
   "My work covers microbial genomes, microbiomes, transcriptomes and human single-cell data. Because I have worked as an experimentalist, an analyst, a team lead and a developer, I can take a project from the biological question to software that other researchers can use.",
   "I also engineer the AI agents I work with. I write the specification and the acceptance tests, agents carry out much of the implementation, and I check the results against independent evidence before I rely on them.",
 ];
-// The web intro was reworded in the 2026-12-29 redesign; the PDFs keep the approved copy until they are realigned.
-// The web page must still carry the same facts.
-{
-  const about = fs.readFileSync(path.join(repository, "_pages/about.md"), "utf8");
-  for (const fact of [
-    "more than six years",
-    "biotechnology and medical science",
-    "allergic inflammation",
-    "led a bioinformatics team",
-    "compare receptor-binding proteins by sequence and structure",
-    "microbial genomes, microbiomes, transcriptomes and human single-cell data",
-    "I write the specification and the acceptance tests",
-    "check the result against independent evidence",
-  ]) assert.ok(about.includes(fact), `_pages/about.md: introduction fact missing: ${fact}`);
+// The web pages carry their own approved copy (2026-12-29 redesign, plan v2); the PDFs keep theirs until they are realigned.
+const approvedWebCopy = {
+  "_pages/about.md": [
+    "I analyze phage genomes at MicrobiotiX and build the software that work needs.",
+    "I started at the bench, studying allergic inflammation, and moved into genomics in 2020.",
+    "At Sanigen I was the bioinformatics team lead, running NGS analysis for microbial genomes and microbiomes.",
+    "I am an author on seven papers and contributed to one joint patent.",
+  ],
+  "_data/cv.yml": ["Bioinformatics scientist working on phage genomes and analysis software"],
+};
+for (const [file, sentences] of Object.entries(approvedWebCopy)) {
+  const source = fs.readFileSync(path.join(repository, file), "utf8");
+  for (const sentence of sentences) assert.ok(source.includes(sentence), `${file}: approved copy missing: ${sentence}`);
 }
-for (const file of ["_data/cv.yml", "docs/pdf-source/resume.typ", "docs/pdf-source/portfolio.typ"]) {
+for (const file of ["docs/pdf-source/resume.typ", "docs/pdf-source/portfolio.typ"]) {
   const source = fs.readFileSync(path.join(repository, file), "utf8");
   for (const sentence of approvedIntroduction) assert.ok(source.includes(sentence), `${file}: approved introduction missing`);
 }

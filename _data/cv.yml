@@ -1,26 +1,14 @@
+# Short CV, rendered by _pages/cv.md. The full account per company is _pages/experience.md.
 cv:
   name: Byung-cheol Kang
-  label: Bioinformatics Scientist · Phage Genomics · Protein Analysis · AI-Agent Engineering
-  email: sentim2@gmail.com
+  label: Bioinformatics scientist working on phage genomes and analysis software
   location: Suwon, South Korea
-  image: ""
-  summary: >
-    I am a bioinformatics scientist with more than six years of experience in applied genomics. I trained in biotechnology and medical science, studied allergic inflammation at the bench, and went on to lead a bioinformatics team delivering NGS analysis. At MicrobiotiX I now work on bacteriophages: I analyze their genomes, compare receptor-binding proteins by sequence and structure, and build the databases that support both.<br><br>
-    My work covers microbial genomes, microbiomes, transcriptomes and human single-cell data. Because I have worked as an experimentalist, an analyst, a team lead and a developer, I can take a project from the biological question to software that other researchers can use.<br><br>
-    I also engineer the AI agents I work with. I write the specification and the acceptance tests, agents carry out much of the implementation, and I check the results against independent evidence before I rely on them.
-
-  social_networks:
-    - network: GitHub
-      username: Bruce-BC
-    - network: LinkedIn
-      username: byungcheol-kang-67973311b
 
   sections:
     Experience:
       - company: MicrobiotiX
-        position: Senior Researcher · Bioinformatics
-        start_date: 2026-07
-        end_date: present
+        position: Senior Researcher, Bioinformatics
+        when: Jul 2026 – present
         highlights:
           - Analyze bacterial and phage genomes; compare receptor-binding proteins by sequence and structure.
           - Designed and built a genome database with a web interface, access control and links from analysis results to their source files.
@@ -28,18 +16,15 @@ cv:
 
       - company: Wittgenbio
         position: Computational Biology Research
-        start_date: "2026-07"
-        end_date: "2026-10"
+        when: Jul – Oct 2026
         summary: Concurrent role alongside employment at MicrobiotiX (approximately three months).
         highlights:
           - "Built a colorectal cancer (CRC) single-cell atlas from public studies: standardized metadata, integrated the studies and annotated cell types."
           - "Carried out CRC marker discovery: compared tumor and normal-tissue expression and prepared a table of marker candidates."
 
       - company: Sanigen
-        position: Bioinformatics Team Lead · Senior Researcher
-        location: Suwon, South Korea
-        start_date: 2020-03
-        end_date: 2025-11
+        position: Bioinformatics Team Lead, Senior Researcher
+        when: Mar 2020 – Nov 2025
         highlights:
           - Managed NGS analysis services and the bioinformatics team; performed genomics, microbiome and transcriptome analyses.
           - Automated analysis workflows and reports and contributed to marker and panel research.
@@ -47,129 +32,26 @@ cv:
           - Contributed to the technology-special listing task force and prepared technical-evaluation and listing-review materials.
 
     Education:
-      - institution: Kyungpook National University School of Medicine
-        location: Daegu, South Korea
-        area: Medical Science
-        studyType: M.S.
-        start_date: 2016-02
-        end_date: 2018-08
-        highlights:
-          - Investigated mast-cell-mediated allergic inflammation.
-          - Applied cell culture, flow cytometry, ELISA, Western blotting, and animal experiments.
-          - Built foundations in experimental design, statistical analysis, and scientific writing.
+      - degree: M.S. Medical Science
+        institution: Kyungpook National University
+        when: Feb 2016 – Aug 2018
 
-      - institution: Kyungpook National University
-        location: Daegu, South Korea
-        area: Biotechnology · Minor in Psychology
-        studyType: B.S.
-        start_date: 2008-03
-        end_date: 2016-02
-
-    Projects:
-      - name: Genome Database for Bacteria and Phages
-        summary: Designed and built a database that links genome files to their samples, quality checks and analysis history.
-        highlights:
-          - Core functions are implemented; development continues.
-
-      - name: In Silico RBP Analysis
-        summary: I extract receptor-binding protein sequences from phage genomes, compare them by sequence and structure, and organize the results in a searchable reference database.
-
-      - name: Phage Tn-seq Pipeline
-        summary: Built a phage Tn-seq (transposon insertion sequencing) pipeline and tested it on published datasets.
-
-      - name: CRC Marker Discovery and Single-Cell Atlas
-        summary: Integrated public CRC studies into an annotated H5AD atlas with marker summaries.
-        highlights:
-          - Compared tumor, patient/specimen and externally supplied normal-tissue expression and prepared a table of marker candidates using normal-tissue expression filters.
-
-      - name: Sanigen Integrated Microbial Genomics Platform
-        summary: Designed and maintained a shared Snakemake platform for 16S, ITS, WGS, and Illumina-ONT hybrid assembly.
-        highlights:
-          - Standardized inputs, execution environments, QC checkpoints, logs, and report packaging to support reproducible analysis and review.
-
-      - name: Comparative Genomics-Based Marker Discovery
-        summary: Compared complete microbial genomes to identify candidate marker regions and assess their specificity, conservation, and suitability for downstream assays.
-        highlights:
-          - Prioritized an approximately 17 kb region for experimental follow-up.
-
-    Personal Projects:
-      - bullet: "**AI-agent system**: Shared rules, automatic checks and session handoffs for Claude Code and Codex, in daily use."
-      - bullet: "**herdr-blink (fork)**: A fork of dartyuhov's MIT-licensed herdr-blink, a switcher for AI agent sessions, extended with a project progress view, safe closing and Korean input support. Runs on my machine; my changes are not published yet, and the public fork holds only the original code. [Case](/projects/herdr-blink/)"
-      - bullet: "**Zonepad**: A macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable. [Source code](https://github.com/Bruce-BC/zonepad) · [v0.9.0 release](https://github.com/Bruce-BC/zonepad/releases/tag/v0.9.0)"
-      - bullet: "**Pointype**: A macOS app for global text search: type some text, see where it appears across open windows, and go to the match you choose. Built for my own use; source code is private."
-      - bullet: "**Literature Atlas**: Maps a Zotero library for reading and search. Public, MIT."
-
-    Publications:
-      - title: Novel next generation sequencing panel method for the multiple detection and identification of foodborne pathogens in agricultural wastewater
-        authors:
-          - D. G. Park
-          - J. G. Kwon
-          - E. S. Ha
-          - Byung-cheol Kang
-          - et al.
-        publisher: Frontiers in Microbiology 14
-        releaseDate: 2023
-
-      - title: Development and evaluation of a next-generation sequencing panel for the multiple detection and identification of pathogens in fermented foods
-        authors:
-          - D. G. Park
-          - E. S. Ha
-          - Byung-cheol Kang
-          - et al.
-        publisher: Journal of Microbiology and Biotechnology 33(1)
-        releaseDate: 2023
-
-      - title: Nothofagin suppresses mast cell-mediated allergic inflammation
-        authors:
-          - Byung-cheol Kang
-          - M. J. Kim
-          - S. Lee
-          - et al.
-        publisher: Chemico-Biological Interactions 298, 1–7
-        releaseDate: 2019
-
-    Awards:
-      - title: NGS-based primer set and detection method for foodborne bacteria
-        authors:
-          - Joint inventor
-        date: 2022
-        awarder: Patent
-        summary: Patent contribution associated with an NGS-based foodborne-pathogen detection method.
+      - degree: B.S. Biotechnology, minor in Psychology
+        institution: Kyungpook National University
+        when: 2008 – 2016
 
     Skills:
       - name: Bioinformatics
-        level: Advanced
-        icon: fa-solid fa-dna
-        keywords: "Bacterial genomics, Phage genomics, Metagenomics, Genome assembly, Annotation, Comparative genomics, KL typing"
-
-      - name: Protein and Phage Analysis
-        level: Advanced
-        icon: fa-solid fa-atom
-        keywords: "Tail/RBP analysis, Depolymerase curation, Protein structure comparison, Foldseek, Reference databases"
-
-      - name: Single-Cell Analysis
-        level: Applied research
-        icon: fa-solid fa-microscope
-        keywords: "CRC atlas construction, Cell-type annotation, Marker discovery"
-
-      - name: Workflow Engineering
-        level: Advanced
-        icon: fa-solid fa-diagram-project
+        keywords: "Bacterial genomics, phage genomics, metagenomics, genome assembly, annotation, comparative genomics, KL typing"
+      - name: Proteins and phages
+        keywords: "Tail/RBP analysis, depolymerase curation, protein structure comparison, Foldseek, reference databases"
+      - name: Single cell
+        keywords: "CRC atlas construction, cell-type annotation, marker discovery"
+      - name: Pipelines
         keywords: "Snakemake, Conda, Docker, Apptainer, Linux"
-
-      - name: AI-Agent Engineering
-        level: Advanced
-        icon: fa-solid fa-robot
-        keywords: "Claude Code, Codex, Specification and acceptance tests, Automatic checks, Session handoffs"
-
+      - name: AI agents
+        keywords: "Claude Code, Codex, specifications and acceptance tests, automatic checks, session handoffs"
       - name: Programming
-        level: Advanced
-        icon: fa-solid fa-code
         keywords: "Python, R, Bash, Git"
-
-    Languages:
-      - name: Korean
-        summary: Native
-
-      - name: English
-        summary: IELTS 6.5 (October 2023)
+      - name: Languages
+        keywords: "Korean (native), English (IELTS 6.5, October 2023)"

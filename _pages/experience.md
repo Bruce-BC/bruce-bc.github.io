@@ -5,74 +5,62 @@ permalink: /experience/
 description: What I did at each company, newest first. My own projects are at the end.
 nav: true
 nav_order: 3
+head_links:
+  - { label: Resume (PDF), url: /assets/pdf/Byungcheol_Kang_Bioinformatics_Resume.pdf }
+  - { label: CV, url: /cv/ }
 ---
 
-## MicrobiotiX
+<div class="xp-head"><h2>MicrobiotiX</h2><span>Jul 2026 – present</span><p>Senior Researcher, Bioinformatics</p></div>
 
-<p class="pf-meta">Senior Researcher, Bioinformatics · Jul 2026 – present · phage genomics</p>
+I analyze phage and bacterial genomes and build the databases and tools around that work.
 
-- Analyze bacterial and phage genomes; compare receptor-binding proteins by sequence and structure.
-- Designed and built a genome database with a web interface, access control and links from analysis results to their source files.
-- Built a receptor-binding protein reference database and prediction tools; contribute to cocktail selection software and provide technical support.
+- Analyze genome quality, taxonomy, lifestyle and gene content, and prepare phage candidate-assessment reports.
+- Compare related phage genomes and organize references by genome start position and sequence orientation.
+- Compare receptor-binding proteins by sequence and structure, and built a reference database from literature and public sequences.
+- Designed and built a genome database with a web interface and access control.
+- Contribute to phage cocktail selection software and support its users.
+- Prepare analysis specifications and reproduction records for outside developers.
 
-### Analysis delivery
+<ul class="pf-links">
+  <li><a href="{% link _projects/genome-database.md %}">Genome database</a></li>
+  <li><a href="{% link _projects/in-silico-rbp-analysis.md %}">RBP analysis</a></li>
+  <li><a href="{% link _projects/klebsiella-phage-genomics-and-tail-design.md %}">Klebsiella</a></li>
+  <li><a href="{% link _projects/phage-assembly-and-annotation.md %}">Phage assembly</a></li>
+</ul>
 
-- Analyzed bacterial and phage genome quality, taxonomy, lifestyle and gene content; prepared phage candidate-assessment reports.
-- Compared related phage genomes and organized references accounting for genome start positions and sequence orientation.
-- Compared receptor-binding proteins by sequence and protein structure.
+<div class="xp-head"><h2>Wittgenbio</h2><span>Jul – Oct 2026</span><p>Computational Biology Research, alongside MicrobiotiX</p></div>
 
-### Software and database development
+I built a colorectal cancer single-cell atlas and used it to look for markers.
 
-- Built an RBP reference database from literature and public sequences.
-- Contributed to phage cocktail selection software based on measured host-range tables; verified target-strain and required-phage calculations for candidate combinations.
-
-### Technical support
-
-- Provided technical support for input, calculation and result-output issues in host-range, clustering and gene-analysis software.
-- Prepared analysis specifications and reproduction records for external developer integration; compared execution results from source and installed packages.
-
-Case studies: [genome database]({% link _projects/genome-database.md %}), [in silico RBP analysis]({% link _projects/in-silico-rbp-analysis.md %}) and [Klebsiella phage genomics and reference database]({% link _projects/klebsiella-phage-genomics-and-tail-design.md %}).
-
-## Wittgenbio
-
-<p class="pf-meta">Computational Biology Research · Jul – Oct 2026, alongside MicrobiotiX · single-cell analysis</p>
-
-- Atlas construction: standardized expression matrices and metadata from public studies; performed QC, cross-study integration and clustering and prepared H5AD data.
+- Standardized expression matrices and metadata from public studies, then ran QC, cross-study integration and clustering and prepared H5AD data.
 - Assigned cell-type labels using cluster-marker expression and author annotations; produced cell-level annotations and marker summaries.
-- Marker discovery: annotated cell types and analyzed expression in an externally supplied normal-tissue atlas; compared tumor and patient/specimen expression and prepared a table of CRC marker candidates using normal-tissue expression filters. The filter uses RNA expression to rank candidates; clinical safety and efficacy need separate validation.
+- Annotated cell types and analyzed expression in an externally supplied normal-tissue atlas.
+- Compared tumor and patient/specimen expression and prepared a table of CRC marker candidates using normal-tissue expression filters.
 
-[View the CRC marker discovery and atlas case study]({% link _projects/bulk-to-single-cell-and-virtual-cell.md %}).
+<ul class="pf-links">
+  <li><a href="{% link _projects/bulk-to-single-cell-and-virtual-cell.md %}">CRC marker discovery and atlas</a></li>
+</ul>
 
-## Sanigen
+<div class="xp-head"><h2>Sanigen</h2><span>Mar 2020 – Nov 2025</span><p>Bioinformatics Team Lead, Senior Researcher</p></div>
 
-<p class="pf-meta">Bioinformatics Team Lead, Senior Researcher · Mar 2020 – Nov 2025 · bacteria, metagenomes, phages, transcriptomes</p>
+I ran NGS analysis from request to report and built the pipelines behind it.
 
-### Genome analysis
+### Genome, microbiome and transcriptome analysis
 
 - Performed WGS and hybrid assembly, gene annotation and functional analysis; manually reviewed and curated contigs and checked circular genomes.
 - Compared strain characteristics using ANI, AMR, virulence factors, MLST, pan-genome and phylogenomic analyses.
 - Analyzed SNPs, INDELs, plasmids, prophages and specified gene regions; delivered result tables and VCF/GFF/GBK files.
 - Selected target reads from vector-reference and mixed-sample data; assembled and identified viral genomes.
-
-### Microbiome and transcriptome analysis
-
 - Performed 16S, ITS and shotgun microbiome analyses; compared communities, functions and LEfSe results under study-specific conditions and prepared reports.
 - Produced gene-level read counts, TSS-position depth and TEX-group comparisons; analyzed target-RNA alignments and coverage.
 - Compared Nanopore Dorado modes and duplex-read QC; evaluated pathogen-panel detection results under different input conditions.
 
-### Workflow development and automation
+### Pipelines and automation
 
 - Developed common 16S, ITS, WGS and hybrid analysis workflows and automated QC/HTML reporting.
 - Automated analysis-result conversion and functional-annotation outputs; maintained phylogenetic and visualization reports.
 
-### Internal service operations and technical support
-
-- Managed analysis assignments, schedules, result review, SOPs, turnaround and quality control.
-- Handled client and internal-researcher inquiries about interpretation, additional analyses and reanalysis; coordinated the work schedules.
-- Investigated and addressed analysis-environment, calculation and reporting issues; redelivered results.
-- Reviewed chromosome, contig and unplaced-sequence records for NCBI registration and provided submission-related technical support.
-
-### Marker and panel research; technical-listing materials
+### Markers, panels and technical listing
 
 - Automated k-mer and comparative-genomics searches for marker and primer candidates; prepared candidate sequences and comparison tables.
 - Built custom references and BLAST databases for related species, allergens and toxin genes; cross-checked target-discrimination criteria and taxonomy.
@@ -80,28 +68,28 @@ Case studies: [genome database]({% link _projects/genome-database.md %}), [in si
 - Reviewed diagnostic marker-search and panel-result functions and panX applicability; prepared algorithm and patent-review materials.
 - Contributed to the technology-special listing task force; authored and submitted technical-evaluation materials, figures and tables and the assigned section of the preliminary-listing application.
 
-### Training and analysis infrastructure
+### Running the service: clients, training, servers
 
+- Managed analysis assignments, schedules, result review, SOPs, turnaround and quality control.
+- Handled client and internal-researcher inquiries about interpretation, additional analyses and reanalysis; coordinated the work schedules.
+- Investigated and addressed analysis-environment, calculation and reporting issues; redelivered results.
+- Reviewed chromosome, contig and unplaced-sequence records for NCBI registration and provided submission-related technical support.
 - Prepared analysis and panX training/practical manuals and handover materials; trained new team members.
 - Operated HPC/Linux analysis environments, NAS and data-transfer infrastructure; reviewed capacity, backups and server configurations.
 
-Related [platform]({% link _projects/integrated-microbial-genomics-platform.md %}), [operations]({% link _projects/analysis-operations-and-qa.md %}), [marker-discovery]({% link _projects/comparative-genomics-marker-discovery.md %}) and [panel]({% link _projects/foodborne-pathogen-ngs-panel.md %}) cases provide method and output context.
+<ul class="pf-links">
+  <li><a href="{% link _projects/integrated-microbial-genomics-platform.md %}">Platform</a></li>
+  <li><a href="{% link _projects/foodborne-pathogen-ngs-panel.md %}">Pathogen panel</a></li>
+  <li><a href="{% link _projects/comparative-genomics-marker-discovery.md %}">Marker discovery</a></li>
+  <li><a href="{% link _projects/analysis-operations-and-qa.md %}">Operations</a></li>
+</ul>
 
-## Personal projects
+<div class="xp-head"><h2>My own projects</h2></div>
 
-This is my own work, separate from the company roles above.
-
-### macOS apps
-
-- **[Zonepad]({% link _projects/zonepad.md %})**: a macOS app that places windows with the keyboard alone. Public v0.9.0, free for personal use, source viewable. [Source code](https://github.com/Bruce-BC/zonepad) · [v0.9.0 release](https://github.com/Bruce-BC/zonepad/releases/tag/v0.9.0)
-- **[Pointype]({% link _projects/pointype.md %})**: a macOS app for global text search: type some text, see where it appears across open windows, and go to the match you choose. Built for my own use; source code is private.
-
-### AI engineering
-
-- **AI-agent system**: shared rules, automatic checks and session handoffs for Claude Code and Codex, in daily use.
-- **Literature Atlas**: maps a Zotero library for reading and search. Public, MIT.
-- **[herdr-blink, extended]({% link _projects/herdr-blink.md %})**: a fork of an MIT-licensed terminal session switcher, extended with a per-project progress view. Runs on my machine; my changes are not yet published.
-
-[See how I work with AI agents]({% link _pages/vibe-coding.md %}).
-
-[The CV]({% link _pages/cv.md %}) has the same history in short form.
+<ul class="pf-links">
+  <li><a href="{% link _projects/zonepad.md %}">Zonepad</a></li>
+  <li><a href="{% link _projects/pointype.md %}">Pointype</a></li>
+  <li><a href="{% link _projects/herdr-blink.md %}">herdr-blink</a></li>
+  <li><a href="https://github.com/Bruce-BC/literature-atlas">Literature Atlas</a></li>
+  <li><a href="{% link _pages/vibe-coding.md %}">Vibe Coding</a></li>
+</ul>
