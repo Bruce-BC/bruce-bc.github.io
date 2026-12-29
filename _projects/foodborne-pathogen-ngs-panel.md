@@ -13,7 +13,7 @@ Testing food for one pathogen at a time is slow. The panel targets several at on
 ## What I did
 
 - Compared genomes to support marker and primer selection.
-- Wrote the analysis code and ran quality control on the sequencing output.
+- Contributed analysis code and quality control for the sequencing output.
 - Interpreted results from food and environmental samples for the two papers.
 
 ## Papers and patent
