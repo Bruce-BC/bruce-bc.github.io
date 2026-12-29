@@ -14,7 +14,7 @@ Testing food for one pathogen at a time is slow. The panel targets several at on
 
 - Compared genomes to support marker and primer selection.
 - Contributed analysis code and quality control for the sequencing output.
-- Interpreted results from food and environmental samples for the two papers.
+- Credited in the wastewater paper for software, investigation and data curation.
 
 ## Papers and patent
 
