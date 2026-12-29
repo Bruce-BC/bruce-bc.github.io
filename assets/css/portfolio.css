@@ -544,10 +544,18 @@ article code {
   font-size: inherit;
 }
 
-.pv__list .is-blocked { --c: #f5a97f; }
-.pv__list .is-active { --c: #eed49f; }
-.pv__list .is-dormant { --c: #8087a2; }
-.pv__list .is-done { --c: #a6da95; }
+.pv__list .is-blocked {
+  --c: #f5a97f;
+}
+.pv__list .is-active {
+  --c: #eed49f;
+}
+.pv__list .is-dormant {
+  --c: #8087a2;
+}
+.pv__list .is-done {
+  --c: #a6da95;
+}
 
 /* ---------- Vibe Coding figures ---------- */
 
@@ -617,11 +625,26 @@ article code {
   content: "";
 }
 
-.vc-stairs li:nth-child(1) { --h: 8px; --t: 8%; }
-.vc-stairs li:nth-child(2) { --h: 17px; --t: 13%; }
-.vc-stairs li:nth-child(3) { --h: 26px; --t: 18%; }
-.vc-stairs li:nth-child(4) { --h: 35px; --t: 24%; }
-.vc-stairs li:nth-child(5) { --h: 44px; --t: 30%; }
+.vc-stairs li:nth-child(1) {
+  --h: 8px;
+  --t: 8%;
+}
+.vc-stairs li:nth-child(2) {
+  --h: 17px;
+  --t: 13%;
+}
+.vc-stairs li:nth-child(3) {
+  --h: 26px;
+  --t: 18%;
+}
+.vc-stairs li:nth-child(4) {
+  --h: 35px;
+  --t: 24%;
+}
+.vc-stairs li:nth-child(5) {
+  --h: 44px;
+  --t: 30%;
+}
 
 .vc-map ul {
   display: grid;
@@ -1017,7 +1040,6 @@ article h2.bibliography {
   .pf-schematic .rbp-tall {
     display: block;
   }
-
 }
 
 @media (max-width: 640px) {

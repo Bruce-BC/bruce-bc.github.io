@@ -29,6 +29,8 @@ I also engineer the AI agents I work with. I write the specification and the acc
 #section("EXPERIENCE")
 
 #role("MicrobiotiX", "Senior Researcher · Bioinformatics", "2026.07 - PRESENT", [
+  #text(size: 8pt, fill: muted)[Whether genome analysis can find a phage usable as a therapy, cut into four steps that can each be checked: genome completeness, a lytic-or-lysogenic safety call, host range from receptor-binding proteins, and a check against published Tn-seq data.]
+
   - Analyze bacterial and phage genomes; compare receptor-binding proteins by sequence and structure.
   - Designed and built a genome database with a web interface, access control and links from analysis results to their source files.
   - Built a receptor-binding protein reference database and prediction tools; contribute to cocktail selection software and provide technical support.
@@ -42,6 +44,8 @@ I also engineer the AI agents I work with. I write the specification and the acc
 ])
 
 #role("Sanigen", "Bioinformatics Team Lead · Senior Researcher", "2020.03 - 2025.11", [
+  #text(size: 8pt, fill: muted)[Marker discovery by pan-genome comparison, primer design with in silico dimer and hairpin checks, and an NGS pipeline that calls each marker from raw reads; more than 300 analyses a year from request to reviewed report. The panel led to two papers, patents granted in Korea, Japan and Europe, a government new-technology certification (2022.12) and an A and A technology evaluation (2023.01).]
+
   - Managed NGS analysis services and the bioinformatics team; performed genomics, microbiome and transcriptome analyses.
   - Automated analysis workflows and reports and contributed to marker and panel research.
   - Provided technical support to clients and internal researchers and operated analysis infrastructure.
@@ -67,7 +71,7 @@ I also engineer the AI agents I work with. I write the specification and the acc
     #kicker("Phage functional genomics")
     #linebreak()
     *Phage Tn-seq Pipeline* \
-    Built a phage Tn-seq (transposon insertion sequencing) pipeline and tested it on published datasets. Processed 73 public sequencing runs and reproduced the published results in every comparison made with the authors' tables.
+    Built a phage Tn-seq (transposon insertion sequencing) pipeline and tested it on published datasets. Processed 73 public sequencing runs and 672 million reads; across 12 comparisons with the authors' tables, 91.2-100% of genes received the same call.
   ],
   [
     #kicker("Single-cell and tissue expression")
@@ -114,7 +118,8 @@ I also engineer the AI agents I work with. I write the specification and the acc
 - Park et al. Novel next generation sequencing panel method for multiple detection and identification of foodborne pathogens in agricultural wastewater. *Frontiers in Microbiology* 14 (2023).
 - Park et al. Development and evaluation of a next-generation sequencing panel for pathogens in fermented foods. *Journal of Microbiology and Biotechnology* 33(1) (2023).
 - Kang et al. Nothofagin suppresses mast cell-mediated allergic inflammation. *Chemico-Biological Interactions* 298 (2019).
-- Joint patent contribution: NGS-based primer set and detection method for foodborne bacteria (2022).
+- Patent, joint inventor: primer set and detection method for 16 foodborne pathogens. Granted 2025.02 (KR 10-2776539, JP 7457338, EP 4110958).
+- Patent, joint inventor: biomarkers and detection method for 17 foodborne pathogens. Granted 2025.11 (KR 10-2893646). Two further applications, filed 2022.12 and 2023.09, were not granted.
 
 #section("LANGUAGE")
 Korean - Native #h(12pt) English - IELTS 6.5 (October 2023)

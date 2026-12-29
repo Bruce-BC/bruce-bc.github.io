@@ -9,17 +9,23 @@
   <div class="pub__authors">
     {%- for author in entry.author_array -%}
       {%- unless forloop.first %}, {% endunless -%}
+      {%- assign who = author.first | append: ' ' | append: author.last -%}
       {%- if author.last == 'others' -%}
         et al.
       {%- elsif site.scholar.last_name contains author.last and site.scholar.first_name contains author.first -%}
-        <strong>{{ author.first }} {{ author.last }}</strong>
+        <strong>{{ who }}</strong>
       {%- else -%}
-        <span>{{ author.first }} {{ author.last }}</span>
+        <span>{{ who }}</span>
       {%- endif -%}
     {%- endfor -%}
   </div>
   <div class="pub__where">
-    <span>{{ entry.journal }}<span class="pub__year">, {{ entry.year }}</span></span>
-    {% if entry.doi %}<a href="https://doi.org/{{ entry.doi }}">doi:{{ entry.doi }}</a>{% endif %}
+    <span>
+      {{- entry.journal -}}
+      <span class="pub__year">, {{ entry.year }}</span></span
+    >
+    {% if entry.doi -%}
+      <a href="https://doi.org/{{ entry.doi }}">doi:{{ entry.doi }}</a>
+    {%- endif %}
   </div>
 </div>

@@ -10,10 +10,14 @@
         <span class="wf-n" aria-hidden="true">{{ forloop.index }}</span>
         <span class="wf-text">
           <span class="wf-label">{{ step.label }}</span>
-          {%- if step.note %}<span class="wf-note">{{ step.note }}</span>{% endif -%}
+          {%- if step.note -%}
+            <span class="wf-note">{{ step.note }}</span>
+          {%- endif -%}
         </span>
       </li>
     {%- endfor -%}
   </ol>
-  {%- if wf.loop %}<figcaption>{{ wf.loop }}</figcaption>{% endif -%}
+  {%- if wf.loop %}
+    <figcaption>{{ wf.loop }}</figcaption>
+  {% endif -%}
 </figure>

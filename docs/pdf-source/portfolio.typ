@@ -1,3 +1,6 @@
+// Superseded on 2026-12-29. The published portfolio at assets/pdf/Byungcheol_Kang_Bioinformatics_Portfolio.pdf
+// is the 14-page edition and is built from private sources that hold unpublished candidate names.
+// This file is the source of the earlier 10-page edition and is kept for history only.
 #import "theme.typ": *
 
 #let case(company, position, dates, title, tag) = [

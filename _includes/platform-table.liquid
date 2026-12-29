@@ -2,14 +2,28 @@
 <div class="pt">
   <table class="pt__wide">
     <thead>
-      <tr><td></td>{% for c in t.columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr>
+      <tr>
+        <td></td>
+        {% for c in t.columns %}
+          <th scope="col">{{ c }}</th>
+        {% endfor %}
+      </tr>
     </thead>
     <tbody>
       {%- for row in t.rows -%}
         <tr>
           <th scope="row">{{ row.stage }}</th>
           {%- for cell in row.cells -%}
-            <td>{% if cell.none %}<span class="pt__none">–</span>{% else %}{{ cell.text }}{% if cell.tools %}<small>{{ cell.tools }}</small>{% endif %}{% endif %}</td>
+            <td>
+              {% if cell.none -%}
+                <span class="pt__none">–</span>
+              {%- else -%}
+                {{- cell.text -}}
+                {%- if cell.tools -%}
+                  <small>{{ cell.tools }}</small>
+                {%- endif -%}
+              {%- endif %}
+            </td>
           {%- endfor -%}
         </tr>
       {%- endfor -%}
@@ -23,11 +37,19 @@
         {%- for row in t.rows -%}
           {%- assign cell = row.cells[col] -%}
           {%- unless cell.none -%}
-            <div><dt>{{ row.stage }}</dt><dd>{{ cell.text }}{% if cell.tools %}<small>{{ cell.tools }}</small>{% endif %}</dd></div>
+            <div>
+              <dt>{{ row.stage }}</dt>
+              <dd>
+                {{ cell.text -}}
+                {%- if cell.tools -%}
+                  <small>{{ cell.tools }}</small>
+                {%- endif %}
+              </dd>
+            </div>
           {%- endunless -%}
         {%- endfor -%}
       </dl>
     {%- endfor -%}
   </div>
-  <p class="pt__shared"><b>All of them</b> {{ t.shared | join: " / " }}</p>
+  <p class="pt__shared"><b>All of them</b> {{ t.shared | join: ' / ' }}</p>
 </div>

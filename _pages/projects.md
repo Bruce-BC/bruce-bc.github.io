@@ -47,7 +47,7 @@ nav_order: 1
     <img class="pj-shot" src="{{ '/assets/img/projects/sanigen-16s-pcoa.svg' | relative_url }}" width="545" height="465" alt="Weighted UniFrac plot from a 16S report, nine anonymized samples">
   </div>
   <ul class="pj-more">
-    <li><a href="{% link _projects/foodborne-pathogen-ngs-panel.md %}">Foodborne pathogen panel</a><span>two papers and a joint patent</span></li>
+    <li><a href="{% link _projects/foodborne-pathogen-ngs-panel.md %}">Foodborne pathogen panel</a><span>two papers and two granted patents</span></li>
     <li><a href="{% link _projects/comparative-genomics-marker-discovery.md %}">Marker discovery</a><span>whole genomes narrowed to a 17 kb region</span></li>
     <li><a href="{% link _projects/analysis-operations-and-qa.md %}">Analysis operations</a><span>how requests became reviewed reports</span></li>
   </ul>

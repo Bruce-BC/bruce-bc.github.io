@@ -5,7 +5,7 @@ Source for [bruce-bc.github.io](https://bruce-bc.github.io), built with the stab
 ## Content
 
 - Education, experience, skills, and downloadable CV
-- Seven SCI(E) publications and one joint patent contribution
+- Seven SCI(E) publications, two granted patents and two further applications, all as joint inventor
 - Project case studies with Mermaid workflows, evidence, and limitations
 - Public GitHub repositories
 

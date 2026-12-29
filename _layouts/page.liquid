@@ -12,7 +12,9 @@ layout: default
       {%- if page.head_links %}
         <ul class="pf-links post-header__links">
           {%- for link in page.head_links -%}
-            <li><a href="{{ link.url | relative_url }}">{{ link.label }}</a></li>
+            <li>
+              <a href="{{ link.url | relative_url }}">{{ link.label }}</a>
+            </li>
           {%- endfor -%}
         </ul>
       {%- endif %}

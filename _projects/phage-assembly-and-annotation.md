@@ -18,6 +18,6 @@ A phage genome should come out of assembly as one piece, and its genes should be
 
 ## Tn-seq pipeline
 
-I also built a phage Tn-seq (transposon insertion sequencing) pipeline and tested it on published datasets.
+I also built a phage Tn-seq (transposon insertion sequencing) pipeline and tested it on published datasets: 73 public sequencing runs and 672 million reads, and across 12 comparisons with the authors' tables 91.2-100% of genes received the same call.
 
 One contig does not prove a complete genome; that still needs a look at read support and the genome ends.
