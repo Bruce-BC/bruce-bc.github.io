@@ -63,27 +63,39 @@ for (const file of ["docs/pdf-source/resume.typ", "_data/cv.yml"]) {
   const source = fs.readFileSync(path.join(repository, file), "utf8");
   for (const sentence of approvedWittgenCopy) assert.ok(source.includes(sentence), `${file}: approved Wittgenbio responsibility missing`);
 }
-const approvedSanigenCopy = [
+// The resume and the CV carry the copy corrected on 2026-12-29 (fact fix on the 2023.01 evaluation,
+// plus the Sanigen flow and the yearly volume); portfolio.typ is the superseded 10-page source and keeps its own.
+const approvedSanigenLegacy = [
   "Managed NGS analysis services and the bioinformatics team; performed genomics, microbiome and transcriptome analyses.",
   "Automated analysis workflows and reports and contributed to marker and panel research.",
   "Provided technical support to clients and internal researchers and operated analysis infrastructure.",
   "Contributed to the technology-special listing task force and prepared technical-evaluation and listing-review materials.",
 ];
-for (const [file, start, end] of [
-  ["docs/pdf-source/resume.typ", '#role("Sanigen"', "\n])"],
-  ["docs/pdf-source/portfolio.typ", '#section("RESPONSIBILITIES AT SANIGEN")', '#section("HOW I RAN THE SERVICE")'],
-  ["_data/cv.yml", "- company: Sanigen", "\n    Education:"],
+const approvedSanigenCurrent = [
+  "Marker discovery by pan-genome comparison, primer design with in silico dimer and hairpin checks, and an NGS pipeline that calls each marker from raw reads",
+  "Managed NGS analysis services and the bioinformatics team",
+  "more than 300 analyses a year from request to reviewed report",
+  "Automated analysis workflows and reports and contributed to marker and panel research.",
+  "Provided technical support to clients and internal researchers and operated analysis infrastructure.",
+  "One of three team leads who wrote the technical-evaluation material for the technology-special listing",
+  "the evaluation of 2023.01 covered the company's technology as a whole",
+];
+for (const [file, start, end, sentences, bullets] of [
+  ["docs/pdf-source/resume.typ", '#role("Sanigen"', "\n])", approvedSanigenCurrent, 5],
+  ["docs/pdf-source/portfolio.typ", '#section("RESPONSIBILITIES AT SANIGEN")', '#section("HOW I RAN THE SERVICE")', approvedSanigenLegacy, 4],
+  ["_data/cv.yml", "- company: Sanigen", "\n    Education:", approvedSanigenCurrent, 5],
 ]) {
   const source = fs.readFileSync(path.join(repository, file), "utf8");
   const first = source.indexOf(start);
   const last = source.indexOf(end, first + start.length);
   assert.ok(first >= 0 && last > first, `${file}: Sanigen boundaries missing`);
   const company = source.slice(first, last);
-  for (const sentence of approvedSanigenCopy) {
-    assert.ok(company.includes(sentence), `${file}: approved Sanigen responsibility missing`);
+  for (const sentence of sentences) {
+    assert.ok(company.includes(sentence), `${file}: approved Sanigen responsibility missing: ${sentence}`);
   }
-  assert.equal(company.match(/^\s*- (?!company:)/gm)?.length, 4, `${file}: preserve all four responsibility themes`);
+  assert.equal(company.match(/^\s*- (?!company:)/gm)?.length, bullets, `${file}: preserve all responsibility themes`);
   assert.ok(!/Nextflow|five-person|three-person|direct reports/i.test(company), `${file}: unsupported tooling or staffing qualifier`);
+  assert.ok(!/A and A/i.test(company), `${file}: the 2023.01 evaluation must not be stated as a panel result`);
 }
 for (const file of ["docs/pdf-source/resume.typ", "docs/pdf-source/portfolio.typ", "_data/cv.yml"]) {
   assert.ok(

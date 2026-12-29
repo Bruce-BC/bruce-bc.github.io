@@ -26,7 +26,7 @@ These days I also build software with Claude Code and Codex: a public Mac app, a
   <section>
     <div class="hm-work__who"><h3>MicrobiotiX</h3><p>Senior Researcher</p><p>Jul 2026 – present</p></div>
     <div>
-      <p>Phage and bacterial genomes, receptor-binding proteins, and the database that holds them.</p>
+      <p>Can genome analysis find a phage usable as a therapy? Four steps that can each be checked: genome completeness, a lytic-or-lysogenic safety call, host range from receptor-binding proteins, and a Tn-seq check that matched 91.2–100% of the published gene calls. The database behind them is mine as well.</p>
       <ul class="pf-links">
         <li><a href="{% link _projects/genome-database.md %}">Genome database</a></li>
         <li><a href="{% link _projects/in-silico-rbp-analysis.md %}">In silico RBP analysis</a></li>
@@ -47,7 +47,7 @@ These days I also build software with Claude Code and Codex: a public Mac app, a
   <section>
     <div class="hm-work__who"><h3>Sanigen</h3><p>Bioinformatics Team Lead</p><p>Mar 2020 – Nov 2025</p></div>
     <div>
-      <p>Sequencing analysis as a service, from raw reads to the report, and the shared pipelines behind it.</p>
+      <p>Marker discovery by pan-genome comparison, primer design checked in silico, then an NGS pipeline that calls each marker from raw reads — the panel behind it earned a new-technology certification (2022.12). My team delivered more than 300 analyses a year, from raw reads to the reviewed report.</p>
       <ul class="pf-links">
         <li><a href="{% link _projects/integrated-microbial-genomics-platform.md %}">Genomics platform</a></li>
         <li><a href="{% link _projects/foodborne-pathogen-ngs-panel.md %}">Pathogen panel</a></li>

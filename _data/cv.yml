@@ -10,6 +10,7 @@ cv:
         position: Senior Researcher, Bioinformatics
         when: Jul 2026 – present
         highlights:
+          - "Can genome analysis find a phage usable as a therapy? Four steps that can each be checked: genome completeness, a lytic-or-lysogenic safety call, host range from receptor-binding proteins, and a check against published Tn-seq data, where my pipeline matched 91.2–100% of the published gene calls."
           - Analyze bacterial and phage genomes; compare receptor-binding proteins by sequence and structure.
           - Designed and built a genome database with a web interface, access control and links from analysis results to their source files.
           - Built a receptor-binding protein reference database and prediction tools; contribute to cocktail selection software and provide technical support.
@@ -26,10 +27,11 @@ cv:
         position: Bioinformatics Team Lead, Senior Researcher
         when: Mar 2020 – Nov 2025
         highlights:
-          - Managed NGS analysis services and the bioinformatics team; performed genomics, microbiome and transcriptome analyses.
+          - "Marker discovery by pan-genome comparison, primer design with in silico dimer and hairpin checks, and an NGS pipeline that calls each marker from raw reads: the flow behind the pathogen panel, which earned a government new-technology certification (2022.12)."
+          - Managed NGS analysis services and the bioinformatics team; more than 300 analyses a year from request to reviewed report, covering genomics, microbiome and transcriptome work.
           - Automated analysis workflows and reports and contributed to marker and panel research.
           - Provided technical support to clients and internal researchers and operated analysis infrastructure.
-          - Contributed to the technology-special listing task force and prepared technical-evaluation and listing-review materials.
+          - One of three team leads who wrote the technical-evaluation material for the technology-special listing, including the marker-search and panel sections, and answered the evaluators' questions; the evaluation of 2023.01 covered the company's technology as a whole.
 
     Education:
       - degree: M.S. Medical Science

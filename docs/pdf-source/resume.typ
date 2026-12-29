@@ -1,5 +1,14 @@
 #import "theme.typ": *
 #show: setup.with(title: "Byung-cheol Kang · Bioinformatics Resume")
+#set page(margin: (x: 14mm, top: 11mm, bottom: 11mm))
+#set list(spacing: 0.58em)
+#set par(leading: 0.53em)
+#let proj(k, title, body) = block(breakable: false)[
+  #kicker(k)
+  #linebreak()
+  *#title* \
+  #body
+]
 
 #grid(
   columns: (1fr, auto),
@@ -29,8 +38,7 @@ I also engineer the AI agents I work with. I write the specification and the acc
 #section("EXPERIENCE")
 
 #role("MicrobiotiX", "Senior Researcher · Bioinformatics", "2026.07 - PRESENT", [
-  #text(size: 8pt, fill: muted)[Whether genome analysis can find a phage usable as a therapy, cut into four steps that can each be checked: genome completeness, a lytic-or-lysogenic safety call, host range from receptor-binding proteins, and a check against published Tn-seq data.]
-
+  - *Can genome analysis find a phage usable as a therapy?* I cut that question into four steps that can each be checked: genome completeness, a lytic-or-lysogenic safety call, host range from receptor-binding proteins, and a check against published Tn-seq data, where my pipeline matched 91.2-100% of the published gene calls.
   - Analyze bacterial and phage genomes; compare receptor-binding proteins by sequence and structure.
   - Designed and built a genome database with a web interface, access control and links from analysis results to their source files.
   - Built a receptor-binding protein reference database and prediction tools; contribute to cocktail selection software and provide technical support.
@@ -44,53 +52,22 @@ I also engineer the AI agents I work with. I write the specification and the acc
 ])
 
 #role("Sanigen", "Bioinformatics Team Lead · Senior Researcher", "2020.03 - 2025.11", [
-  #text(size: 8pt, fill: muted)[Marker discovery by pan-genome comparison, primer design with in silico dimer and hairpin checks, and an NGS pipeline that calls each marker from raw reads; more than 300 analyses a year from request to reviewed report. The panel led to two papers, patents granted in Korea, Japan and Europe, a government new-technology certification (2022.12) and an A and A technology evaluation (2023.01).]
-
-  - Managed NGS analysis services and the bioinformatics team; performed genomics, microbiome and transcriptome analyses.
+  - *Marker discovery by pan-genome comparison, primer design with in silico dimer and hairpin checks, and an NGS pipeline that calls each marker from raw reads.* The panel led to two papers, patents granted in Korea, Japan and Europe, and a government new-technology certification naming the panel (2022.12).
+  - Managed NGS analysis services and the bioinformatics team: more than 300 analyses a year from request to reviewed report, covering genomics, microbiome and transcriptome work.
   - Automated analysis workflows and reports and contributed to marker and panel research.
   - Provided technical support to clients and internal researchers and operated analysis infrastructure.
-  - Contributed to the technology-special listing task force and prepared technical-evaluation and listing-review materials.
+  - One of three team leads who wrote the technical-evaluation material for the technology-special listing, including the marker-search and panel sections, and answered the evaluators' questions; the evaluation of 2023.01 covered the company's technology as a whole.
 ])
 
 #section("SELECTED COMPANY PROJECTS")
 
 #grid(columns: (1fr, 1fr), column-gutter: 14pt, row-gutter: 12pt,
-  [
-    #kicker("Research database")
-    #linebreak()
-    *Genome Database for Bacteria and Phages* \
-    Designed and built a database that links genome files to their samples, quality checks and analysis history. Core functions are implemented; development continues.
-  ],
-  [
-    #kicker("Protein analysis")
-    #linebreak()
-    *In Silico RBP Analysis* \
-    I extract receptor-binding protein sequences from phage genomes, compare them by sequence and structure, and organize the results in a searchable reference database.
-  ],
-  [
-    #kicker("Phage functional genomics")
-    #linebreak()
-    *Phage Tn-seq Pipeline* \
-    Built a phage Tn-seq (transposon insertion sequencing) pipeline and tested it on published datasets. Processed 73 public sequencing runs and 672 million reads; across 12 comparisons with the authors' tables, 91.2-100% of genes received the same call.
-  ],
-  [
-    #kicker("Single-cell and tissue expression")
-    #linebreak()
-    *CRC Marker Discovery and Single-Cell Atlas* \
-    Integrated public CRC studies into an annotated H5AD atlas. Compared tumor with external normal-tissue expression and prepared a table of marker candidates using normal-tissue expression filters.
-  ],
-  [
-    #kicker("Reproducible analysis platform")
-    #linebreak()
-    *Sanigen Integrated Microbial Genomics Platform* \
-    Designed and maintained a shared Snakemake platform for 16S, ITS, WGS, and Illumina-ONT hybrid assembly. Standardized inputs, execution environments, QC checkpoints, logs, and report packaging to support reproducible analysis and review.
-  ],
-  [
-    #kicker("Marker discovery")
-    #linebreak()
-    *Comparative Genomics-Based Marker Discovery* \
-    Compared complete microbial genomes to identify candidate marker regions and assess their specificity, conservation, and suitability for downstream assays. Prioritized an approximately 17 kb region for experimental follow-up.
-  ],
+  proj("Research database", [Genome Database for Bacteria and Phages], [Designed and built a database that links genome files to their samples, quality checks and analysis history. Core functions are implemented; development continues.]),
+  proj("Protein analysis", [In Silico RBP Analysis], [I extract receptor-binding protein sequences from phage genomes, compare them by sequence and structure, and organize the results in a searchable reference database.]),
+  proj("Phage functional genomics", [Phage Tn-seq Pipeline], [Built a phage Tn-seq (transposon insertion sequencing) pipeline and tested it on published datasets. Processed 73 public sequencing runs and 672 million reads; across 12 comparisons with the authors' tables, 91.2-100% of genes received the same call.]),
+  proj("Single-cell and tissue expression", [CRC Marker Discovery and Single-Cell Atlas], [Integrated public CRC studies into an annotated H5AD atlas. Compared tumor with external normal-tissue expression and prepared a table of marker candidates using normal-tissue expression filters.]),
+  proj("Reproducible analysis platform", [Sanigen Integrated Microbial Genomics Platform], [Designed and maintained a shared Snakemake platform for 16S, ITS, WGS, and Illumina-ONT hybrid assembly. Standardized inputs, execution environments, QC checkpoints, logs, and report packaging to support reproducible analysis and review.]),
+  proj("Marker discovery", [Comparative Genomics-Based Marker Discovery], [Compared complete microbial genomes to identify candidate marker regions and assess their specificity, conservation, and suitability for downstream assays. Prioritized an approximately 17 kb region for experimental follow-up.]),
 )
 
 #section("PERSONAL PROJECTS")

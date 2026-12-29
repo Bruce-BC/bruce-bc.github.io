@@ -12,7 +12,8 @@ A detection assay needs a stretch of DNA that the target group has and its close
 
 ## What I did
 
-- Compared complete genomes and looked at each difference in its genomic context.
+- Compared complete genomes by pan-genome analysis and looked at each difference in its genomic context.
+- Wrote the in-house manual for pan-genome comparison and trained the team on it.
 - Filtered candidates on conservation, specificity and what an assay can use.
 - Automated k-mer and comparative-genomics searches for markers and primers, with k-mer length and GC filters, and checked the results by BLAST.
 - Delivered alignments, variants and candidate regions for related species, and said so when the sequences were too similar to tell them apart.

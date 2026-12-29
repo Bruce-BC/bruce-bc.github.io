@@ -1,6 +1,5 @@
 // Superseded on 2026-12-29. The published portfolio at assets/pdf/Byungcheol_Kang_Bioinformatics_Portfolio.pdf
-// is the 14-page edition and is built from private sources that hold unpublished candidate names.
-// This file is the source of the earlier 10-page edition and is kept for history only.
+// is the 14-page edition. This file is the source of the earlier 10-page edition and is kept for history only.
 #import "theme.typ": *
 
 #let case(company, position, dates, title, tag) = [
@@ -113,7 +112,7 @@ A new analysis pipeline needs a check against results that are already known.
 I built a phage Tn-seq (transposon insertion sequencing) pipeline and tested it on published datasets. All data in this test are public.
 
 #section("RESULT")
-Processed *73 public sequencing runs* and reproduced the published results in every comparison made with the authors' tables.
+Processed *73 public sequencing runs*; across 12 comparisons with the authors' tables, *91.2-100%* of genes received the same call.
 
 #pagebreak()
 #case(..microbiotix, "In Silico RBP Analysis", <rbp>)

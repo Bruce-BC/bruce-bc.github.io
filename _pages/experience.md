@@ -12,7 +12,7 @@ head_links:
 
 <div class="xp-head"><h2>MicrobiotiX</h2><span>Jul 2026 – present</span><p>Senior Researcher, Bioinformatics</p></div>
 
-I analyze phage and bacterial genomes and build the databases and tools around that work.
+Can genome analysis find a phage usable as a therapy? I cut that question into four steps that can each be checked — genome completeness, a lytic-or-lysogenic safety call, host range from receptor-binding proteins, and a check against published Tn-seq data — and I build the databases and tools behind them.
 
 <figure class="project-result-figure">
   <img src="{{ '/assets/img/projects/microbiotix-rbp-workflow.svg' | relative_url }}" alt="Phage genomes to receptor-binding protein sequences, compared by sequence homology and structural similarity, then combined into a reference database">
@@ -23,6 +23,7 @@ I analyze phage and bacterial genomes and build the databases and tools around t
 - Compare related phage genomes and organize references by genome start position and sequence orientation.
 - Compare receptor-binding proteins by sequence and structure, and built a reference database from literature and public sequences.
 - Designed and built a genome database with a web interface and access control.
+- Built a phage Tn-seq pipeline and tested it on published datasets; across 12 comparisons with the authors' tables, 91.2-100% of genes received the same call.
 - Contribute to phage cocktail selection software and support its users.
 - Prepare analysis specifications and reproduction records for outside developers.
 
@@ -48,7 +49,7 @@ I built a colorectal cancer single-cell atlas and used it to look for markers.
 
 <div class="xp-head"><h2>Sanigen</h2><span>Mar 2020 – Nov 2025</span><p>Bioinformatics Team Lead, Senior Researcher</p></div>
 
-I ran NGS analysis from request to report and built the pipelines behind it.
+Marker discovery by pan-genome comparison, primer design with in silico dimer and hairpin checks, then an NGS pipeline that calls each marker from raw reads: that is the flow behind the pathogen panel. I led the team that delivered more than 300 analyses a year, from request to reviewed report, and built the pipelines behind them.
 
 ### Genome, microbiome and transcriptome analysis
 
@@ -71,7 +72,7 @@ I ran NGS analysis from request to report and built the pipelines behind it.
 - Built custom references and BLAST databases for related species, allergens and toxin genes; cross-checked target-discrimination criteria and taxonomy.
 - Contributed analysis code, QA/QC and interpretation to NGS pathogen-panel research, two collaborative papers and joint patents granted in Korea, Japan and Europe.
 - Reviewed diagnostic marker-search and panel-result functions and panX applicability; prepared algorithm and patent-review materials.
-- Contributed to the technology-special listing task force; authored and submitted technical-evaluation materials, figures and tables and the assigned section of the preliminary-listing application.
+- The panel earned a government new-technology certification naming it (2022.12). As one of three team leads I wrote the technical-evaluation material for the technology-special listing, including the marker-search and panel sections, answered the evaluators' questions and submitted the assigned section of the preliminary-listing application; the evaluation of 2023.01 covered the company's technology as a whole.
 
 ### Running the service: clients, training, servers
 
