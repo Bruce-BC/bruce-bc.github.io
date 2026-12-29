@@ -35,8 +35,26 @@ body {
   line-height: 1.65;
 }
 
+/* the theme sets a text colour on every element type, which stops inheritance inside grey blocks */
+article :is(p, span, div, li, dt, dd, td, th, strong, b, em) {
+  color: inherit;
+}
+
 .post-header {
   margin-bottom: 1.75rem;
+}
+
+.post-header__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+}
+
+.post-byline {
+  margin: 0.35rem 0 0;
+  color: var(--pf-muted);
 }
 
 .post-title {
@@ -819,22 +837,6 @@ article .cv ul.list-group {
   min-width: 0 !important;
 }
 
-/* Publications filter: same outlined box in both themes */
-#bibsearch {
-  display: block;
-  width: 100%;
-  margin: 1.2rem 0 1rem;
-  padding: 0.45rem 0.7rem;
-  border: 1px solid var(--pf-rule);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--global-text-color);
-}
-
-#bibsearch::placeholder {
-  color: var(--pf-muted);
-}
-
 /* Project view (redrawn table; same look in both themes) */
 .vc-pv {
   overflow-x: auto;
@@ -931,9 +933,21 @@ html[data-theme="dark"] .pf-schematic {
 
 /* ---------- Publications ---------- */
 
-.publications h2.bibliography {
-  margin: 2rem 0 0.75rem;
-  padding-bottom: 0.3rem;
+.pub-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
+}
+
+.publications {
+  margin-top: 0;
+}
+
+.publications h2.bibliography,
+article h2.bibliography {
+  margin: 2.2rem 0 1rem;
+  padding: 0 0 0.35rem;
+  border-top: 0;
   border-bottom: 1px solid var(--pf-rule);
   color: var(--pf-ink);
   font-size: 1.15rem;
@@ -941,11 +955,38 @@ html[data-theme="dark"] .pf-schematic {
   text-align: left;
 }
 
-.publications ol.bibliography li .author em {
-  border-bottom: 0 !important;
-  font-style: normal;
+.publications ol.bibliography li {
+  margin-bottom: 1.4rem;
+}
+
+.pub__title {
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.pub__authors {
+  margin-top: 0.15rem;
+}
+
+.pub__authors span {
+  white-space: nowrap;
+}
+
+/* the year is already the heading above */
+.publications .pub__year {
+  display: none;
+}
+
+.pub__authors strong {
   font-weight: 700;
-  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.pub__where {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  color: var(--pf-muted);
 }
 
 /* ---------- Narrow screens ---------- */

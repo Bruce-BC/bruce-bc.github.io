@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{%- comment -%}
+  Local page layout. `description` stays in the page metadata only. A project page prints its company and
+  dates from `byline`; `head_links` puts a few text links on the title line.
+{%- endcomment -%}
+<div class="post">
+  <header class="post-header">
+    <div class="post-header__row">
+      <h1 class="post-title">{{ page.title }}</h1>
+      {%- if page.head_links %}
+        <ul class="pf-links post-header__links">
+          {%- for link in page.head_links -%}
+            <li><a href="{{ link.url | relative_url }}">{{ link.label }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif %}
+    </div>
+    {%- if page.byline %}
+      <p class="post-byline">{{ page.byline }}</p>
+    {%- endif %}
+  </header>
+
+  <article>
+    {{ content }}
+  </article>
+</div>

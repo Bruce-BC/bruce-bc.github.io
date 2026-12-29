@@ -14,7 +14,7 @@ overview_groups:
   - { name: Roles, files: 7, rules: 26 }
 ---
 
-I write code every day with two AI agents, Claude Code and Codex, and the rulebook they both read decides which one does what. Claude Code keeps the jobs that need it: changes to the agent system's own code and settings, and anything that goes into my research notes. Codex is the general builder, and its model is matched to the job, from a light one for fixed lookups to the strongest for reworking rules that depend on each other. Remaining usage only decides between them when either could take a job. A lead session plans the work and checks what comes back.
+I build software with two AI agents, Claude Code and Codex, and I give them different work. Claude Code does the long builds: it wrote most of the code in my two Mac apps and in my herdr-blink fork. Codex takes jobs I can hand over whole, and part of the upkeep of the rules both agents follow.
 
 For six years my work was bioinformatics: genomes, microbiomes, single-cell data. The habits that work came with me: write down the question first, decide what counts as done, and check the result against something independent. With the agents, those habits now reach well past analysis. This year I have shipped a macOS app, built a second one for my own use, reworked an open-source terminal tool and designed a genome database for my company.
 

@@ -1,0 +1,25 @@
+---
+---
+{%- comment -%}
+  Local replacement for the al-folio entry: every listed author is printed, so my own name is never folded
+  away, and the DOI is a plain text link. "others" in papers.bib becomes "et al.".
+{%- endcomment -%}
+<div class="pub" id="{{ entry.key }}">
+  <div class="pub__title">{{ entry.title }}</div>
+  <div class="pub__authors">
+    {%- for author in entry.author_array -%}
+      {%- unless forloop.first %}, {% endunless -%}
+      {%- if author.last == 'others' -%}
+        et al.
+      {%- elsif site.scholar.last_name contains author.last and site.scholar.first_name contains author.first -%}
+        <strong>{{ author.first }} {{ author.last }}</strong>
+      {%- else -%}
+        <span>{{ author.first }} {{ author.last }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <div class="pub__where">
+    <span>{{ entry.journal }}<span class="pub__year">, {{ entry.year }}</span></span>
+    {% if entry.doi %}<a href="https://doi.org/{{ entry.doi }}">doi:{{ entry.doi }}</a>{% endif %}
+  </div>
+</div>

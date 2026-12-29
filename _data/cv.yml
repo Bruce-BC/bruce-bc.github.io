@@ -75,7 +75,7 @@ cv:
         summary: I extract receptor-binding protein sequences from phage genomes, compare them by sequence and structure, and organize the results in a searchable reference database.
 
       - name: Phage Tn-seq Pipeline
-        summary: Built a phage Tn-seq (transposon insertion sequencing) pipeline and tested it on published datasets. Processed 73 public sequencing runs and reproduced the published results in every comparison made with the authors' tables.
+        summary: Built a phage Tn-seq (transposon insertion sequencing) pipeline and tested it on published datasets.
 
       - name: CRC Marker Discovery and Single-Cell Atlas
         summary: Integrated public CRC studies into an annotated H5AD atlas with marker summaries.

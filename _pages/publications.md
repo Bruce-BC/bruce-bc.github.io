@@ -2,17 +2,16 @@
 layout: page
 permalink: /publications/
 title: Publications
-description: Seven SCI(E) publications in NGS pathogen detection and experimental biomedicine.
+description: Seven papers and one joint patent.
 nav: true
 nav_order: 4
 ---
 
-<ul class="pf-links">
-  <li><a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a></li>
-  <li><a href="https://orcid.org/{{ site.data.socials.orcid_id }}">ORCID</a></li>
-</ul>
-
-{% include bib_search.liquid %}
+<div class="pub-head">
+  <span>Seven papers and one joint patent.</span>
+  <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
+  <a href="https://orcid.org/{{ site.data.socials.orcid_id }}">ORCID</a>
+</div>
 
 <div class="publications">
 
@@ -20,6 +19,9 @@ nav_order: 4
 
 </div>
 
-## Patent
+<h2 class="bibliography">Patent</h2>
 
-**NGS-based primer set and detection method for foodborne bacteria** — joint patent contribution, 2022.
+<div class="pub">
+  <div class="pub__title">NGS-based primer set and detection method for foodborne bacteria</div>
+  <div class="pub__where"><span>Joint patent contribution, 2022</span></div>
+</div>
