@@ -1,32 +1,25 @@
 ---
 layout: page
-title: CRC Marker Discovery and Single-Cell Atlas
-description: A CRC single-cell atlas built from public studies, and marker candidates from tumor and normal-tissue comparison.
-img:
-importance: 2
-featured: 3
+title: CRC marker discovery and single-cell atlas
+description: A colorectal cancer single-cell atlas built from public studies, and marker candidates from tumor and normal-tissue comparison.
+byline: Wittgenbio, July – October 2026, alongside MicrobiotiX
 category: genomics
-related_publications: false
 ---
 
-<p class="pf-meta">Wittgenbio · Computational Biology Research · Jul – Oct 2026, alongside MicrobiotiX</p>
+Public single-cell studies of colorectal cancer (CRC) label and process their cells in different ways, so they cannot be compared as they are. I joined them into one atlas, then searched it for marker candidates.
 
-I built a **colorectal cancer (CRC) single-cell atlas** from public studies and used it for **marker discovery**, comparing tumor with normal-tissue expression to prepare a table of marker candidates.
+{% include workflow.liquid id="crc_atlas" %}
 
-## Workflow
-
-{% include workflow.liquid id="single_cell_rnaseq_workflow" %}
-
-## Atlas construction
+## Building the atlas
 
 - Standardized expression matrices and metadata from public studies.
-- Performed QC, cross-study integration and clustering and prepared H5AD data.
-- Assigned cell-type labels using cluster-marker expression and author annotations; produced cell-level annotations and marker summaries.
+- Ran cell QC, cross-study integration and clustering, and prepared the data as H5AD.
+- Labeled cell types from cluster markers and the original authors' annotations, and summarized the markers for each.
 
-## Marker discovery
+## Looking for markers
 
-- Annotated cell types and analyzed expression in an externally supplied normal-tissue atlas.
-- Compared tumor with normal-tissue expression, and expression between patients and specimens.
-- Prepared a table of CRC marker candidates using normal-tissue expression filters, with comparisons by cell type, tissue and patient/specimen.
+- Annotated cell types and analyzed expression in a normal-tissue atlas supplied from outside.
+- Compared tumor with normal tissue, and patients and specimens with each other.
+- Filtered the results on normal-tissue expression and prepared a table of candidates.
 
-These are RNA-level candidates; protein abundance, clinical safety and treatment response are not established.
+The candidates rest on RNA expression alone; protein levels and clinical use were not tested.

@@ -1,0 +1,20 @@
+# Stage x analysis table on the platform case page, rendered by _includes/platform-table.liquid.
+# `none` marks a stage that an analysis does not have; phones leave it out.
+columns: [16S and ITS, WGS, Hybrid]
+rows:
+  - stage: Reads
+    cells: [{ text: Illumina amplicon }, { text: Illumina }, { text: Illumina + Nanopore }]
+  - stage: Read QC
+    cells: [{ text: "FastQC, MultiQC" }, { text: "FastQC, Trimmomatic" }, { text: "FastQC, Trimmomatic, NanoFilt, NanoPlot" }]
+  - stage: Main step
+    cells: [{ text: "QIIME 2, DADA2" }, { text: SPAdes }, { text: "Unicycler, or Flye + Pilon" }]
+  - stage: Depth
+    cells: [{ none: true }, { text: "Bowtie2, Samtools" }, { text: "Minimap2, Samtools" }]
+  - stage: Assembly QC
+    cells: [{ none: true }, { text: "QUAST, BUSCO, Kraken2" }, { text: "BUSCO, Kraken2" }]
+  - stage: Result
+    cells:
+      - { text: "taxonomy, diversity", tools: "MAFFT, FastTree" }
+      - { text: "annotation, AMR and virulence genes", tools: "Prokka, Abricate" }
+      - { text: "annotation, genome maps", tools: "Prokka, CGView" }
+shared: [Snakemake, "Conda, Apptainer, Docker", versioned HTML reports]

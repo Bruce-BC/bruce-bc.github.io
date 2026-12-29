@@ -1,31 +1,27 @@
 ---
 layout: page
-title: Foodborne Pathogen NGS Panel
-description: Translating multi-pathogen detection into papers, panel evaluation, and a joint patent.
-img:
-importance: 4
+title: Foodborne pathogen NGS panel
+description: A sequencing panel that detects several foodborne pathogens at once, with two papers and a joint patent.
+byline: Sanigen, two papers (2023) and one joint patent (2022)
 category: genomics
-related_publications: true
 ---
 
-<p class="pf-meta">Sanigen · 2 papers (2023) · 1 joint patent (2022)</p>
+Testing food for one pathogen at a time is slow. The panel targets several at once and reads them out by sequencing. I worked on the bioinformatics: marker comparison, analysis code, quality control and interpretation.
 
-## Objective
+{% include workflow.liquid id="panel_development" %}
 
-Support simultaneous detection and identification of foodborne pathogens in complex matrices using a targeted next-generation sequencing panel.
+## What I did
 
-## Development loop
+- Compared genomes to support marker and primer selection.
+- Wrote the analysis code and ran quality control on the sequencing output.
+- Interpreted results from food and environmental samples for the two papers.
 
-{% include workflow.liquid id="panel_development_loop" %}
+## Papers and patent
 
-## Contribution
+<div class="publications">
+{% bibliography --group_by none --query @*[key=park2023wastewater || key=park2023fermented] %}
+</div>
 
-I contributed bioinformatics and comparative-genomics analysis to panel development and evaluation, including marker-oriented work and the interpretation of NGS outputs across food and environmental sample contexts.
+NGS-based primer set and detection method for foodborne bacteria, joint patent contribution, 2022.
 
-## Evidence
-
-- Two peer-reviewed papers published in 2023: one on agricultural wastewater and one on fermented foods.
-- One joint patent contribution in 2022 for an NGS-based primer set and detection method for foodborne bacteria.
-- The corresponding records are listed on the [Publications]({% link _pages/publications.md %}) page.
-
-These are team results. My part was the analysis code, QA/QC and interpretation; performance was evaluated only in the matrices the papers describe.
+This was team work, and performance was tested only in the sample types the papers describe.

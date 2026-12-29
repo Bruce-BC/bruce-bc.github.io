@@ -1,30 +1,22 @@
 ---
 layout: page
-title: Genome Database for Bacteria and Phages
+title: Genome database for bacteria and phages
 description: A database that links genome files to their samples, quality checks and analysis history.
-img:
-importance: 1
-featured: 1
+byline: MicrobiotiX, 2026 – present, in development
 category: genomics
-related_publications: false
 ---
 
-
-<p class="pf-meta">MicrobiotiX · 2026–present · in development</p>
-
-<p class="pf-lead">Genome files collected over years are hard to search, compare or trust. I designed and built a database that links genome files to their samples, quality checks and analysis history.</p>
-
-I set the requirements, data rules and review criteria, and built it with AI coding agents: a genome database for bacteria and phages with a web interface and access control. The core functions are implemented and development continues.
-
-## Workflow
+Genome files collected over years are hard to search, compare or trust. I designed and built a database that links each file to its sample, its quality checks and its analysis history.
 
 {% include workflow.liquid id="genome_registration" %}
 
-## What it is designed to do
+## What it is for
 
-- Keep genome files and their records in one place.
+- Keep genome files and their records in one place, with the original files unchanged.
 - Check incoming files before they are registered.
 - Search and compare genomes from a web interface.
 - Control who can see and change data.
-- Keep the original files unchanged.
 
+I set the requirements, the data rules and the review criteria, and built it with AI coding agents. The core functions work and development continues.
+
+[How I work with the agents]({% link _pages/vibe-coding.md %})

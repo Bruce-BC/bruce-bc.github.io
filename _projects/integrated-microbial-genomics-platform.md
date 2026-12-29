@@ -1,92 +1,28 @@
 ---
 layout: page
-title: Integrated Microbial Genomics Platform
-description: One reproducible execution model for 16S, ITS, WGS, and hybrid assembly.
-img:
-importance: 1
-featured: 4
+title: Integrated microbial genomics platform
+description: One Snakemake platform for 16S, ITS, WGS and hybrid assembly.
+byline: Sanigen, 2020 – 2025
 category: genomics
-related_publications: false
 ---
 
-<p class="pf-meta">Sanigen · 2020–2025</p>
+Each type of analysis had its own scripts, settings and report format, so two projects were hard to run or review the same way. I designed and maintained one Snakemake platform for all four.
 
-## Problem
+{% include platform-table.liquid %}
 
-Analysis services tend to fragment as each assay accumulates separate scripts, environments, quality checks, and report conventions. The result may be scientifically sound but difficult to reproduce, review, or operate consistently.
-
-## My role
-
-I designed and maintained a shared Snakemake platform that separates common execution concerns from assay-specific logic. The system supports 16S, ITS, WGS, and hybrid-assembly profiles while keeping inputs, environments, checkpoints, logs, and deliverables traceable.
-
-## Analysis delivery and technical support
-
-- Ran 16S, ITS, WGS and hybrid profiles with linked analysis, container/server settings, QC and HTML reporting.
-- Produced functional-annotation reports covering functional categories, orthology and pathways, with maintained conversion and visualization outputs.
-- Performed manual contig review and assembly interpretation using Bandage graphs, BLAST, read depth and BUSCO evidence.
-- Maintained reusable execution settings, reports and manuals for internal analysis-service delivery; coordinated technical responses and follow-up analyses.
-
-## Shared execution
-
-{% include workflow.liquid id="shared_execution" %}
-
-## 16S and ITS
-
-The amplicon profiles share the same QIIME 2 execution contract in the Sanigen pipeline evidence, with profile-specific parameters coming from `config_16S.yaml`, `config_ITS.yaml`, and `qiime_commands.yaml`.
-
-{% include workflow.liquid id="amplicon_16s_its" %}
-
-## 16S analysis result
+## What a report looked like
 
 <figure class="project-result-figure">
   <img class="project-result-figure__desktop" src="{{ '/assets/img/projects/sanigen-16s-analysis-results.svg' | relative_url }}" alt="Two-panel 16S result figure with Shannon rarefaction curves and weighted UniFrac principal coordinates for nine anonymized samples">
-  <img class="project-result-figure__mobile" src="{{ '/assets/img/projects/sanigen-16s-analysis-results-mobile.svg' | relative_url }}" alt="Vertically stacked mobile view of Shannon rarefaction curves and weighted UniFrac principal coordinates for nine anonymized samples">
-  <figcaption><strong>Nine-sample 16S report output.</strong> Shannon curves reached stable plateaus after the first subsampling interval, supporting the selected diversity-analysis depth. Weighted UniFrac PCoA was dominated by PC1 (78.01%) and PC2 (10.58%), with two samples separated strongly along PC1. Labels are anonymized and the figure is descriptive; no treatment or disease-group inference is made.</figcaption>
+  <img class="project-result-figure__mobile" src="{{ '/assets/img/projects/sanigen-16s-analysis-results-mobile.svg' | relative_url }}" alt="Shannon rarefaction curves above weighted UniFrac principal coordinates for nine anonymized samples">
+  <figcaption>16S result for nine anonymized samples. The rarefaction curves level off early, so the sequencing depth was enough; in weighted UniFrac, two samples sit apart from the rest.</figcaption>
 </figure>
 
-The report also contained unweighted UniFrac PCoA and genus-level taxonomy heatmaps. I show only the two panels needed to explain the QC decision and the main abundance-weighted separation, rather than presenting every generated plot.
+## What I did
 
-## Shotgun taxonomic classification result
+- Built the shared checks, logs and reports, so a failed step stops the run.
+- Reviewed contigs by hand with Bandage, BLAST, read depth and BUSCO.
+- Added functional-annotation reports covering functional categories, orthology and pathways.
+- Wrote the manuals and answered follow-up questions from clients.
 
-The archived project record includes shotgun metagenomics work, while the retained pipeline evidence documents Kraken2 execution and reporting rather than a disclosure-safe client abundance table. The figure below therefore reconstructs the **result format**, not a biological result: Kraken2-style assignments explored as a Pavian-style multi-rank taxonomy flow, with sample-level summaries for a selected taxon.
-
-<figure class="project-result-figure">
-  <img class="project-result-figure__desktop" src="{{ '/assets/img/projects/sanigen-shotgun-classification-results.svg' | relative_url }}" alt="Disclosure-safe reconstruction of a shotgun classification result with classified and unclassified read fractions and genus-level classified-read composition">
-  <img class="project-result-figure__mobile" src="{{ '/assets/img/projects/sanigen-shotgun-classification-results-mobile.svg' | relative_url }}" alt="Mobile reconstruction of a Kraken2 and Bracken style shotgun classification result">
-  <figcaption><strong>Kraken2/Pavian-style shotgun output.</strong> The taxonomy-flow view preserves the path from domain to genus instead of collapsing classification into a single abundance chart. Selecting a taxon exposes sample-level assigned-read counts and its percentage of classified reads. Sample IDs, values, and taxon labels are illustrative; this is a disclosure-safe output reconstruction and not a client measurement.</figcaption>
-</figure>
-
-## WGS
-
-The active WGS path in the inspected Sanigen workflow evidence is the Illumina assembly and review branch wired through `WGS_snakefile`, `illumina_trim.smk`, `WGS_assembly.smk`, `WGS_depth.smk`, `Assembly_QC.smk`, `WGS_annotation.smk`, and `abricate.smk`.
-
-{% include workflow.liquid id="wgs_profile" %}
-
-## Hybrid
-
-The active hybrid path in the inspected Sanigen workflow evidence supports both `unicycler` and `flye` branches, with Flye optionally polished through Pilon before the shared depth, QC, annotation, and mapping steps.
-
-{% include workflow.liquid id="hybrid_profile" %}
-
-## Engineering decisions
-
-- **One execution contract:** consistent metadata validation, logging, checkpoints, and output structure.
-- **Isolated environments:** Conda for tool-level reproducibility, with Docker or Apptainer where stronger isolation is useful.
-- **Profile-specific logic:** assay methods remain modular instead of being forced into a single monolithic script.
-- **Reviewable failure:** failed checks stop or flag the run before interpretation and delivery.
-
-## Tools present but not in the active path
-
-The Sanigen evidence also distinguishes a few non-active or not-currently-wired items that I intentionally left out of the active workflow tables above.
-
-| Item     | Evidence in `sanigen_pipeline`                                                                                                                         | Status used here      |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
-| Medaka   | Pinned in `workflow/config/containers.yaml` as `medaka:1.11.3`, but no active rule include in the inspected profile Snakefiles                         | configured-only       |
-| GTDB-Tk  | Implemented in `workflow/rules/gtdbtk.smk`, but not included by the inspected `WGS_snakefile` or `HYB_snakefile`                                       | implemented-not-wired |
-| PhiX     | Test-only artifacts appear under `test_wgs/3-1.Trimmomatic_PhiXFiltered` and `toy_data/PhiX.fasta`, not in the inspected active WGS Snakefile includes | documented-only       |
-| Filtlong | No active rule or config hit appeared in the inspected workflow files, so it is excluded from the active map                                           | not-applicable        |
-
-## Outcome and evidence
-
-The platform consolidated four major analysis types under a common operational model and became the basis for recurring microbial-genomics work. Its reporting layer retained the scientific outputs needed for review—including denoising summaries, rarefaction, ordination and taxonomy—alongside execution logs and versioned deliverables. The public [Bioinformatics_pipeline](https://github.com/Bruce-BC/Bioinformatics_pipeline) repository shows a subset of the workflow approach; client data and production-only components are not public.
-
+[A public subset of the pipelines](https://github.com/Bruce-BC/Bioinformatics_pipeline)

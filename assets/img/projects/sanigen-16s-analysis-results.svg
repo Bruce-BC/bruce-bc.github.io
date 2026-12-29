@@ -8,7 +8,7 @@
   </defs>
   <rect class="bg" width="1200" height="620"/>
   <text class="ink" x="48" y="48" font-size="28" font-weight="700">16S amplicon analysis · nine-sample report</text>
-  <text class="muted" x="48" y="77" font-size="16">Original QIIME 2 outputs re-rendered with anonymized labels; no biological group inference is claimed.</text>
+  <text class="muted" x="48" y="77" font-size="16">Redrawn from the QIIME 2 report with anonymized sample names.</text>
   <rect class="panel" x="42" y="105" width="545" height="465" rx="12"/>
   <rect class="panel" x="613" y="105" width="545" height="465" rx="12"/>
   <text class="ink" x="70" y="144" font-size="20" font-weight="700">A · Shannon rarefaction</text>
@@ -36,5 +36,4 @@
     <g class="muted" font-size="12"><text x="66" y="146">S1</text><text x="38" y="170">S2</text><text x="38" y="214">S3</text><text x="8" y="289">S4</text><text x="22" y="216">S5</text><text x="28" y="176">S6</text><text x="88" y="13">S7</text><text x="287" y="118">S8</text><text x="381" y="263">S9</text></g>
     <text class="muted" x="210" y="348" text-anchor="middle" font-size="14">PC1 · 78.01%</text><text class="muted" x="-150" y="-54" transform="rotate(-90)" text-anchor="middle" font-size="14">PC2 · 10.58%</text>
   </g>
-  <text class="muted" x="48" y="602" font-size="13">Source: versioned nine-sample 16S report. PCoA percentages are retained from the original weighted UniFrac output.</text>
 </svg>

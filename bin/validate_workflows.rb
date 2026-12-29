@@ -2,45 +2,43 @@
 # frozen_string_literal: true
 
 # Checks the static workflow figures: every include points at a workflow in
-# _data/workflows.yml, every workflow is used, labels stay short enough to read
-# on a phone, and no interactive explorer markup is left behind.
+# _data/workflows.yml, every workflow is used, a page has at most one figure of
+# at most five steps, labels stay short enough to read on a phone, and case
+# pages carry no audit-report wording or interactive explorer markup.
 require "yaml"
+
+MAX_STEPS = 5
+AUDIT_WORDS = /inspected|disclosure-safe|execution contract|not-wired/i
 
 root = File.expand_path("..", __dir__)
 data = YAML.safe_load(File.read(File.join(root, "_data/workflows.yml")))
 errors = []
 used = []
 
-Dir[File.join(root, "{_projects,_pages}/*.md")].sort.each do |path|
+Dir[File.join(root, "{_projects,_pages}/*.{md,html}")].sort.each do |path|
   text = File.read(path)
   name = File.basename(path)
-  text.scan(/\{%\s*include workflow\.liquid id="(\w+)"/) do |(id)|
-    used << id
-    errors << "#{name}: unknown workflow #{id}" unless data.key?(id)
-  end
+  ids = text.scan(/\{%\s*include workflow\.liquid id="(\w+)"/).flatten
+  used.concat(ids)
+  ids.each { |id| errors << "#{name}: unknown workflow #{id}" unless data.key?(id) }
+  errors << "#{name}: #{ids.size} workflow figures, at most one" if ids.size > 1
   errors << "#{name}: leftover explorer or mermaid markup" if text.match?(/project-tool|project_tool_explorer|```mermaid/)
+  errors << "#{name}: audit wording: #{text[AUDIT_WORDS]}" if text.match?(AUDIT_WORDS)
 end
 
 data.each do |id, workflow|
   steps = workflow["steps"] || []
-  errors << "#{id}: fewer than two steps" if steps.size < 2
-  errors << "#{id}: more than nine steps" if steps.size > 9
+  errors << "#{id}: #{steps.size} steps, expected 2 to #{MAX_STEPS}" unless steps.size.between?(2, MAX_STEPS)
   steps.each_with_index do |step, index|
-    stops = step["stops"] || []
-    errors << "#{id} step #{index + 1}: no stops" if stops.empty?
-    errors << "#{id} step #{index + 1}: more than three parallel stops" if stops.size > 3
-    stops.each do |stop|
-      label = stop["label"].to_s
-      errors << "#{id} step #{index + 1}: empty label" if label.strip.empty?
-      errors << "#{id}: label longer than 40 characters: #{label}" if label.length > 40
-      errors << "#{id}: tool line longer than 36 characters: #{stop['tools']}" if stop["tools"].to_s.length > 36
-    end
+    label = step["label"].to_s
+    errors << "#{id} step #{index + 1}: empty label" if label.strip.empty?
+    errors << "#{id}: label longer than 30 characters: #{label}" if label.length > 30
+    errors << "#{id}: note longer than 32 characters: #{step['note']}" if step["note"].to_s.length > 32
   end
   errors << "#{id}: not used on any page" unless used.include?(id)
 end
 
-include_text = File.read(File.join(root, "_includes/workflow.liquid"))
-errors << "workflow.liquid: contains a button" if include_text.include?("<button")
+errors << "workflow.liquid: contains a button" if File.read(File.join(root, "_includes/workflow.liquid")).include?("<button")
 
 if errors.empty?
   puts "workflows ok: #{data.size} figures, #{used.size} uses"

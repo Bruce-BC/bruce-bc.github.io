@@ -36,5 +36,4 @@
     <text class="muted" x="225" y="306" text-anchor="middle" font-size="13">PC1 · 78.01%</text><text class="muted" x="-130" y="-47" transform="rotate(-90)" text-anchor="middle" font-size="13">PC2 · 10.58%</text>
   </g>
   <text class="muted" x="28" y="998" font-size="12">Weighted UniFrac: PC1 78.01%, PC2 10.58%.</text>
-  <text class="muted" x="28" y="1019" font-size="12">Descriptive result only; no biological group inference.</text>
 </svg>

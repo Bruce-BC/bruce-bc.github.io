@@ -1,0 +1,33 @@
+{%- assign t = site.data.platform -%}
+<div class="pt">
+  <table class="pt__wide">
+    <thead>
+      <tr><td></td>{% for c in t.columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr>
+    </thead>
+    <tbody>
+      {%- for row in t.rows -%}
+        <tr>
+          <th scope="row">{{ row.stage }}</th>
+          {%- for cell in row.cells -%}
+            <td>{% if cell.none %}<span class="pt__none">–</span>{% else %}{{ cell.text }}{% if cell.tools %}<small>{{ cell.tools }}</small>{% endif %}{% endif %}</td>
+          {%- endfor -%}
+        </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+  <div class="pt__phone">
+    {%- for c in t.columns -%}
+      {%- assign col = forloop.index0 -%}
+      <h3>{{ c }}</h3>
+      <dl>
+        {%- for row in t.rows -%}
+          {%- assign cell = row.cells[col] -%}
+          {%- unless cell.none -%}
+            <div><dt>{{ row.stage }}</dt><dd>{{ cell.text }}{% if cell.tools %}<small>{{ cell.tools }}</small>{% endif %}</dd></div>
+          {%- endunless -%}
+        {%- endfor -%}
+      </dl>
+    {%- endfor -%}
+  </div>
+  <p class="pt__shared"><b>All of them</b> {{ t.shared | join: " / " }}</p>
+</div>

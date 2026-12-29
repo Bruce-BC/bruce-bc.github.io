@@ -2,23 +2,11 @@
 layout: page
 title: In Silico RBP Analysis
 description: Receptor-binding proteins compared by sequence and structure in one reference database.
-img:
-importance: 1
-featured: 2
+byline: MicrobiotiX, 2026 – present, computational work
 category: phage
-related_publications: false
 ---
 
-
-<style>
-  .post-description {
-    display: none;
-  }
-</style>
-
-<p class="pf-meta">MicrobiotiX · 2026–present · Computational</p>
-
-<p class="pf-lead">I extract receptor-binding protein sequences from phage genomes, compare them by sequence and structure, and organize the results in a searchable reference database.</p>
+I extract receptor-binding protein sequences from phage genomes, compare them by sequence and structure, and organize the results in a searchable reference database.
 
 {::nomarkdown}
 
