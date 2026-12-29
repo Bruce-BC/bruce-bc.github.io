@@ -24,5 +24,3 @@ Each type of analysis had its own scripts, settings and report format, so two pr
 - Reviewed contigs by hand with Bandage, BLAST, read depth and BUSCO.
 - Added functional-annotation reports covering functional categories, orthology and pathways.
 - Wrote the manuals and answered follow-up questions from clients.
-
-[A public subset of the pipelines](https://github.com/Bruce-BC/Bioinformatics_pipeline)

@@ -2,7 +2,7 @@
 layout: page
 permalink: /repositories/
 title: Code
-description: Public workflow and portfolio repositories.
+description: Public repositories.
 nav: false
 ---
 
@@ -14,5 +14,3 @@ nav: false
   {% endfor %}
 </div>
 {% endif %}
-
-The public pipeline repository represents only a subset of production work. Client data, internal systems, and non-public analysis code are intentionally excluded.
