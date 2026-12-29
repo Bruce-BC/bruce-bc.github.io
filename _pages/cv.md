@@ -56,7 +56,7 @@ description: Experience, education, papers and technical skills in short form.
 
 ## Papers
 
-Seven papers, one joint patent. [Publications]({% link _pages/publications.md %})
+Seven papers, two granted patents and two further applications, all as joint inventor. [Publications]({% link _pages/publications.md %})
 
 ## Skills
 

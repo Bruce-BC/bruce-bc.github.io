@@ -6,7 +6,7 @@ subtitle: I analyze phage genomes at MicrobiotiX and build the software that wor
 photo: /assets/img/prof_pic.jpg
 ---
 
-I started at the bench, studying allergic inflammation, and moved into genomics in 2020. At Sanigen I was the bioinformatics team lead, running NGS analysis for microbial genomes and microbiomes. I am an author on seven papers and contributed to one joint patent.
+I started at the bench, studying allergic inflammation, and moved into genomics in 2020. At Sanigen I was the bioinformatics team lead, running NGS analysis for microbial genomes and microbiomes. I am an author on seven papers and a joint inventor on two granted patents, one of them granted in Korea, Japan and Europe.
 
 These days I also build software with Claude Code and Codex: a public Mac app, a genome database, and the tools I run the agents with. [How I work with them]({% link _pages/vibe-coding.md %})
 
@@ -75,4 +75,4 @@ These days I also build software with Claude Code and Codex: a public Mac app, a
 {% bibliography --group_by none --query @*[selected=true && key!=kang2019nothofagin] %}
 </div>
 
-[All papers and the patent]({% link _pages/publications.md %})
+[All papers and patents]({% link _pages/publications.md %})

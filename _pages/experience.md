@@ -14,6 +14,11 @@ head_links:
 
 I analyze phage and bacterial genomes and build the databases and tools around that work.
 
+<figure class="project-result-figure">
+  <img src="{{ '/assets/img/projects/microbiotix-rbp-workflow.svg' | relative_url }}" alt="Phage genomes to receptor-binding protein sequences, compared by sequence homology and structural similarity, then combined into a reference database">
+  <figcaption>How the work fits together: receptor-binding proteins are pulled out of phage genomes, compared by sequence and by predicted structure, and kept in a reference database that the other analyses query.</figcaption>
+</figure>
+
 - Analyze genome quality, taxonomy, lifestyle and gene content, and prepare phage candidate-assessment reports.
 - Compare related phage genomes and organize references by genome start position and sequence orientation.
 - Compare receptor-binding proteins by sequence and structure, and built a reference database from literature and public sequences.
@@ -64,7 +69,7 @@ I ran NGS analysis from request to report and built the pipelines behind it.
 
 - Automated k-mer and comparative-genomics searches for marker and primer candidates; prepared candidate sequences and comparison tables.
 - Built custom references and BLAST databases for related species, allergens and toxin genes; cross-checked target-discrimination criteria and taxonomy.
-- Contributed analysis code, QA/QC and interpretation to NGS pathogen-panel research, two collaborative papers and a joint patent.
+- Contributed analysis code, QA/QC and interpretation to NGS pathogen-panel research, two collaborative papers and joint patents granted in Korea, Japan and Europe.
 - Reviewed diagnostic marker-search and panel-result functions and panX applicability; prepared algorithm and patent-review materials.
 - Contributed to the technology-special listing task force; authored and submitted technical-evaluation materials, figures and tables and the assigned section of the preliminary-listing application.
 
